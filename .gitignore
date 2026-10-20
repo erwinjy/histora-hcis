@@ -24,9 +24,11 @@ l21_home/
 *.sqlite3
 
 # 抓包 / 抓取 / 缓存的第三方内容与临时产物
-corpus/downloaded/
-tools/api-capture/
-reports/scratch/
+# 必须写成 **/ 形式：不带前导斜杠又含内部斜杠的模式是锚定到 .gitignore 所在目录的，
+# 原来这三条只挡得住 <root>/corpus/downloaded，挡不住 hcis/corpus/downloaded。
+**/corpus/downloaded/
+**/tools/api-capture/
+**/reports/scratch/
 *.log
 
 # 工具与编辑器缓存
