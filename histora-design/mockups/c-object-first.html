@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Histora C · 一物一屏</title>
+<script src="data.js"></script><script src="common.js"></script>
+<style>
+:root{
+  --bg:#fcfbf8; --paper:#fffefb; --ink:#1b1e22; --ink2:#5f666d; --ink3:#9aa0a6; --line:#eae6dd;
+  --accent:#8f3620;
+  --sans:system-ui,"Segoe UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;height:1200px;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans)}
+.top{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 56px}
+.brand{font:400 13px var(--serif);letter-spacing:.34em;color:var(--ink2)}
+.nav{display:flex;gap:30px;font:14px var(--sans);color:var(--ink3)}
+.nav span{cursor:pointer;padding-bottom:3px;border-bottom:1px solid transparent}
+.nav span.on{color:var(--ink);border-bottom-color:var(--ink)}
+.stat{font:12.5px var(--mono);color:var(--ink3)}
+.wrap{display:flex;justify-content:center;padding:26px 56px 0}
+.doc{width:780px}
+.crumb{font:13px var(--sans);color:var(--ink3);display:flex;gap:12px;align-items:baseline}
+.crumb b{font:400 19px var(--serif);color:var(--ink);letter-spacing:.02em}
+.crumb i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--ink3)}
+.layers{margin:26px 0 30px;display:flex;gap:26px;font:13px var(--sans);color:var(--ink3);
+  border-bottom:1px solid var(--line);padding-bottom:12px}
+.layers span.on{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:13px;margin-bottom:-13px}
+.body{font:400 19px/2.15 var(--serif);color:#232a26;letter-spacing:.012em;text-align:justify}
+.body p{margin:0 0 20px}
+.body .mk{background:linear-gradient(transparent 62%,#f0dcc9 62%);padding:0 1px;cursor:pointer}
+.body .mk.act{background:linear-gradient(transparent 62%,#e7c9b4 62%);box-shadow:inset 0 -1px 0 var(--accent)}
+.aside{margin-top:40px;padding:26px 30px;background:var(--paper);border:1px solid var(--line)}
+.aside h5{margin:0 0 16px;font:400 12px var(--sans);letter-spacing:.2em;color:var(--ink3);text-transform:uppercase;font-weight:400}
+.aside .claim{font:400 21px/1.7 var(--serif);color:var(--ink)}
+.aside .claim .hl{color:var(--accent)}
+.rows{margin-top:22px;display:grid;grid-template-columns:96px 1fr;gap:9px 20px;font:14px var(--sans);color:var(--ink2)}
+.rows dt{font-size:12.5px;color:var(--ink3);padding-top:2px}
+.rows dd{margin:0}
+.rows code{font:12.5px var(--mono);color:var(--ink2)}
+.foot{margin-top:26px;display:flex;justify-content:space-between;font:12.5px var(--sans);color:var(--ink3);
+  border-top:1px solid var(--line);padding-top:14px}
+.foot b{color:var(--ink2);font-weight:500}
+.foot .go{color:var(--accent);cursor:pointer}
+</style></head><body>
+<div class="top">
+  <div class="brand">史鑑</div>
+  <div class="nav" id="nav"></div>
+  <div class="stat" id="stat"></div>
+</div>
+<div class="wrap"><div class="doc">
+  <div class="crumb"><b id="title"></b><i id="ver"></i></div>
+  <div class="layers" id="layers"></div>
+  <div class="body" id="body"></div>
+  <div class="aside">
+    <h5>此条被标为史料主张</h5>
+    <div class="claim" id="claim"></div>
+    <dl class="rows" id="rows"></dl>
+  </div>
+  <div class="foot" id="foot"></div>
+</div></div>
+<script>
+const V=window.HISTORA_VIEW,C=V.corpus,Q=V.question||{},cd=V.cd||{},src=cd.source||{},loc=cd.location||{};
+document.getElementById('nav').innerHTML=['球','证','时','地','文','因','缺','复']
+ .map(w=>`<span class="${w==='文'?'on':''}">${w}</span>`).join('');
+document.getElementById('stat').textContent='LIVE :8765 · '+C.claims.toLocaleString('en-US')+' claims';
+const mj=V.paper||{},ver=mj.version||{};
+document.getElementById('title').textContent='明季北略 · 卷一';
+document.getElementById('ver').textContent='TRANSCRIPTION 层 · sha256 '+(ver.sha256||'').slice(0,12)+'… · LOCAL PREFERRED';
+document.getElementById('layers').innerHTML=['转录','OCR','规范文本','翻译','影印']
+ .map((l,i)=>`<span class="${i===0?'on':''}">${l}</span>`).join('');
+const rawSegs=(mj.segments||[]).map(s=>s.content).filter(Boolean);
+const CTRL=/^(\{\{|\}\}|\[\[|\||==)/;
+const segs=rawSegs.filter(s=>!CTRL.test(s.trim()));
+const skipped=rawSegs.length-segs.length;
+const target=(V.claim.text||'').slice(0,10);
+let html='',done=false;
+segs.forEach(s=>{
+  let t=s;
+  if(!done && s.indexOf(target.slice(0,6))>=0){t=s.replace(target,'<span class="mk act">'+target+'</span>');done=true;}
+  html+='<p>'+t+'</p>';});
+if(!done){const k=html.indexOf('陰兵亂');
+ if(k>=0)html=html.replace('陰兵亂','<span class="mk act">陰兵亂</span>');}
+document.getElementById('body').innerHTML=html.slice(0,1500);
+document.getElementById('claim').innerHTML=(V.claim.text||'').replace(/(陰兵亂)/,'<span class="hl">$1</span>');
+document.getElementById('rows').innerHTML=[
+ ['出处',V.short(src.filename,30)],
+ ['位置',`卷一 · ${loc.block_id} · char ${loc.char_start}–${loc.char_end}`],
+ ['层级','史料主张 Source Claim（第 2 级 / 共 8 级）'],
+ ['状态',(V.claim.epistemic_status||'—')+' · 置信 '+(V.claim.confidence??'—')],
+ ['证据',(cd.evidence||[]).map(e=>e.type+' conf '+e.confidence).join(' / ')||'尚无证据行'],
+ ['独立性','此条来自 <b style="color:var(--ink);font-weight:500">9 raw → 2 独立簇</b> 的谱系中']]
+ .map(r=>`<dt>${r[0]}</dt><dd>${r[1].length>34?`<code>${r[1]}</code>`:r[1]}</dd>`).join('');
+document.getElementById('foot').innerHTML=
+ `<span>本页只有原文与该条主张的溯源；时间、地理、因果、覆盖各为独立一屏</span>`+
+ `<span>已跳过 ${skipped} 行 wikitext 控制符 · 此版本只有 TRANSCRIPTION 层，NORMALIZED_TEXT 未派生</span>`+
+ `<span class="go">回到知识球 →</span>`;
+</script></body></html>

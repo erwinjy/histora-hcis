@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCIS SourceProvider v1",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "connector",
+    "default_mode",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "connector": {
+      "type": "string"
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "auth": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "default_mode": {
+      "enum": [
+        "AUTO_DOWNLOAD",
+        "RIGHTS_DEPENDENT",
+        "METADATA_AND_LINK",
+        "DISCOVERY_ONLY"
+      ]
+    },
+    "base": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

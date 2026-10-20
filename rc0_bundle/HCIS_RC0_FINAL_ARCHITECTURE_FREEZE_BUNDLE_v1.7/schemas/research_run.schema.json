@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResearchRun v1",
+  "type": "object",
+  "required": [
+    "research_run_id",
+    "query",
+    "generated_at"
+  ],
+  "properties": {
+    "research_run_id": {
+      "type": "string"
+    },
+    "research_question_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "query": {
+      "type": "string"
+    },
+    "source_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_set_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_routing_policy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "application_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "uncertainty_summary": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

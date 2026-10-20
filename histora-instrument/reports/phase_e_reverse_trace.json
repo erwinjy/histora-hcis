@@ -1,0 +1,207 @@
+{
+ "measured_at": "2026-10-11T10:44:11+00:00",
+ "origin": "http://127.0.0.1:4181",
+ "ladder": [
+  "REAL_BBOX",
+  "OCR_BOXES",
+  "CHAR_RANGE",
+  "BLOCK",
+  "PAGE",
+  "VERSION_ONLY"
+ ],
+ "claims_sampled": 40,
+ "claims_walked": 12,
+ "granularity_counts": {
+  "CHAR_RANGE": 12
+ },
+ "pixel_capable_loci": 0,
+ "pixel_region_evidence": {
+  "versions_scanned": 10,
+  "loci_scanned": 5207,
+  "loci_with_real_boxes": 3,
+  "claim_loci_with_real_boxes": 0,
+  "note": "版面框数据存在与否按 API 扫出来；能否叠加还取决于底页尺寸有没有出口"
+ },
+ "locator_priority": "real bbox > OCR boxes > char range > block > page > version only",
+ "no_precision_upgrade": "granularity() 取'实测字段能支持的一级'与'locator 自己声明的 granularity'里更保守的一级，缺什么就降到哪一级",
+ "verdicts": {
+  "LOCATOR_REVERSE_TRACE": "PASS",
+  "PIXEL_REGION_TRACE": "DATA_PRESENT_BUT_NOT_ON_ANY_CLAIM_LOCUS"
+ },
+ "break_points": [],
+ "break_point_count": 0,
+ "walks": [
+  {
+   "claim_id": "f7395bc9-91cc-5f39-95f2-8d2b91bd05cd",
+   "location_id": "395418fc-fdbd-5cc6-92a6-5b87ff3a5ee7",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 1,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "5a641b4a-cfbe-59ed-beb4-7326fd7adba6",
+   "location_id": "de19413a-968a-5fc8-8422-993e5e8a3851",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 1,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "b86bf536-d69e-5d43-9576-323b58a3fe2f",
+   "location_id": "558906af-a36c-5179-8d57-1816d5e77282",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 1,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "fa04f636-47ae-5781-8fd8-3e383bfb8c4c",
+   "location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 2,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "8fb8b055-2de9-5906-9baf-d48ea2ef3f4e",
+   "location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 2,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "718e25e9-d4d0-59d7-97f0-bacd108e033c",
+   "location_id": "8bc04f99-9bbb-5a1d-9769-aa6beebe1b9a",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 4,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "a73b337f-e1c0-51e9-ae82-302c47380f23",
+   "location_id": "8bc04f99-9bbb-5a1d-9769-aa6beebe1b9a",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 4,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "e31e0577-8af4-5c21-8f7b-1f5f6f874551",
+   "location_id": "8bc04f99-9bbb-5a1d-9769-aa6beebe1b9a",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 4,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "4a2345cb-9212-50c8-b714-59fa99615f81",
+   "location_id": "8bc04f99-9bbb-5a1d-9769-aa6beebe1b9a",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 4,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "373f7bf8-b9db-5751-a437-498db67905f6",
+   "location_id": "e01da692-ecfc-57a1-b75e-e03e3b51ee99",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 2,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "768d61fa-d168-51e0-bffb-688b4356e4f4",
+   "location_id": "e01da692-ecfc-57a1-b75e-e03e3b51ee99",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 2,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  },
+  {
+   "claim_id": "de01da69-07d7-56f5-978d-b7df34321af9",
+   "location_id": "577eb8ce-4b76-5ff4-a050-73b3a9d42724",
+   "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "granularity": "CHAR_RANGE",
+   "declared_granularity": "PAGE_BLOCK",
+   "char_consistent": true,
+   "claims_on_locus": 1,
+   "ocr_box_count": 0,
+   "locator_keys": [
+    "char_offsets",
+    "granularity"
+   ]
+  }
+ ],
+ "source_bytes_clause": {
+  "note": "§6.3 的'若有图像原件则端点必须真吐字节'由 phase_e_content_probe.py 在真工作区上量",
+  "report": "reports/phase_e_source_content_probe.json"
+ }
+}

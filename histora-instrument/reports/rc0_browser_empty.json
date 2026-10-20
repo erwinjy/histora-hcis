@@ -1,0 +1,197 @@
+{
+  "rc0_profile": "empty",
+  "tool": "tools/rc0_browser_sweep.mjs",
+  "app_origin": "http://127.0.0.1:4182",
+  "api_origin": "http://127.0.0.1:18995",
+  "declared_routes": 10,
+  "parameterized_routes": 4,
+  "static_routes": 6,
+  "renderable_screens": 12,
+  "tested_urls": [
+    "/",
+    "/rq",
+    "/timeline",
+    "/coverage",
+    "/conflicts",
+    "/entities",
+    "/tools/acquisition",
+    "/tools/models",
+    "/tools/runs",
+    "/tools/golden",
+    "/tools/audit",
+    "/tools/storage"
+  ],
+  "real_ids_used": 0,
+  "ids": {
+    "object": null,
+    "reader": null,
+    "rq": null,
+    "claim": null,
+    "fact": null,
+    "evidence": null
+  },
+  "corpus_counts": {
+    "sources": 0,
+    "claims": 0,
+    "fact_candidates": 0,
+    "entities": 0,
+    "questions": 0,
+    "cells": 0
+  },
+  "skipped_no_data": [
+    {
+      "route": "/object/:id",
+      "reason": "SKIPPED_NO_DATA：这个实例里没有 object 的真实 id ⇒ 不编一个 id 让页面演一遍\"看起来能用\""
+    },
+    {
+      "route": "/reader/:id",
+      "reason": "SKIPPED_NO_DATA：这个实例里没有 reader 的真实 id ⇒ 不编一个 id 让页面演一遍\"看起来能用\""
+    },
+    {
+      "route": "/rq/:id",
+      "reason": "SKIPPED_NO_DATA：这个实例里没有 rq 的真实 id ⇒ 不编一个 id 让页面演一遍\"看起来能用\""
+    }
+  ],
+  "failed": 0,
+  "fail_lines": [],
+  "tallies": {
+    "page_errors": 0,
+    "console_errors": 0,
+    "failed_requests": 0
+  },
+  "gates": {
+    "runtime": 6,
+    "research_corpus": 7,
+    "delivery": 4
+  },
+  "corpus_succeeded_rows": [],
+  "workspace_id": "0f317099-ba33-4da0-88a4-0ef71e5f479f",
+  "identity_verdict": "MEASURED_MATCH",
+  "min_chars": 273,
+  "status": "PASS",
+  "rc0_status": "PASS",
+  "results": [
+    {
+      "url": "/",
+      "route": "/",
+      "kind": "static",
+      "chars": 975,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/rq",
+      "route": "/rq",
+      "kind": "static",
+      "chars": 313,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/timeline",
+      "route": "/timeline",
+      "kind": "static",
+      "chars": 616,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/coverage",
+      "route": "/coverage",
+      "kind": "static",
+      "chars": 830,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/conflicts",
+      "route": "/conflicts",
+      "kind": "static",
+      "chars": 273,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/entities",
+      "route": "/entities",
+      "kind": "static",
+      "chars": 908,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/acquisition",
+      "route": "/tools/acquisition",
+      "kind": "tool",
+      "chars": 765,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/models",
+      "route": "/tools/models",
+      "kind": "tool",
+      "chars": 2166,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/runs",
+      "route": "/tools/runs",
+      "kind": "tool",
+      "chars": 732,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/golden",
+      "route": "/tools/golden",
+      "kind": "tool",
+      "chars": 2551,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/audit",
+      "route": "/tools/audit",
+      "kind": "tool",
+      "chars": 813,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/storage",
+      "route": "/tools/storage",
+      "kind": "tool",
+      "chars": 2063,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    }
+  ],
+  "generated_at": "2026-10-11T10:43:56.925Z",
+  "measured_at": "2026-10-11T10:43:56.926Z"
+}

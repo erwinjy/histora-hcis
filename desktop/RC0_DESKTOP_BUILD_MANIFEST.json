@@ -1,0 +1,77 @@
+{
+ "generated_at": "2026-10-11T10:44:25+00:00",
+ "release": "HCIS RC0",
+ "artifact": {
+  "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\HCIS.exe",
+  "exists": true,
+  "bytes": 28182650,
+  "sha256": "4b21e8ddf5d9b681bda839b67530f508b9b731006b83a3014568a816d6b77e1b",
+  "mtime_utc": "2026-10-11T08:28:55+00:00"
+ },
+ "toolchain": {
+  "python": "3.13.14",
+  "python_executable": "C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "pyinstaller": "6.21.0",
+  "platform": "Windows-11-10.0.26200-SP0"
+ },
+ "frontend": {
+  "source_bundle": "index-CcdkRxqQ.js",
+  "source_sha256": "a9074ff5f965207d4a65d666d2561f8749c5b8bfb32eb09bddd00d9098c8473c",
+  "packaged_bundle": "index-CcdkRxqQ.js",
+  "packaged_sha256": "a9074ff5f965207d4a65d666d2561f8749c5b8bfb32eb09bddd00d9098c8473c"
+ },
+ "backend_package": {
+  "files": 128,
+  "bytes": 2004093,
+  "digest": "bd852a0d1f693bbbafdf4b9cdbd8b8f68f9ad0efeb31de5821e90cba35461e04"
+ },
+ "source_tree": {
+  "file_count": 4230,
+  "total_bytes": 1398785035,
+  "digest": "80513c2dbfc2f8f7d12924dc6cf86b73c57cf42b698e436a9517ee55b96cce7f",
+  "semantics": "清单时刻的整树身份（含后来生成的 reports/ 信封），不是构建溯源；溯源看 build_inputs"
+ },
+ "spec_assertion": "SPEC OK：收集 hcis 子模块 125 个，必需项全部在场",
+ "build_inputs": {
+  "groups": {
+   "backend_package": {
+    "files": 128,
+    "bytes": 2004093,
+    "digest": "1f66f5fba346d94921d991c875dc75c4e87bd6d7895da37ffd962178c45a417a",
+    "newest_mtime_utc": "2026-10-11T08:07:20+00:00"
+   },
+   "desktop_launcher_and_spec": {
+    "files": 1,
+    "bytes": 7373,
+    "digest": "07aaafb5f8a628bea86b89267a5805539c1f2cd58ec2b6c63bd2823a0bed8dad",
+    "newest_mtime_utc": "2026-10-11T08:27:20+00:00"
+   },
+   "desktop_spec": {
+    "files": 1,
+    "bytes": 4291,
+    "digest": "93fc420b8d7cc9f4b9c2278bb7253f674116ec6146d35b19e6fdf358a17b945b",
+    "newest_mtime_utc": "2026-10-09T15:25:43+00:00"
+   },
+   "frontend_dist": {
+    "files": 10,
+    "bytes": 695659,
+    "digest": "d137155e20516af420216d16dd954f1ef2a630016a6a7e5795247bbc1ad13f7f",
+    "newest_mtime_utc": "2026-10-11T07:27:01+00:00"
+   }
+  },
+  "newest_input_mtime_utc": "2026-10-11T08:27:20+00:00",
+  "exe_mtime_utc": "2026-10-11T08:28:55+00:00",
+  "verdict": "PASS",
+  "reason": null,
+  "note": "打进包的只有这三摊；整树摘要只做清单时刻的工作区身份"
+ },
+ "spec_assertion_decoded_from": "utf-8",
+ "freshness": {
+  "bundle_name_matches": true,
+  "bundle_hash_matches": true,
+  "stale_bundle_present": false,
+  "verdict": "PASS",
+  "note": "打进入的 bundle 与刚构建的 bundle 同名同摘要；不同名即说明包里留着上一轮的旧文件"
+ },
+ "status": "PASS"
+}

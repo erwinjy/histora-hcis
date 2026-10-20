@@ -1,0 +1,4 @@
+[
+  {"text":"闻贼众十万","expected_epistemic_status":"REPORTED","must_not_be_fact":true},
+  {"text":"或云其已死","expected_epistemic_status":"RUMORED","must_not_be_fact":true}
+]

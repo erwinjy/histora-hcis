@@ -1,0 +1,302 @@
+{
+ "checks": 59,
+ "passed": 59,
+ "failed": 0,
+ "detail": [
+  {
+   "name": "segs: 绝对路径开头空段不截断",
+   "ok": true,
+   "note": "got=('api', 'timeline') want=('api', 'timeline') "
+  },
+  {
+   "name": "segs: 花括号通配截断",
+   "ok": true,
+   "note": "got=('api', 'fact_candidates') want=('api', 'fact_candidates') "
+  },
+  {
+   "name": "segs: 模板插值截断",
+   "ok": true,
+   "note": "got=('api', 'research', 'questions') want=('api', 'research', 'questions') "
+  },
+  {
+   "name": "segs: query 切掉",
+   "ok": true,
+   "note": "got=('api', 'entities') want=('api', 'entities') "
+  },
+  {
+   "name": "segs: 首段即通配",
+   "ok": true,
+   "note": "got=('api',) want=('api',) "
+  },
+  {
+   "name": "label 正向：真实调用存在 → 通过",
+   "ok": true,
+   "note": "got=True want=True "
+  },
+  {
+   "name": "label 反向：不存在的端点 → 不通过",
+   "ok": true,
+   "note": "got=False want=False unverified=['GET /api/no_such_endpoint/{id}']"
+  },
+  {
+   "name": "label 差分：questions 不许被 hypotheses 顶过去",
+   "ok": true,
+   "note": "got=True want=True matched=['/api/research/questions ⇒ client /api/research/questions'] unv=[]"
+  },
+  {
+   "name": "label 差分：命中的必须是同一段集的 client 调用",
+   "ok": true,
+   "note": "got=True want=True matched=['/api/research/questions ⇒ client /api/research/questions']"
+  },
+  {
+   "name": "label 多段：其中一段假 → 整条不通过",
+   "ok": true,
+   "note": "got=False want=False unv=['GET /api/nope/{id}']"
+  },
+  {
+   "name": "label 多段：两段都真 → 通过",
+   "ok": true,
+   "note": "got=True want=True "
+  },
+  {
+   "name": "label 多段：两段都假 → 两条都列出来",
+   "ok": true,
+   "note": "got=(False, 2) want=(False, 2) unv=['GET /api/nope1/{id}', 'GET /api/nope2']"
+  },
+  {
+   "name": "可抓到：FAKE_SHA",
+   "ok": true,
+   "note": "got=True want=True line=sha: 'a1b2c3.…99aa'"
+  },
+  {
+   "name": "severity=FAIL：FAKE_SHA",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 FAKE_SHA",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：FAKE_CONFIDENCE",
+   "ok": true,
+   "note": "got=True want=True line=confidence: 0.93,"
+  },
+  {
+   "name": "severity=FAIL：FAKE_CONFIDENCE",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 FAKE_CONFIDENCE",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：FAKE_OCR_CONF",
+   "ok": true,
+   "note": "got=True want=True line=conf 0.9868"
+  },
+  {
+   "name": "severity=FAIL：FAKE_OCR_CONF",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 FAKE_OCR_CONF",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：FAKE_LOCATOR",
+   "ok": true,
+   "note": "got=True want=True line='p.7 · block 3'"
+  },
+  {
+   "name": "severity=FAIL：FAKE_LOCATOR",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 FAKE_LOCATOR",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：FAKE_LOCATOR2",
+   "ok": true,
+   "note": "got=True want=True line=char 120–180"
+  },
+  {
+   "name": "severity=FAIL：FAKE_LOCATOR2",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 FAKE_LOCATOR2",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：SYNTH_HISTORY",
+   "ok": true,
+   "note": "got=True want=True line=const n = fnv(seed);"
+  },
+  {
+   "name": "severity=FAIL：SYNTH_HISTORY",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 SYNTH_HISTORY",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：HARDCODED_WORKSPACE",
+   "ok": true,
+   "note": "got=True want=True line=workspace_id: '9f3c21ab-0000'"
+  },
+  {
+   "name": "severity=FAIL：HARDCODED_WORKSPACE",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 HARDCODED_WORKSPACE",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：DEFAULT_ZERO_FALLBACK",
+   "ok": true,
+   "note": "got=True want=True line=mentions ?? 0"
+  },
+  {
+   "name": "severity=FAIL：DEFAULT_ZERO_FALLBACK",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 DEFAULT_ZERO_FALLBACK",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：FAKE_TIMESTAMP",
+   "ok": true,
+   "note": "got=True want=True line='2026-03-01 12:04'"
+  },
+  {
+   "name": "severity=FAIL：FAKE_TIMESTAMP",
+   "ok": true,
+   "note": "got='FAIL' want='FAIL' "
+  },
+  {
+   "name": "差分：换一行就不该命中 FAKE_TIMESTAMP",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：MOCK_TAG",
+   "ok": true,
+   "note": "got=True want=True line=kind: 'mock',"
+  },
+  {
+   "name": "severity=WARN：MOCK_TAG",
+   "ok": true,
+   "note": "got='WARN' want='WARN' "
+  },
+  {
+   "name": "差分：换一行就不该命中 MOCK_TAG",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：FIXED_FACT_ID",
+   "ok": true,
+   "note": "got=True want=True line='RUN-7f3a'"
+  },
+  {
+   "name": "severity=WARN：FIXED_FACT_ID",
+   "ok": true,
+   "note": "got='WARN' want='WARN' "
+  },
+  {
+   "name": "差分：换一行就不该命中 FIXED_FACT_ID",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "可抓到：ENDPOINT_LITERAL",
+   "ok": true,
+   "note": "got=True want=True line=ref: 'GET /api/nope'"
+  },
+  {
+   "name": "severity=WARN：ENDPOINT_LITERAL",
+   "ok": true,
+   "note": "got='WARN' want='WARN' "
+  },
+  {
+   "name": "差分：换一行就不该命中 ENDPOINT_LITERAL",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "不误伤真实写法：const x = data.mentions ?? null;",
+   "ok": true,
+   "note": "got=[] want=[] "
+  },
+  {
+   "name": "不误伤真实写法：year: node.year_usable_evidence === un",
+   "ok": true,
+   "note": "got=[] want=[] "
+  },
+  {
+   "name": "不误伤真实写法：sha: version.sha256,",
+   "ok": true,
+   "note": "got=[] want=[] "
+  },
+  {
+   "name": "不误伤真实写法：confidence: layer.confidence,",
+   "ok": true,
+   "note": "got=[] want=[] "
+  },
+  {
+   "name": "不误伤真实写法：locator: loc.page + '·' + loc.block_id",
+   "ok": true,
+   "note": "got=[] want=[] "
+  },
+  {
+   "name": "不误伤真实写法：count: payload.total_count,",
+   "ok": true,
+   "note": "got=[] want=[] "
+  },
+  {
+   "name": "扫描源非空：src 里确有文件可读",
+   "ok": true,
+   "note": "got=True want=True "
+  },
+  {
+   "name": "对照源非空：client.ts 确有请求路径",
+   "ok": true,
+   "note": "got=True want=True n=61"
+  },
+  {
+   "name": "真实 client.ts：/api/timeline 判通过（对照）",
+   "ok": true,
+   "note": "got=True want=True "
+  },
+  {
+   "name": "真实 client.ts：相近但不存在的端点判不通过",
+   "ok": true,
+   "note": "got=False want=False "
+  },
+  {
+   "name": "对照源为空时必须不通过（不是恒真）",
+   "ok": true,
+   "note": "got=False want=False "
+  }
+ ]
+}

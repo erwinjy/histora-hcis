@@ -1,0 +1,308 @@
+{
+  "_meta": {
+    "dataset": "reign_eras_ming",
+    "purpose": "Ming (and Southern Ming) reign-title -> CE year anchors for docs/28 Historical Calendar Engine.",
+    "rule_version": "reign_eras_ming/1",
+    "compiled_by": "HCIS RC0 implementer pass, 2026-10-05",
+    "honesty_note": "Start/end CE years are the conventional values carried in standard reign-title tables (综合《明史·本纪》与通行年号表). They were NOT machine-collated against a digital edition of the dynastic history in this build, so every row is CANDIDATE and no conversion may claim day-level authority from them. 改元 often happened inside a CE year (and 南明 dates are contested), which is recorded per row as yuan_start_uncertainty_days.",
+    "verification_status_default": "SECONDARY_TABLE_UNCOLLATED",
+    "confidence_default": 0.8,
+    "rows_requiring_manual_review": [
+      "弘光",
+      "隆武",
+      "绍武",
+      "泰昌"
+    ],
+    "variant_note": "variant_names carries the Traditional-Chinese form of the same reign title so that acquired traditional-text sources resolve; these are script aliases of one era, not different eras."
+  },
+  "eras": [
+    {
+      "reign_title": "洪武",
+      "sovereign": "太祖朱元璋",
+      "dynastic_name": "明",
+      "start_ce": 1368,
+      "end_ce": 1398,
+      "yuan_start_uncertainty_days": 60,
+      "variant_names": [
+        "吴（早期纪元）"
+      ],
+      "source": "通行明元年号表 / 《明史·太祖本纪》",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "建文",
+      "sovereign": "惠宗朱允炆",
+      "dynastic_name": "明",
+      "start_ce": 1399,
+      "end_ce": 1402,
+      "yuan_start_uncertainty_days": 60,
+      "variant_names": [
+        "允炆朝"
+      ],
+      "source": "通行明元年号表 / 《明史·恭闵帝本纪》；建文四年七月革除, 纪年存争议",
+      "confidence": 0.75,
+      "notes": "成祖即位后革除建文年号，史料或以『洪武三十二年/三十X年』记之，须保留原始表达。"
+    },
+    {
+      "reign_title": "永乐",
+      "sovereign": "成祖朱棣",
+      "dynastic_name": "明",
+      "start_ce": 1403,
+      "end_ce": 1424,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [
+        "永樂"
+      ],
+      "source": "通行明元年号表 / 《明史·成祖本纪》",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "洪熙",
+      "sovereign": "仁宗朱高炽",
+      "dynastic_name": "明",
+      "start_ce": 1425,
+      "end_ce": 1425,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [],
+      "source": "通行明元年号表",
+      "confidence": 0.88
+    },
+    {
+      "reign_title": "宣德",
+      "sovereign": "宣宗朱瞻基",
+      "dynastic_name": "明",
+      "start_ce": 1426,
+      "end_ce": 1435,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [],
+      "source": "通行明元年号表",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "正统",
+      "sovereign": "英宗朱祁镇",
+      "dynastic_name": "明",
+      "start_ce": 1436,
+      "end_ce": 1449,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [
+        "己巳之变（正统十四年）",
+        "正統"
+      ],
+      "source": "通行明元年号表",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "景泰",
+      "sovereign": "代宗朱祁钰",
+      "dynastic_name": "明",
+      "start_ce": 1450,
+      "end_ce": 1457,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [
+        "戍"
+      ],
+      "source": "通行明元年号表",
+      "confidence": 0.88
+    },
+    {
+      "reign_title": "天顺",
+      "sovereign": "英宗朱祁镇（复辟）",
+      "dynastic_name": "明",
+      "start_ce": 1457,
+      "end_ce": 1464,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [
+        "天順"
+      ],
+      "source": "通行明元年号表",
+      "confidence": 0.88
+    },
+    {
+      "reign_title": "成化",
+      "sovereign": "宪宗朱见深",
+      "dynastic_name": "明",
+      "start_ce": 1465,
+      "end_ce": 1487,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [],
+      "source": "通行明元年号表",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "弘治",
+      "sovereign": "孝宗朱祐樘",
+      "dynastic_name": "明",
+      "start_ce": 1488,
+      "end_ce": 1505,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [],
+      "source": "通行明元年号表",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "正德",
+      "sovereign": "武宗朱厚照",
+      "dynastic_name": "明",
+      "start_ce": 1506,
+      "end_ce": 1521,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [],
+      "source": "通行明元年号表",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "嘉靖",
+      "sovereign": "世宗朱厚熜",
+      "dynastic_name": "明",
+      "start_ce": 1522,
+      "end_ce": 1566,
+      "yuan_start_uncertainty_days": 60,
+      "variant_names": [],
+      "source": "通行明元年号表 / 《明史·世宗本纪》；嘉靖四十五年十二月改元隆庆",
+      "confidence": 0.85
+    },
+    {
+      "reign_title": "隆庆",
+      "sovereign": "穆宗朱载坖",
+      "dynastic_name": "明",
+      "start_ce": 1567,
+      "end_ce": 1572,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [
+        "隆福寺？非年号",
+        "隆慶"
+      ],
+      "source": "通行明元年号表",
+      "confidence": 0.88
+    },
+    {
+      "reign_title": "万历",
+      "sovereign": "神宗朱翊钧",
+      "dynastic_name": "明",
+      "start_ce": 1573,
+      "end_ce": 1620,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [
+        "萬曆"
+      ],
+      "source": "通行明元年号表 / 《明史·神宗本纪》",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "泰昌",
+      "sovereign": "光宗朱常洛",
+      "dynastic_name": "明",
+      "start_ce": 1620,
+      "end_ce": 1620,
+      "yuan_start_uncertainty_days": 90,
+      "variant_names": [],
+      "source": "通行明元年号表；泰昌仅数月, 有追尊/补用争议",
+      "confidence": 0.6,
+      "needs_review": true
+    },
+    {
+      "reign_title": "天启",
+      "sovereign": "熹宗朱由校",
+      "dynastic_name": "明",
+      "start_ce": 1621,
+      "end_ce": 1627,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [
+        "天啟"
+      ],
+      "source": "通行明元年号表 / 《明史·熹宗本纪》",
+      "confidence": 0.9
+    },
+    {
+      "reign_title": "崇祯",
+      "sovereign": "思宗朱由检（庄烈帝）",
+      "dynastic_name": "明",
+      "start_ce": 1628,
+      "end_ce": 1644,
+      "yuan_start_uncertainty_days": 45,
+      "variant_names": [
+        "永昌？（李自成大顺纪年，非明）",
+        "崇禎"
+      ],
+      "source": "通行明元年号表 / 《明史·庄烈帝本纪》；崇祯元年=1628, 崇祯十七年=1644（三月京师陷）",
+      "confidence": 0.9,
+      "reference_era": true
+    },
+    {
+      "reign_title": "弘光",
+      "sovereign": "安宗朱由崧（福王）",
+      "dynastic_name": "南明",
+      "start_ce": 1645,
+      "end_ce": 1645,
+      "yuan_start_uncertainty_days": 120,
+      "variant_names": [
+        "福王"
+      ],
+      "source": "南明通行纪年表 / 《南明史》（顾诚）通说：弘光元年=1645（乙酉，五月南京陷）；1644 年七月福王监国而未改元，故 start_ce 取 1645 而非 1644",
+      "confidence": 0.7,
+      "needs_review": true,
+      "reference_era": true
+    },
+    {
+      "reign_title": "隆武",
+      "sovereign": "绍宗朱聿键（唐王）",
+      "dynastic_name": "南明",
+      "start_ce": 1645,
+      "end_ce": 1646,
+      "yuan_start_uncertainty_days": 120,
+      "variant_names": [
+        "唐王"
+      ],
+      "source": "南明通行纪年表；隆武元年在乙酉(1645)七月/八月改元",
+      "confidence": 0.68,
+      "needs_review": true
+    },
+    {
+      "reign_title": "绍武",
+      "sovereign": "朱聿鐭（桂王, 广州）",
+      "dynastic_name": "南明",
+      "start_ce": 1646,
+      "end_ce": 1647,
+      "yuan_start_uncertainty_days": 30,
+      "variant_names": [
+        "紹武"
+      ],
+      "source": "南明通行纪年表；绍武只数十日",
+      "confidence": 0.55,
+      "needs_review": true
+    },
+    {
+      "reign_title": "永历",
+      "sovereign": "昭宗朱由榔（桂王）",
+      "dynastic_name": "南明",
+      "start_ce": 1646,
+      "end_ce": 1661,
+      "yuan_start_uncertainty_days": 120,
+      "variant_names": [
+        "桂王",
+        "由榔朝",
+        "朱由榔（1646–1659 纪年）",
+        "永曆"
+      ],
+      "source": "南明通行纪年表；1659 后曾去永历号改用己酉/干支纪年, 须保留原始表达",
+      "confidence": 0.7,
+      "needs_review": true
+    },
+    {
+      "reign_title": "监国",
+      "sovereign": "鲁王朱以海",
+      "dynastic_name": "南明",
+      "start_ce": 1645,
+      "end_ce": 1653,
+      "yuan_start_uncertainty_days": 150,
+      "variant_names": [
+        "鲁监国"
+      ],
+      "source": "南明通行纪年表；『监国』不是年号而是纪号, 引擎须按 dry 处理为 UNKNOWN 除非上下文给出岁阳",
+      "confidence": 0.45,
+      "needs_review": true,
+      "not_a_reign_title": true
+    }
+  ]
+}

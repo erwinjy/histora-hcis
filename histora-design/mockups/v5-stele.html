@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Histora 效果图 V5 · 碑林</title>
+<script src="data.js"></script><script src="common.js"></script>
+<style>
+:root{
+  --bg:#0a0a0b; --bg2:#0f0f11; --w:#f2efe8; --w2:#b9b6ae; --w3:#6e6c67; --rule:#232325; --rule2:#3a3a3d;
+  --seal:#b3261e; --lattice:#f2efe8;
+  --mono:"Cascadia Mono",ui-monospace,Consolas,"Noto Sans Mono",monospace;
+  --sans:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;height:1200px;overflow:hidden;background:var(--bg);color:var(--w);font:13px var(--sans)}
+.hdr{height:52px;display:flex;align-items:center;padding:0 34px;border-bottom:1px solid var(--rule);gap:22px}
+.hdr .b{font:600 12px var(--mono);letter-spacing:.42em;color:var(--w)}
+.hdr .sp{flex:1}
+.hdr .t{font:10px var(--mono);letter-spacing:.18em;color:var(--w3)}
+.hdr .t b{color:var(--w)}
+.main{display:grid;grid-template-columns:560px minmax(0,1fr) 400px;height:1096px}
+/* stele column */
+.stele{border-right:1px solid var(--rule);padding:38px 34px 0;display:flex;flex-direction:column;gap:0;overflow:hidden}
+.stele .q{font:400 40px/1.32 var(--serif);color:var(--w);letter-spacing:.005em}
+.stele .meta{margin-top:20px;font:11px var(--mono);color:var(--w3);line-height:2;letter-spacing:.04em}
+.stele .meta b{color:var(--w2)}
+.rungs{margin-top:34px;border-top:1px solid var(--rule)}
+.rungs div{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:13px 0;
+  border-bottom:1px solid var(--rule);font:11px var(--mono);color:var(--w3);letter-spacing:.1em}
+.rungs div b{font:400 15px var(--serif);color:var(--w2);letter-spacing:.06em}
+.rungs div i{font-style:normal;color:var(--rule2)}
+.rungs div.on{color:var(--w);padding-left:14px;margin-left:-14px;border-left:3px solid var(--w)}
+.rungs div.on b{color:var(--w)}
+.rungs div.on i{color:var(--w)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);margin-top:auto}
+.stat div{background:var(--bg);padding:14px 0 14px 14px}
+.stat span{display:block;font:9px var(--mono);letter-spacing:.2em;color:var(--w3)}
+.stat b{display:block;font:400 30px/1.1 var(--mono);color:var(--w);margin-top:3px;font-variant-numeric:tabular-nums}
+/* lattice sphere */
+.field{position:relative;overflow:hidden;background:
+  linear-gradient(transparent 0 39px,var(--rule) 39px 40px) 0 0/100% 40px,
+  linear-gradient(90deg,transparent 0 39px,var(--rule) 39px 40px) 0 0/40px 100%}
+.field canvas{position:absolute;inset:0;width:100%;height:100%}
+.field .cap{position:absolute;left:26px;top:22px;font:10px var(--mono);letter-spacing:.2em;color:var(--w3)}
+.field .cap b{display:block;font:400 22px var(--serif);color:var(--w);letter-spacing:.1em;margin-bottom:5px}
+.field .axes{position:absolute;right:26px;top:22px;text-align:right;font:9.5px var(--mono);color:var(--w3);line-height:1.9}
+.field .axes b{color:var(--w2)}
+.field .legend{position:absolute;left:26px;bottom:22px;font:9.5px var(--mono);color:var(--w3);line-height:1.9}
+.field .legend em{font-style:normal;color:var(--seal)}
+.field .legend b{color:var(--w2)}
+.field .note{position:absolute;right:26px;bottom:22px;max-width:330px;font:9.5px/1.8 var(--mono);color:var(--w3);
+  border-top:1px solid var(--rule2);padding-top:8px;text-align:right}
+/* right rail */
+.rail{border-left:1px solid var(--rule);display:flex;flex-direction:column;overflow:hidden}
+.ph{padding:10px 18px 7px;font:9px var(--mono);letter-spacing:.28em;color:var(--w3);border-bottom:1px solid var(--rule)}
+.ph b{color:var(--w);letter-spacing:.14em}
+.quote{padding:15px 20px;font:400 18px/1.8 var(--serif);color:var(--w);border-bottom:1px solid var(--rule)}
+.quote .hl{color:var(--seal);border-bottom:2px solid var(--seal)}
+.quote .cite{display:block;margin-top:14px;font:10px var(--mono);color:var(--w3);letter-spacing:.06em;line-height:1.8}
+.quote .cite b{color:var(--w2)}
+.warn{padding:8px 18px;font:10px var(--mono);letter-spacing:.06em;color:var(--seal);border-bottom:1px solid var(--rule);
+  background:rgba(179,38,30,.07)}
+.infl{padding:14px 18px;border-bottom:1px solid var(--rule);display:flex;align-items:flex-end;gap:14px}
+.infl .a{font:400 62px/0.82 var(--mono);color:var(--w);font-variant-numeric:tabular-nums}
+.infl .arrow{font:400 22px var(--mono);color:var(--w3);padding-bottom:6px}
+.infl .b{font:400 40px/0.85 var(--mono);color:var(--w)}
+.infl .t{font:9.5px/1.8 var(--mono);color:var(--w3);flex:1;padding-bottom:4px}
+.infl .t em{font-style:normal;color:var(--seal)}
+.seal{position:absolute;right:24px;top:14px;width:52px;height:52px;border:2px solid var(--seal);color:var(--seal);
+  display:flex;align-items:center;justify-content:center;font:400 15px var(--serif);letter-spacing:.02em;
+  transform:rotate(-6deg);opacity:.9}
+.rows{border-bottom:1px solid var(--rule)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:5px 18px;font:10px var(--mono);
+  color:var(--w3);border-top:1px solid var(--rule);letter-spacing:.05em}
+.rows div:first-child{border-top:0}
+.rows b{color:var(--w);font-weight:600;text-align:right}
+.rows b.s{color:var(--seal)}
+.fac{padding:12px 18px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:92px 1fr;gap:12px}
+.fac svg{width:92px;height:132px;border:1px solid var(--rule2)}
+.ocr div{display:flex;gap:8px;font:13px var(--serif);color:var(--w2);padding:2px 0;align-items:baseline}
+.ocr div.on{color:var(--w);border-bottom:1px solid var(--w)}
+.ocr em{font:8.5px var(--mono);color:var(--w3);font-style:normal;min-width:40px;text-align:right}
+.v{padding:10px 18px;font:9.5px/1.7 var(--mono);color:var(--w3);letter-spacing:.04em}
+.v b{color:var(--w2)}
+</style></head><body>
+<div class="hdr"><div class="b">史 鑑</div>
+  <div class="t">HISTORICAL CAUSAL INTELLIGENCE SYSTEM</div><div class="sp"></div>
+  <div class="t">APP <b id="av"></b> · SCHEMA <b id="sv"></b></div>
+  <div class="t">STORAGE <b>READY</b></div><div class="t">API <b>LIVE :8765</b></div></div>
+<div class="main">
+  <div class="stele">
+    <div class="q" id="q"></div>
+    <div class="meta" id="meta"></div>
+    <div class="rungs" id="rungs"></div>
+    <div class="stat" id="stat"></div>
+  </div>
+  <div class="field"><canvas id="cv"></canvas>
+    <div class="cap"><b>知识球</b>KNOWLEDGE SPHERE · 全局导航器</div>
+    <div class="axes" id="axes"></div>
+    <div class="legend" id="legend"></div>
+    <div class="note" id="note"></div>
+  </div>
+  <div class="rail">
+    <div class="ph"><b>对象</b> · 史料主张 SOURCE CLAIM</div>
+    <div class="quote" id="quote"></div>
+    <div class="warn" id="warn"></div>
+    <div class="ph" style="position:relative"><b>通胀</b> · RAW vs INDEPENDENT<span class="seal">議</span></div>
+    <div class="infl"><span class="a" id="raw"></span><span class="arrow">→</span><span class="b" id="ind"></span>
+      <span class="t" id="invt"></span></div>
+    <div class="rows" id="rows1"></div>
+    <div class="ph"><b>影印几何</b> · 真实 BBOX</div>
+    <div class="fac"><svg id="facsvg" viewBox="0 0 104 150"></svg><div class="ocr" id="ocr"></div></div>
+    <div class="v" id="refuse"></div>
+    <div class="ph"><b>复现与诚实度</b></div>
+    <div class="rows" id="rows2"></div>
+    <div class="v" id="mods"></div>
+  </div>
+</div>
+<script>
+const V=window.HISTORA_VIEW,C=V.corpus,Q=V.question||{},cd=V.cd||{},src=cd.source||{},loc=cd.location||{};
+document.getElementById('av').textContent=V.D.health.app_version;
+document.getElementById('sv').textContent=V.D.health.schema_version;
+document.getElementById('q').textContent=Q.question||'';
+document.getElementById('meta').innerHTML=
+ `STATUS <b>${Q.status}</b><br>SCOPE <b>${JSON.stringify(Q.scope||{})}</b><br>`+
+ `时间窗 <b>1600–1700 / 年</b> · 地点 <b>京師 開封</b><br>`+
+ `工作区 <b>${(V.storage.workspace_root||'').split('\\').pop()}</b>`;
+document.getElementById('rungs').innerHTML=[['RAW','原始史料','—'],['CLAIM','史料主张','2,742'],
+ ['OBS','观察','66'],['FACT','事实判定','1,128'],['INTERP','解释','未建模'],
+ ['CAUSAL','因果判定','未建模'],['BEHAV','行为心理','未建模'],['CFT','反事实','未建模']]
+ .map((l,i)=>`<div class="${i===1?'on':''}"><i>${String(i+1).padStart(2,'0')}</i><b>${l[1]}</b><i>${l[2]}</i></div>`).join('');
+document.getElementById('stat').innerHTML=[['CLAIMS',C.claims],['ENTITIES',C.entities],
+ ['OBSERVATIONS',C.observations],['FACT CANDIDATES',C.facts]]
+ .map(s=>`<div><span>${s[0]}</span><b>${(s[1]??0).toLocaleString('en-US')}</b></div>`).join('');
+document.getElementById('quote').innerHTML=(V.claim.text||'').replace(/(陰兵亂)/,'<span class="hl">$1</span>')+
+ `<span class="cite">— <b>${V.short(src.filename,24)}</b><br>${loc.block_id} · char ${loc.char_start}–${loc.char_end} · sha256 ${(src.sha256||'').slice(0,14)}…<br>predicate <b>${cd.claim.predicate}</b> · conf <b>${V.claim.confidence}</b> · ${V.claim.epistemic_status}</span>`;
+document.getElementById('warn').textContent='⌐ '+(cd.banner||'').split('/')[0].trim();
+document.getElementById('raw').textContent=V.infl.raw;
+document.getElementById('ind').textContent=V.infl.indep;
+document.getElementById('invt').innerHTML=`FactCandidate ${V.id4(V.infl.id)}<br><em>${V.infl.status}</em> · conf ${V.infl.confidence}<br>候选值 ${V.infl.values.length} 个并存，系统不强行统一`;
+const rows=(a)=>a.map(r=>`<div><span>${r[0]}</span><b class="${r[2]||''}">${r[1]}</b></div>`).join('');
+document.getElementById('rows1').innerHTML=
+ rows([['GENEALOGY STATUS',V.genealogy.status],['RAW SOURCES',V.genealogy.raw_source_count],
+  ['INDEPENDENT CLUSTERS',V.genealogy.independent_cluster_count,'s'],['CLUSTER ROWS',V.clusters.length]])+
+ rows([['RELATION','POSSIBLY_DEPENDS_ON'],['THRESHOLD 0.02 并簇','KNOWN_LIMITATION','s']])+
+ rows([['COVERAGE CELLS',C.coverage_cells],['LEVEL','VERY_LOW','s']])+
+ rows([['CONFLICT MEMBERS',(V.conflicts[0]||{}).member_count],['CONFLICT STATUS',V.conflicts[0].status,'s']])+
+ rows([['VARIANT READINGS',(V.variants&&V.variants.readings&&V.variants.readings.readings||[]).length],
+  ['DETECTION',(V.variants||{}).detection_method]]);
+const bs=V.boxes,mx=Math.max.apply(null,bs.map(b=>b.bbox[2]))||1,my=Math.max.apply(null,bs.map(b=>b.bbox[3]))||1;
+const sx=98/mx,sy=142/my;
+document.getElementById('facsvg').innerHTML=`<rect x=".5" y=".5" width="103" height="149" fill="none" stroke="#3a3a3d"/>`+
+ bs.map((b,i)=>`<rect x="${(3+b.bbox[0]*sx).toFixed(1)}" y="${(3+b.bbox[1]*sy).toFixed(1)}" width="${((b.bbox[2]-b.bbox[0])*sx).toFixed(1)}" height="${((b.bbox[3]-b.bbox[1])*sy).toFixed(1)}" fill="${i===0?'rgba(242,239,232,.16)':'none'}" stroke="${i===0?'#f2efe8':'#6e6c67'}" stroke-width="${i===0?1.4:.6}"/>`).join('');
+document.getElementById('ocr').innerHTML=V.ocrLines.slice(0,7).map((l,i)=>
+ `<div class="${i===0?'on':''}"><em>${(l.conf||0).toFixed(4)}</em>${V.short(l.text,14)}</div>`).join('');
+document.getElementById('refuse').innerHTML='原图未经 HTTP 提供：<b>GET /vault 实测 404</b>，page_image 仅返回本地路径与 note。此处只呈现 <b>真实 bbox 几何</b>与逐行置信，不放置占位扫描图。已提 CONTRACT_CHANGE_PROPOSAL §1。';
+document.getElementById('rows2').innerHTML=V.runs.slice(0,2).map(r=>
+ rows([['RUN '+V.id4(r.id),V.short(r.query,16)],['EVIDENCE SET HASH',r.evidence_set_hash.slice(0,14)+'…'],
+  ['ROUTING POLICY',r.routing_policy_version,'s']])).join('');
+document.getElementById('mods').innerHTML=Object.keys(V.modules.optional_routers).map(k=>{const v=V.modules.optional_routers[k];
+ return `<div style="margin-bottom:4px">${k} · <b>${v.mounted?'mounted':'NOT MOUNTED'}</b></div>`;}).join('')+
+ `<div style="margin-bottom:4px">adapters · <b>${V.modules.adapters.status}</b></div>
+  <div style="margin-bottom:4px">question_detail · <b>500 research.py:53</b> → 球壳1 假说无数据</div>
+  <div>timeline · 已解析 <b>${C.timeline_total}</b> / 未解析入账 <b>${C.timeline_dropped}</b></div>`;
+document.getElementById('axes').innerHTML=
+ `极轴 <b>年代 ${V.yMin}→${V.yMax}</b><br>经线 <b>地点（${V.placeOrder.length} 值）</b><br>`+
+ `壳层 <b>认识论层级 0–4</b><br>实心 <b>独立簇数</b> · 线框 <b>raw 条数</b><br>`+
+ `渲染 <b>${V.nodes.length}</b> / ${(C.graph_nodes||0).toLocaleString('en-US')} 节点`;
+document.getElementById('legend').innerHTML=
+ `白 = 已判定 · 灰 = 未判定<br><em>红 = DISPUTED / UNKNOWN</em>（朱印色仅此二用）<br>`+
+ `<b>◌ 外框 = raw &gt; independent 的抄录通胀</b><br>下缘亮带 = 未定时条目，不隐藏`;
+document.getElementById('note').innerHTML=
+ `投影 ${C.engine} · ${C.snapshot} · derived_only=true<br>`+
+ `分带 ${Object.keys(V.bands).map(k=>k+'='+V.bands[k]).join(' / ')}<br>`+
+ `边仅取真实关系：SOURCED_FROM_VERSION / ATTESTED_AT / MENTIONS / HAS_ALIAS / SUPPORTS`;
+/* luminous lattice sphere */
+const cv=document.getElementById('cv'),dpr=2;
+cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;
+const CX=cv.width*0.52,CY=cv.height*0.48,RAD=Math.min(cv.width*0.36,cv.height*0.42);
+const P=V.nodes.map(n=>{const p=V.project(n);return{n:n,x:p.x,y:p.y,z:p.z,band:p.band};});
+const byN={};P.forEach(p=>byN[p.n.id]=p);
+let rot=0.9,tilt=0.34;
+const rOf=n=>n.shell===0?11:Math.max(2,Math.min(8,2+(n.indep||0)*1.3+(n.mentions||0)*.14+(n.raw||0)*.005));
+const R3=p=>{const x=p.x*Math.cos(rot)-p.z*Math.sin(rot),z=p.x*Math.sin(rot)+p.z*Math.cos(rot);
+ return{x:x*RAD,y:(p.y*Math.cos(tilt)-z*Math.sin(tilt))*RAD,z:z,d:(z+1.2)/2.4};};
+function latline(lat,st,dash){const g=cv.getContext('2d');g.beginPath();
+ for(let a=0;a<=120;a++){const t=a/120*Math.PI*2,rr=Math.cos(lat);
+  const X=CX+rr*Math.cos(t)*RAD,Y=CY+(Math.sin(lat)*Math.cos(tilt)+rr*Math.sin(t)*Math.sin(tilt))*RAD;
+  a?g.lineTo(X,Y):g.moveTo(X,Y);}
+ g.strokeStyle=st;g.lineWidth=1;if(dash)g.setLineDash([1,5]);g.stroke();g.setLineDash([]);}
+function draw(){const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ for(let m=0;m<12;m++){g.beginPath();
+  for(let a=0;a<=110;a++){const lat=-1.57+a/110*3.14,lon=m*Math.PI/6+rot;
+   const x=Math.cos(lat)*Math.cos(lon),y=Math.sin(lat),z=Math.cos(lat)*Math.sin(lon);
+   const X=CX+x*RAD,Y=CY+(y*Math.cos(tilt)-z*Math.sin(tilt))*RAD;
+   a?g.lineTo(X,Y):g.moveTo(X,Y);}
+  g.strokeStyle='rgba(242,239,232,.11)';g.lineWidth=1;g.stroke();}
+ [-1.1,-0.55,0,0.55,1.1].forEach(l=>latline(l,'rgba(242,239,232,.07)'));
+ latline(0.72,'rgba(242,239,232,.26)',true);
+ [0.2,0.44,0.7,0.95].forEach(r=>{g.beginPath();
+  for(let a=0;a<=110;a++){const t=a/110*Math.PI*2;
+   const X=CX+Math.cos(t)*r*RAD*Math.cos(tilt),Y=CY+Math.sin(t)*r*RAD;
+   a?g.lineTo(X,Y):g.moveTo(X,Y);}
+  g.strokeStyle='rgba(242,239,232,.09)';g.lineWidth=1;g.stroke();});
+ V.edges.forEach(e=>{const a=byN[e.from],b=byN[e.to];if(!a||!b)return;
+  const A=R3(a),B=R3(b),con=e.relation.indexOf('CONTRADICT')>=0,sup=e.relation.indexOf('SUPPORT')>=0;
+  g.beginPath();g.moveTo(CX+A.x,CY+A.y);g.lineTo(CX+B.x,CY+B.y);
+  g.strokeStyle=con?'rgba(179,38,30,.85)':sup?'rgba(242,239,232,.5)':'rgba(242,239,232,.05)';
+  g.lineWidth=(con?1.6:sup?1.2:.5)*dpr;g.stroke();});
+ P.slice().sort((u,w)=>R3(u).z-R3(w).z).forEach(p=>{const q=R3(p),n=p.n,r=rOf(n)*dpr*(.68+q.d*.6);
+  const disp=n.status==='DISPUTED'||n.status==='UNKNOWN'||n.status==='UNSUPPORTED';
+  const c=disp?'#b3261e':(n.shell===0?'#b3261e':'#f2efe8');
+  if(n.raw>0&&n.indep!=null){g.strokeStyle='rgba(242,239,232,.14)';g.lineWidth=1*dpr;
+   g.strokeRect(CX+q.x-r*2.2,CY+q.y-r*2.2,r*4.4,r*4.4);}
+  g.globalAlpha=.28+q.d*.72;
+  if(n.kind==='SOURCE_VERSION'){g.fillStyle=c;g.fillRect(CX+q.x-r,CY+q.y-r,r*2,r*2);}
+  else if(n.kind==='FACT'){g.strokeStyle=c;g.lineWidth=1.6*dpr;
+   g.beginPath();g.arc(CX+q.x,CY+q.y,r,0,6.284);g.stroke();}
+  else{g.fillStyle=c;g.beginPath();g.arc(CX+q.x,CY+q.y,r*.8,0,6.284);g.fill();}
+  g.globalAlpha=1;
+  if(n.selected){g.strokeStyle='#f2efe8';g.lineWidth=1.4*dpr;
+   g.beginPath();g.moveTo(CX+q.x-r*2.6,CY+q.y);g.lineTo(CX+q.x+r*2.6,CY+q.y);
+   g.moveTo(CX+q.x,CY+q.y-r*2.6);g.lineTo(CX+q.x,CY+q.y+r*2.6);g.stroke();}
+  if((n.shell<=2||n.selected)&&r>3.4*dpr){g.font=(9*dpr)+'px ui-monospace';
+   g.fillStyle='rgba(242,239,232,'+(.26+q.d*.45).toFixed(2)+')';
+   g.fillText(V.short(n.label,9),CX+q.x+r+6,CY+q.y+3);}});}
+draw();(function s(){rot+=.001;draw();requestAnimationFrame(s);})();
+</script></body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Histora B · 静默深场</title>
+<script src="data.js"></script><script src="common.js"></script>
+<style>
+:root{
+  --bg:#0a0c0f; --ink:#e7eaee; --ink2:#8d959e; --ink3:#565e68; --dim:#2a3038;
+  --brass:#c9b27a; --brass-d:rgba(201,178,122,.16);
+  --sans:system-ui,"Segoe UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;height:1200px;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;inset:0;pointer-events:none}
+.tl{position:absolute;left:64px;top:52px;width:560px}
+.tl .brand{font:400 13px var(--serif);letter-spacing:.36em;color:var(--ink2)}
+.tl .q{margin-top:26px;font:400 24px/1.5 var(--serif);color:var(--ink)}
+.tl .s{margin-top:14px;font:13px var(--sans);color:var(--ink3)}
+.fig{position:absolute;left:64px;bottom:56px;display:flex;gap:52px}
+.fig div span{display:block;font:12px var(--sans);color:var(--ink3)}
+.fig div b{display:block;font:300 34px/1.15 var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.insp{position:absolute;right:64px;top:52px;width:432px;pointer-events:auto}
+.insp .k{font:12px var(--sans);letter-spacing:.18em;color:var(--brass);text-transform:uppercase}
+.insp .txt{margin-top:20px;font:400 25px/1.68 var(--serif);color:var(--ink)}
+.insp .txt .hl{color:var(--brass)}
+.insp .meta{margin-top:18px;font:13.5px/1.95 var(--sans);color:var(--ink2)}
+.insp .meta i{font-style:normal;color:var(--ink3)}
+.hr{height:1px;background:var(--dim);margin:30px 0}
+.trace{list-style:none;margin:0;padding:0}
+.trace li{display:flex;gap:18px;padding:6px 0;font:13.5px var(--sans);color:var(--ink2)}
+.trace li span{width:70px;flex:none;font-size:12px;color:var(--ink3);padding-top:2px}
+.trace li code{font:12px var(--mono);color:var(--ink2)}
+.act{margin-top:24px;display:inline-block;padding:9px 18px;border:1px solid rgba(201,178,122,.42);
+  color:var(--brass);font:13.5px var(--sans);cursor:pointer}
+.infl{margin-top:34px;display:flex;align-items:flex-end;gap:18px}
+.infl .a{font:300 44px/1 var(--mono);color:var(--ink);letter-spacing:-.03em}
+.infl .b{font:300 44px/1 var(--mono);color:var(--brass);letter-spacing:-.03em}
+.infl .t{flex:1;font:12.5px/1.7 var(--sans);color:var(--ink3);padding-bottom:6px}
+.tr{position:absolute;right:64px;bottom:56px;width:432px;font:12.5px/1.9 var(--sans);color:var(--ink3)}
+.tr b{color:var(--ink2);font-weight:500}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="ui">
+  <div class="tl">
+    <div class="brand">史鑑</div>
+    <div class="q" id="q"></div>
+    <div class="s" id="s"></div>
+  </div>
+  <div class="fig" id="fig"></div>
+  <div class="insp">
+    <div class="k">史料主张 · 认识论第 2 级</div>
+    <div class="txt" id="txt"></div>
+    <div class="meta" id="meta"></div>
+    <div class="hr"></div>
+    <ul class="trace" id="trace"></ul>
+    <div class="act">定位到影印行</div>
+    <div class="infl"><span class="a" id="raw"></span><span style="color:var(--ink3);font-size:22px;padding-bottom:9px">→</span>
+      <span class="b" id="ind"></span><span class="t" id="why"></span></div>
+  </div>
+  <div class="tr" id="tr"></div>
+</div>
+<script>
+const V=window.HISTORA_VIEW,C=V.corpus,Q=V.question||{},cd=V.cd||{},src=cd.source||{},loc=cd.location||{};
+document.getElementById('q').textContent=Q.question||'';
+document.getElementById('s').textContent='崇禎二年 · 京師／開封 · 十份史料版本 · 尚未裁定';
+document.getElementById('fig').innerHTML=[
+ [C.claims.toLocaleString('en-US'),'条主张'],
+ [C.entities.toLocaleString('en-US'),'个实体'],
+ [C.observations,'条观测'],
+ [V.genealogy.raw_source_count+' → '+V.genealogy.independent_cluster_count,'原始 / 独立簇']]
+ .map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+document.getElementById('txt').innerHTML=(V.claim.text||'').replace(/(陰兵亂)/,'<span class="hl">$1</span>');
+document.getElementById('meta').innerHTML=`計六奇《明季北略》卷一<br><i>ASSERTED</i> · 置信 ${V.claim.confidence} · 谓词「${cd.claim.predicate||'未分类'}」`;
+const tr=[['证据',(cd.evidence||[]).map(e=>e.type+' conf '+e.confidence).join(' / ')||'尚无证据行'],
+ ['版本',V.short(src.filename,28)],['位置',`${loc.block_id} · char ${loc.char_start}–${loc.char_end}`],
+ ['校验',`sha256 ${(src.sha256||'').slice(0,14)}…`]];
+document.getElementById('trace').innerHTML=tr.map(r=>
+ `<li><span>${r[0]}</span><div>${/[a-z0-9]{10,}/.test(r[1])?`<code>${r[1]}</code>`:r[1]}</div></li>`).join('');
+document.getElementById('raw').textContent=V.infl.raw;
+document.getElementById('ind').textContent=V.infl.indep;
+document.getElementById('why').innerHTML='原始记载条数按谱系去重后的独立来源簇数。互抄不计为多份证据。';
+document.getElementById('tr').innerHTML=
+ `界面只渲染权重最高的 <b>64</b> 个节点，投影真值共 <b>${C.graph_nodes.toLocaleString('en-US')}</b> 节点 / <b>${C.graph_edges.toLocaleString('en-US')}</b> 边。<br>`+
+ `时间轴已解析 <b>${C.timeline_total}</b>、未解析 <b>${C.timeline_dropped}</b> 条如实保留；覆盖 <b>${C.coverage_cells}</b> 格全部 VERY_LOW。<br>`+
+ `假说层与影印像素暂不可用：<b>问题详情接口 500</b>、<b>/vault 无静态路由</b>。`;
+/* ---- the field: one accent, everything else neutral ---- */
+const cv=document.getElementById('cv'),dpr=2;
+cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+const CX=cv.width*0.42,CY=cv.height*0.52,RAD=Math.min(cv.width*0.30,cv.height*0.40);
+let rot=-0.62,tilt=0.30,drag=null;
+const weight=n=>(n.indep||0)*3+(n.mentions||0)*0.3+(n.claims||0)*0.006+(n.raw||0)*0.012+(n.shell===0?99:0);
+const keep=V.nodes.slice().sort((a,b)=>weight(b)-weight(a)).slice(0,64);
+const P=keep.map(n=>{const p=V.project(n);return{n:n,x:p.x,y:p.y,z:p.z};});
+const byN={};P.forEach(p=>byN[p.n.id]=p);
+const rOf=n=>n.shell===0?8:Math.max(3,Math.min(10,3+Math.sqrt(weight(n))*1.4));
+const R3=p=>{const x=p.x*Math.cos(rot)-p.z*Math.sin(rot),z=p.x*Math.sin(rot)+p.z*Math.cos(rot);
+ return{x:x*RAD,y:(p.y*Math.cos(tilt)-z*Math.sin(tilt))*RAD,z:z,d:(z+1.2)/2.4};};
+function draw(){const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ g.strokeStyle='rgba(255,255,255,.055)';g.lineWidth=1;
+ [0.5,1].forEach(r=>{g.beginPath();
+  for(let a=0;a<=160;a++){const t=a/160*Math.PI*2;
+   const X=CX+Math.cos(t)*r*RAD,Y=CY+Math.sin(t)*r*RAD;a?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();});
+ [-0.55,0,0.55].forEach(lat=>{g.beginPath();
+  for(let a=0;a<=160;a++){const t=a/160*Math.PI*2,rr=Math.cos(lat);
+   const X=CX+rr*Math.cos(t)*RAD,Y=CY+(Math.sin(lat)*Math.cos(tilt)+rr*Math.sin(t)*Math.sin(tilt))*RAD;
+   a?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();});
+ const sel=P.find(p=>p.n.selected)||P.find(p=>p.n.shell===0);
+ if(sel){const s=R3(sel);
+  g.strokeStyle='rgba(201,178,122,.42)';g.lineWidth=1;
+  V.edges.filter(e=>e.from===sel.n.id||e.to===sel.n.id).forEach(e=>{
+   const o=byN[e.from===sel.n.id?e.to:e.from];if(!o)return;const q=R3(o);
+   g.beginPath();g.moveTo(s.x+CX,s.y+CY);g.lineTo(q.x+CX,q.y+CY);g.stroke();});}
+ P.slice().sort((u,w)=>R3(u).z-R3(w).z).forEach(p=>{const q=R3(p),n=p.n,r=rOf(n)*dpr*(.75+q.d*.45);
+  const hot=n.selected||n.shell===0;
+  g.globalAlpha=hot?0.95:0.16+q.d*0.34;
+  g.fillStyle=hot?'#c9b27a':'#c8ced6';
+  g.beginPath();g.arc(CX+q.x,CY+q.y,r,0,6.284);g.fill();
+  if(hot){g.globalAlpha=.2;g.strokeStyle='#c9b27a';g.lineWidth=1*dpr;
+   g.beginPath();g.arc(CX+q.x,CY+q.y,r*2.6,0,6.284);g.stroke();}
+  g.globalAlpha=1;});}
+draw();
+cv.addEventListener('mousedown',e=>drag=[e.clientX,e.clientY,rot,tilt]);
+addEventListener('mouseup',()=>drag=null);
+addEventListener('mousemove',e=>{if(!drag)return;
+ rot=drag[2]+(e.clientX-drag[0])*0.005;tilt=Math.max(-1.2,Math.min(1.2,drag[3]+(e.clientY-drag[1])*0.004));draw();});
+</script></body></html>

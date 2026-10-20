@@ -1,0 +1,341 @@
+{
+ "measured_at": "2026-10-11T11:05:23+00:00",
+ "served_database": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\資料庫\\hcis.db",
+ "gap": "GAP-E15",
+ "verdict": "PASS",
+ "db_geometry_scan": {
+  "database": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\資料庫\\hcis.db",
+  "tables": 88,
+  "geometry_columns": {}
+ },
+ "calibration": {
+  "database": "C:\\Users\\手艺人\\AppData\\Local\\Temp\\tmp99tigp9f\\fake.db",
+  "tables": 1,
+  "geometry_columns": {
+   "places": {
+    "columns": [
+     "latitude",
+     "longitude"
+    ],
+    "rows_with_value": 1,
+    "total_rows": 1
+   }
+  }
+ },
+ "payload_scan": {
+  "openapi_http": 200,
+  "openapi_transport": null,
+  "sampled": 5,
+  "per_route": {
+   "/api/entities": {
+    "http": 200,
+    "geo_keys": 0,
+    "declared_in_openapi": true
+   },
+   "/api/graph": {
+    "http": 200,
+    "geo_keys": 0,
+    "declared_in_openapi": true
+   },
+   "/api/sources": {
+    "http": 200,
+    "geo_keys": 0,
+    "declared_in_openapi": true
+   },
+   "/api/research/questions": {
+    "http": 200,
+    "geo_keys": 0,
+    "declared_in_openapi": true
+   },
+   "/api/fact_candidates": {
+    "http": 200,
+    "geo_keys": 0,
+    "declared_in_openapi": true
+   }
+  },
+  "geo_key_hits": []
+ },
+ "external_state": {
+  "providers_http": 200,
+  "providers_transport": null,
+  "candidates_http": 200,
+  "candidates_transport": null,
+  "provider_statuses": {},
+  "candidates_geo": [],
+  "candidates_shape": [
+   "count",
+   "epistemic_status",
+   "items",
+   "note"
+  ],
+  "note": "外部候选只能作为候选；坐标若出现必须带 provider/licence 一类的来源字段"
+ },
+ "gazetteer_state": {
+  "alias_file": "hcis/backend/hcis/data/place_aliases.json",
+  "alias_entries": 31,
+  "alias_entries_with_geometry": 0,
+  "alias_keys_sampled": [
+   "alias",
+   "canonical",
+   "confidence",
+   "context",
+   "note",
+   "requires_expert_review",
+   "source",
+   "valid_time_end",
+   "valid_time_start"
+  ],
+  "http": 200,
+  "transport": null,
+  "live_components": {
+   "internal_place_resolver": {
+    "status": "RESOURCES_MISSING",
+    "version": "records=4",
+    "detail": "DEMO SEED ONLY - unsourced rows, must be replaced by a WHG/CHGIS export before any research use. records=4; pool_origin=DEMO_SEED_ONLY: unsourced, replace with a WHG/CHGIS export; offline=True; stages=recogniser/ranker/linker; time_scoped_aliases=True; errors=none"
+   },
+   "t_res": {
+    "status": "RESOURCES_MISSING",
+    "version": "t_res@25e662fb932f",
+    "detail": "T-Res code not checked out at C:\\Users\\手艺人\\.hcis\\third_party\\T-Res. locked_commit=25e662fb932f(dev); checkout=C:\\Users\\手艺人\\.hcis\\third_party\\T-Res code_present=False checkout_commit=None; legacy_env={'interpreter': None, 'exists': None, 'python': None, 't_res_import': None, 'flair': None, 'torch': N"
+   },
+   "mapreader": {
+    "status": "RESOURCES_MISSING",
+    "version": "",
+    "detail": "{\"core_env\": {\"mapreader\": false, \"mapreader_version\": null, \"torch\": false, \"torch_version\": null}, \"dedicated_env\": {\"configured\": false, \"exists\": null, \"interpreter\": null}, \"enable_reason\": \"no_historical_map_source_ingested_and_no_env_flag\", \"feature_enabled\": false, \"lazy\": true, \"locked_comm"
+   }
+  }
+ },
+ "core_independence": {
+  "optional": {
+   "model_control": {
+    "mounted": true
+   },
+   "acquisition": {
+    "mounted": true
+   },
+   "philology": {
+    "mounted": false,
+    "reason": "ModuleNotFoundError: No module named 'hcis.api.routes.philology'"
+   },
+   "models": {
+    "mounted": true,
+    "aliases": [
+     "/api/models"
+    ]
+   },
+   "external": {
+    "mounted": false,
+    "reason": "ImportError: simulated absence of hcis.api.routes.external"
+   },
+   "gates": {
+    "mounted": true
+   }
+  },
+  "core": {
+   "/health": 200,
+   "/api/gates": 200,
+   "/api/storage/status": 200,
+   "/api/sources?limit=1": 503,
+   "/api/external/providers": 404
+  },
+  "lazy_at_startup": [],
+  "heavy_after_requests": [
+   "cv2",
+   "paddle",
+   "paddleocr"
+  ],
+  "rc": 0,
+  "measured": true,
+  "isolated_instance": "D:\\Project\\历史知识库\\histora-instrument\\reports\\scratch\\rc0_f17_instance"
+ },
+ "frontend": {
+  "files_scanned": 59,
+  "hardcoded_geo_literals": [],
+  "total": 0
+ },
+ "findings": [
+  {
+   "check": "库里没有任何几何列（所以'AI 猜坐标'在数据层不可能存在）",
+   "status": "PASS",
+   "detail": {
+    "tables": 88,
+    "geometry_columns": {}
+   }
+  },
+  {
+   "check": "红校准：几何列扫描器能按名抓到种进去的 latitude/longitude",
+   "status": "PASS",
+   "detail": {
+    "planted_found": {
+     "places": {
+      "columns": [
+       "latitude",
+       "longitude"
+      ],
+      "rows_with_value": 1,
+      "total_rows": 1
+     }
+    },
+    "same_function": "scan_db_geometry"
+   }
+  },
+  {
+   "check": "真实载荷里出现地理键就必须带来源（且每一条都被量到）",
+   "status": "PASS",
+   "detail": {
+    "routes": {
+     "/api/entities": {
+      "http": 200,
+      "geo_keys": 0,
+      "declared_in_openapi": true
+     },
+     "/api/graph": {
+      "http": 200,
+      "geo_keys": 0,
+      "declared_in_openapi": true
+     },
+     "/api/sources": {
+      "http": 200,
+      "geo_keys": 0,
+      "declared_in_openapi": true
+     },
+     "/api/research/questions": {
+      "http": 200,
+      "geo_keys": 0,
+      "declared_in_openapi": true
+     },
+     "/api/fact_candidates": {
+      "http": 200,
+      "geo_keys": 0,
+      "declared_in_openapi": true
+     }
+    },
+    "measured_routes": [
+     "/api/entities",
+     "/api/graph",
+     "/api/sources",
+     "/api/research/questions",
+     "/api/fact_candidates"
+    ],
+    "geo_key_hits": [],
+    "unprovenanced": [],
+    "not_measured": []
+   }
+  },
+  {
+   "check": "外部候选状态是实测值（不是被静默当成可用）",
+   "status": "PASS",
+   "detail": {
+    "providers_http": 200,
+    "candidates_http": 200,
+    "provider_statuses": {},
+    "candidates_geo": [],
+    "note": "外部候选只能作为候选；坐标若出现必须带 provider/licence 一类的来源字段"
+   }
+  },
+  {
+   "check": "内部 gazetteer 仍自述 DEMO_SEED_ONLY，且别名表里没有坐标",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "transport": null,
+    "alias_entries": 31,
+    "alias_entries_with_geometry": 0,
+    "alias_keys_sampled": [
+     "alias",
+     "canonical",
+     "confidence",
+     "context",
+     "note",
+     "requires_expert_review",
+     "source",
+     "valid_time_end",
+     "valid_time_start"
+    ],
+    "internal_place_resolver": {
+     "status": "RESOURCES_MISSING",
+     "version": "records=4",
+     "detail": "DEMO SEED ONLY - unsourced rows, must be replaced by a WHG/CHGIS export before any research use. records=4; pool_origin=DEMO_SEED_ONLY: unsourced, replace with a WHG/CHGIS export; offline=True; stages=recogniser/ranker/linker; time_scoped_aliases=True; errors=none"
+    },
+    "t_res": {
+     "status": "RESOURCES_MISSING",
+     "version": "t_res@25e662fb932f",
+     "detail": "T-Res code not checked out at C:\\Users\\手艺人\\.hcis\\third_party\\T-Res. locked_commit=25e662fb932f(dev); checkout=C:\\Users\\手艺人\\.hcis\\third_party\\T-Res code_present=False checkout_commit=None; legacy_env={'interpreter': None, 'exists': None, 'python': None, 't_res_import': None, 'flair': None, 'torch': N"
+    },
+    "mapreader": {
+     "status": "RESOURCES_MISSING",
+     "version": "",
+     "detail": "{\"core_env\": {\"mapreader\": false, \"mapreader_version\": null, \"torch\": false, \"torch_version\": null}, \"dedicated_env\": {\"configured\": false, \"exists\": null, \"interpreter\": null}, \"enable_reason\": \"no_historical_map_source_ingested_and_no_env_flag\", \"feature_enabled\": false, \"lazy\": true, \"locked_comm"
+    },
+    "note": "pool_origin 是运行期五选一（loader/inline/文件/实体表/DEMO_SEED），所以只能问正在跑的实例，grep 源码赋值会指错那一行"
+   }
+  },
+  {
+   "check": "打断 external 的导入后核心照常应答，且 external 明确 404",
+   "status": "PASS",
+   "detail": {
+    "optional_external": {
+     "mounted": false,
+     "reason": "ImportError: simulated absence of hcis.api.routes.external"
+    },
+    "core_statuses": {
+     "/health": 200,
+     "/api/gates": 200,
+     "/api/storage/status": 200,
+     "/api/sources?limit=1": 503,
+     "/api/external/providers": 404
+    },
+    "rc": 0,
+    "instance": "D:\\Project\\历史知识库\\histora-instrument\\reports\\scratch\\rc0_f17_instance",
+    "note": "存储未就绪时 503 是合法答复；500 或未捕获异常才算核心被 external 拖死"
+   }
+  },
+  {
+   "check": "重型地图/OCR 依赖不在启动时被 import（mapreader 必须是 lazy）",
+   "status": "PASS",
+   "detail": {
+    "lazy_at_startup": [],
+    "heavy_after_requests": [
+     "cv2",
+     "paddle",
+     "paddleocr"
+    ],
+    "rule": "registry 声明 mapreader 'must never be imported at application startup'",
+    "note": "heavy_after_requests 里出现 paddle/cv2 是 /api/gates 主动探测适配器健康度的结果，属于测量行为而非应用启动依赖；把它记下来而不是当成违规"
+   }
+  },
+  {
+   "check": "前端/src 与 bundle 里没有硬编码经纬度字面量",
+   "status": "PASS",
+   "detail": {
+    "files_scanned": 59,
+    "total": 0
+   }
+  },
+  {
+   "check": "红校准：种进去的经纬度字面量会被按名报出",
+   "status": "PASS",
+   "detail": {
+    "planted_detected": [
+     {
+      "file": "histora-instrument/reports/scratch/f17_planted_geo.ts",
+      "literal": "latitude: 31.2304"
+     },
+     {
+      "file": "histora-instrument/reports/scratch/f17_planted_geo.ts",
+      "literal": "longitude: 121.4737"
+     }
+    ],
+    "probe_total": 2,
+    "baseline_total": 0,
+    "removed_after_calibration": true
+   }
+  }
+ ],
+ "tally": {
+  "PASS": 9,
+  "FAIL": 0,
+  "NOT_MEASURED": 0
+ },
+ "status": "PASS"
+}

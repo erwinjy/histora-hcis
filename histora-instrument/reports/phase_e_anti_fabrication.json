@@ -1,0 +1,160 @@
+{
+ "scanned_files": 16,
+ "rules": 15,
+ "failures": 0,
+ "warnings": 19,
+ "findings": [
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/object/ObjectDetail.tsx",
+   "line": 82,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/fact_candidates/{id} → supporting_evidence[]' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/object/ObjectDetail.tsx",
+   "line": 94,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "provenance={{ kind: 'endpoint', ref: 'GET /api/fact_candidates/{id} → status' }} size=\"md\" />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/reader/Reader.tsx",
+   "line": 93,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/sources/{version_id}/reader' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/reader/Reader.tsx",
+   "line": 192,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/sources/locations/{id}' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/rq/RQWorkspace.tsx",
+   "line": 253,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/research/questions/{id}' }} />"
+  },
+  {
+   "rule": "DEMO_WORD",
+   "severity": "WARN",
+   "file": "flows/shared/gaps.ts",
+   "line": 35,
+   "why": "出现 DEMO 字样，须确认是否为后端原词",
+   "text": "'没有任何 HTTP 出口提供地名几何：place_aliases.json 31 条且无经纬度/无几何来源/无 licence；唯一消费者 philology router 文件不存在；内部 gazetteer 实测 records=4 且 pool_origin=DEMO_SEED_ONLY。',"
+  },
+  {
+   "rule": "MOCK_TAG",
+   "severity": "WARN",
+   "file": "flows/shared/types.ts",
+   "line": 45,
+   "why": "仍标记为 mock 的读数：接真数据后应清零",
+   "text": "| { kind: 'mock'; ref: string }"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/sphere/SphereHome.tsx",
+   "line": 149,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/graph?research_question_id=… · GET /api/{object}/{id}' }} />"
+  },
+  {
+   "rule": "FAKE_MODEL_ID",
+   "severity": "WARN",
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 35,
+   "why": "模型标识应来自 /models/profiles，不要拼字符串",
+   "text": "name: 'ollama/qwen3:8b',"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 39,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "p: { kind: 'endpoint', ref: 'GET /model-control/profiles' },"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 46,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "p: { kind: 'endpoint', ref: 'GET /acquisition/health' },"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 60,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "p: { kind: 'endpoint', ref: 'GET /model-control/budget/evaluate' },"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/views/Views.tsx",
+   "line": 87,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/timeline → display_rule' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/views/Views.tsx",
+   "line": 167,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/coverage → rule' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/views/Views.tsx",
+   "line": 230,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/coverage → cells[]' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/views/Views.tsx",
+   "line": 244,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/coverage/certainty' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/views/Views.tsx",
+   "line": 344,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/conflicts/{id}' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/views/Views.tsx",
+   "line": 373,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/entities?entity_type=' }} />"
+  },
+  {
+   "rule": "ENDPOINT_LITERAL",
+   "severity": "WARN",
+   "file": "flows/views/Views.tsx",
+   "line": 417,
+   "why": "端点标签字面量：接真后应由 api 层提供，避免标签与实际调用脱节",
+   "text": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/entity-resolution/proposals' }} />"
+  }
+ ]
+}

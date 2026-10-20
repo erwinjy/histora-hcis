@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCIS Future Hooks v1",
+  "type": "object",
+  "properties": {
+    "world_state_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "information_set_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "belief_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "causal_relation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shock_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenario_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "historical_memory_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alternative_explanation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

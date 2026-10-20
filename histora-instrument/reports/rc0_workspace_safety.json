@@ -1,0 +1,242 @@
+{
+ "status": "PASS",
+ "measured_at": "2026-10-11T10:32:10+00:00",
+ "origin": "http://127.0.0.1:18993",
+ "served_database": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\資料庫\\hcis.db",
+ "verdict_vocabulary": [
+  "MEASURED_MATCH",
+  "MEASURED_MISMATCH",
+  "NOT_MEASURED",
+  "PARTIALLY_MEASURED"
+ ],
+ "rule": "2/3 ⇒ PARTIALLY_MEASURED；没有一项测量就不许给 PASS",
+ "USER_GLOBAL_STATE_MUTATIONS": 0,
+ "counts": {
+  "PASS": 13
+ },
+ "items": [
+  {
+   "id": "01_runtime_workspace_id",
+   "title": "运行时工作区身份可读",
+   "status": "PASS",
+   "measurement": {
+    "runtime_workspace_id": "cdb97444-3c53-401b-9934-4585e04db843",
+    "storage_status": "READY",
+    "http": 200
+   },
+   "evidence": "GET /api/storage/status",
+   "reason": "运行时能报出自己服务的工作区 id"
+  },
+  {
+   "id": "02_config_pointer_id",
+   "title": "配置指针的 workspace_id",
+   "status": "PASS",
+   "measurement": {
+    "status": "MEASURED",
+    "value": "cdb97444",
+    "reason": "",
+    "path": "C:\\Users\\手艺人\\AppData\\Roaming\\HCIS\\app.json"
+   },
+   "evidence": "identity.sources[config_pointer]",
+   "reason": "读到就报值，没读到必须显名 NOT_MEASURED（不许拿解析结果冒充指针）"
+  },
+  {
+   "id": "03_workspace_marker_id",
+   "title": "workspace.json marker 的 id",
+   "status": "PASS",
+   "measurement": {
+    "status": "MEASURED",
+    "value": "cdb97444",
+    "path": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\歷史知識庫 工作區\\workspace.json"
+   },
+   "evidence": "identity.sources[workspace_marker]",
+   "reason": "marker 可读"
+  },
+  {
+   "id": "04_database_path",
+   "title": "库路径存在且带 hcis_meta 身份",
+   "status": "PASS",
+   "measurement": {
+    "database": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\資料庫\\hcis.db",
+    "file_exists": true,
+    "db_state": "PRESENT",
+    "integrity": "ok",
+    "value": "cdb97444"
+   },
+   "evidence": "identity.sources[database_meta]",
+   "reason": "路径真实存在、完整性检查有读数"
+  },
+  {
+   "id": "05_component_roots",
+   "title": "各组件根存在且与解析根同树",
+   "status": "PASS",
+   "measurement": {
+    "root_agreement": "MATCH",
+    "container": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace",
+    "disagreements": [],
+    "components_exist": {
+     "database": true,
+     "source_vault": true,
+     "derived": true,
+     "cache": true,
+     "logs": true,
+     "backups": true
+    }
+   },
+   "evidence": "identity.root_agreement + storage.status.components",
+   "reason": "组件路径与解析根在同一棵树内（平级合法，跨树才红）"
+  },
+  {
+   "id": "05b_identity_verdict_semantics",
+   "title": "判定与票数自洽（2/3 永远不给一致）",
+   "status": "PASS",
+   "measurement": {
+    "verdict": "MEASURED_MATCH",
+    "measured": 3,
+    "expected": 3,
+    "consistent": true,
+    "missing": [],
+    "may_claim_agreement": true,
+    "ui_label": "3 / 3 已量测",
+    "allowed_verdicts": [
+     "MEASURED_MATCH",
+     "MEASURED_MISMATCH",
+     "NOT_MEASURED",
+     "PARTIALLY_MEASURED"
+    ]
+   },
+   "evidence": "GET /api/storage/identity",
+   "reason": "词表封闭且 may_claim_agreement 只在 3/3 同值为真"
+  },
+  {
+   "id": "06_foreign_workspace",
+   "title": "异体工作区（marker 与库不同源）必须报警",
+   "status": "PASS",
+   "measurement": {
+    "node": "test_foreign_workspace",
+    "rc": 0,
+    "passed": 1,
+    "failed": false,
+    "summary": "1 passed, 1 warning in 0.24s"
+   },
+   "evidence": "tests/integration/test_phase_e_workspace_identity.py::test_foreign_workspace",
+   "reason": "由该权威测试节点当场执行"
+  },
+  {
+   "id": "07_stale_pointer",
+   "title": "陈旧指针（指向已消失的工作区）必须可辨",
+   "status": "PASS",
+   "measurement": {
+    "node": "test_stale_config_pointer",
+    "rc": 0,
+    "passed": 1,
+    "failed": false,
+    "summary": "1 passed, 1 warning in 0.24s"
+   },
+   "evidence": "tests/integration/test_phase_e_workspace_identity.py::test_stale_config_pointer",
+   "reason": "由该权威测试节点当场执行"
+  },
+  {
+   "id": "08_repoint_attempt",
+   "title": "回指尝试（改根不改 marker）必须被拦",
+   "status": "PASS",
+   "measurement": {
+    "node": "test_repoint_attempt",
+    "rc": 0,
+    "passed": 1,
+    "failed": false,
+    "summary": "1 passed, 1 warning in 0.23s"
+   },
+   "evidence": "tests/integration/test_phase_e_workspace_identity.py::test_repoint_attempt",
+   "reason": "由该权威测试节点当场执行"
+  },
+  {
+   "id": "09_failed_initialization",
+   "title": "初始化失败必须显名而不是造空库",
+   "status": "PASS",
+   "measurement": {
+    "node": "test_failed_initialization",
+    "rc": 0,
+    "passed": 1,
+    "failed": false,
+    "summary": "1 passed, 1 warning in 0.24s"
+   },
+   "evidence": "tests/integration/test_phase_e_workspace_identity.py::test_failed_initialization",
+   "reason": "由该权威测试节点当场执行"
+  },
+  {
+   "id": "06b_two_thirds_is_not_pass",
+   "title": "2/3 相同不得写成通过",
+   "status": "PASS",
+   "measurement": {
+    "node": "test_two_same_one_missing_is_not_a_pass",
+    "rc": 0,
+    "passed": 1,
+    "failed": false,
+    "summary": "1 passed, 1 warning in 0.22s"
+   },
+   "evidence": "tests/integration/test_phase_e_workspace_identity.py::test_two_same_one_missing_is_not_a_pass",
+   "reason": "由该权威测试节点当场执行"
+  },
+  {
+   "id": "06c_runtime_mismatch_no_fourth_vote",
+   "title": "运行时读数不合成为第四票",
+   "status": "PASS",
+   "measurement": {
+    "node": "test_runtime_vs_marker_mismatch_is_never_a_fourth_vote",
+    "rc": 0,
+    "passed": 1,
+    "failed": false,
+    "summary": "1 passed, 1 warning in 0.24s"
+   },
+   "evidence": "tests/integration/test_phase_e_workspace_identity.py::test_runtime_vs_marker_mismatch_is_never_a_fourth_vote",
+   "reason": "由该权威测试节点当场执行"
+  },
+  {
+   "id": "10_test_isolation",
+   "title": "测试隔离 + 用户全局状态零改动",
+   "status": "PASS",
+   "measurement": {
+    "isolation_nodes": [
+     {
+      "node": "test_isolation_is_active_and_points_at_temp",
+      "rc": 0,
+      "passed": 1,
+      "failed": false,
+      "summary": "1 passed in 0.03s"
+     },
+     {
+      "node": "test_all_four_global_write_paths_leave_user_state_untouched",
+      "rc": 0,
+      "passed": 1,
+      "failed": false,
+      "summary": "1 passed in 0.04s"
+     },
+     {
+      "node": "test_red_calibration_the_snapshot_comparison_has_teeth",
+      "rc": 0,
+      "passed": 1,
+      "failed": false,
+      "summary": "1 passed in 0.03s"
+     },
+     {
+      "node": "test_absent_pointer_is_recorded_and_never_created",
+      "rc": 0,
+      "passed": 1,
+      "failed": false,
+      "summary": "1 passed in 0.03s"
+     }
+    ],
+    "user_pointer_present_before": true,
+    "user_pointer_present_after": true,
+    "user_pointer_sha_before": "89e4adce425ade5f",
+    "user_pointer_sha_after": "89e4adce425ade5f",
+    "config_dir_file_count": 2,
+    "USER_GLOBAL_STATE_MUTATIONS": 0,
+    "delta": []
+   },
+   "evidence": "tests/integration/test_phase_f_state_isolation.py + 门禁前后对真实 %APPDATA% 清单的比对",
+   "reason": "四条写路径全部落在隔离目录，用户指针与目录清单逐文件摘要相同"
+  }
+ ]
+}

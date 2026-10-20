@@ -1,0 +1,302 @@
+"""Additive domain enums.
+
+``hcis.core.enums`` is a Level-A locked contract and is not modified here; the
+values below only extend it with the vocabulary the v1.7 architecture freeze
+still needs (task classes, acquisition queue states, coverage levels, memory
+tiers, philology change types). Locked enums are re-exported so business code
+can take the whole vocabulary from one place.
+"""
+from __future__ import annotations
+
+from hcis.core.enums import (  # noqa: F401  (re-export on purpose)
+    AcquisitionMode,
+    ClaimEpistemicStatus,
+    FactStatus,
+    JobStatus,
+    MissingnessStatus,
+    ObservationType,
+    PrivacyClass,
+    RoutingMode,
+    SourceRelationType,
+)
+from enum import StrEnum
+
+
+class TaskClass(StrEnum):
+    DOCUMENT_METADATA = "DOCUMENT_METADATA"
+    STRUCTURE_RECONSTRUCTION = "STRUCTURE_RECONSTRUCTION"
+    ENTITY_EXTRACTION = "ENTITY_EXTRACTION"
+    ENTITY_RESOLUTION = "ENTITY_RESOLUTION"
+    TIME_NORMALIZATION = "TIME_NORMALIZATION"
+    PLACE_RESOLUTION = "PLACE_RESOLUTION"
+    EVENT_EXTRACTION = "EVENT_EXTRACTION"
+    CLAIM_EXTRACTION = "CLAIM_EXTRACTION"
+    SOURCE_CRITICISM = "SOURCE_CRITICISM"
+    VARIANT_ANALYSIS = "VARIANT_ANALYSIS"
+    CONFLICT_ANALYSIS = "CONFLICT_ANALYSIS"
+    TABLE_SEMANTIC_MAPPING = "TABLE_SEMANTIC_MAPPING"
+    PROXY_INTERPRETATION = "PROXY_INTERPRETATION"
+    RESEARCH_SYNTHESIS = "RESEARCH_SYNTHESIS"
+    # Reserved for V2/V3; routable but never invoked by RC0 pipelines.
+    FUTURE_CAUSAL_REASONING = "FUTURE_CAUSAL_REASONING"
+    FUTURE_COUNTERFACTUAL = "FUTURE_COUNTERFACTUAL"
+
+
+RC0_TASK_CLASSES = [t for t in TaskClass if not t.startswith("FUTURE_")]
+
+
+class TextLayerType(StrEnum):
+    ORIGINAL_IMAGE = "ORIGINAL_IMAGE"
+    TRANSCRIPTION = "TRANSCRIPTION"
+    OCR = "OCR"
+    NORMALIZED_TEXT = "NORMALIZED_TEXT"
+    TRANSLATION = "TRANSLATION"
+    MODERN_LANGUAGE_EXPLANATION = "MODERN_LANGUAGE_EXPLANATION"
+
+
+ORIGINAL_BEARING_LAYERS = {TextLayerType.TRANSCRIPTION}
+DERIVED_LAYERS = {TextLayerType.OCR, TextLayerType.NORMALIZED_TEXT,
+                  TextLayerType.TRANSLATION, TextLayerType.MODERN_LANGUAGE_EXPLANATION}
+
+#: Which layers count as an original *witness* of what the source says (docs/06 §5).
+#: variants.py, variants_logic.py and philology.py all read this one definition:
+#: they used to carry three slightly different sets, which made the OCR-versus-
+#: variant verdict depend on which module happened to be asked.
+WITNESS_LAYER_TYPES = {TextLayerType.TRANSCRIPTION.value, TextLayerType.ORIGINAL_IMAGE.value}
+#: spellings earlier writers used for the same idea; tolerated on read, never produced
+WITNESS_LAYER_ALIASES = {"ORIGINAL_SCAN", "MANUAL_TRANSCRIPTION", "SCAN_TRUTH"}
+
+
+def is_witness_layer(layer_type) -> bool:
+    value = str(getattr(layer_type, "value", layer_type) or "")
+    return value in WITNESS_LAYER_TYPES or value in WITNESS_LAYER_ALIASES
+
+
+class SegmentType(StrEnum):
+    TITLE = "TITLE"
+    BODY = "BODY"
+    NOTE = "NOTE"
+    QUOTE = "QUOTE"
+    TABLE = "TABLE"
+    MARGIN = "MARGIN"
+    COLOPHON = "COLOPHON"
+
+
+class AuthenticityStatus(StrEnum):
+    AUTHENTIC = "AUTHENTIC"
+    PROBABLY_AUTHENTIC = "PROBABLY_AUTHENTIC"
+    DISPUTED = "DISPUTED"
+    FORGERY_SUSPECTED = "FORGERY_SUSPECTED"
+    UNKNOWN = "UNKNOWN"
+
+
+class IndependenceStatus(StrEnum):
+    INDEPENDENT = "INDEPENDENT"
+    DEPENDENT = "DEPENDENT"
+    PARTIALLY_INDEPENDENT = "PARTIALLY_INDEPENDENT"
+    UNKNOWN = "UNKNOWN"
+
+
+class VariantType(StrEnum):
+    GENUINE_TEXTUAL_VARIANT = "GENUINE_TEXTUAL_VARIANT"
+    OCR_ERROR_CANDIDATE = "OCR_ERROR_CANDIDATE"
+    EDITORIAL_CHANGE_CANDIDATE = "EDITORIAL_CHANGE_CANDIDATE"
+    TRANSCRIPTION_DIVERGENCE = "TRANSCRIPTION_DIVERGENCE"
+    UNKNOWN = "UNKNOWN"
+
+
+class RelationStatus(StrEnum):
+    VERIFIED = "VERIFIED"
+    PROBABLE = "PROBABLE"
+    POSSIBLE = "POSSIBLE"
+    DISPUTED = "DISPUTED"
+    UNKNOWN = "UNKNOWN"
+
+
+class CoverageLevel(StrEnum):
+    HIGH = "HIGH"
+    MEDIUM = "MEDIUM"
+    LOW = "LOW"
+    VERY_LOW = "VERY_LOW"
+    UNKNOWN = "UNKNOWN"
+
+
+class HypothesisStatus(StrEnum):
+    OPEN = "OPEN"
+    SUPPORTED = "SUPPORTED"
+    WEAKENED = "WEAKENED"
+    DISPUTED = "DISPUTED"
+    REJECTED = "REJECTED"
+    UNKNOWN = "UNKNOWN"
+
+
+class GapType(StrEnum):
+    SINGLE_SOURCE = "SINGLE_SOURCE"
+    DISPUTED_FACT = "DISPUTED_FACT"
+    MISSING_OBSERVATION = "MISSING_OBSERVATION"
+    LOW_COVERAGE_DIMENSION = "LOW_COVERAGE_DIMENSION"
+    MISSING_INDEPENDENT_EVIDENCE = "MISSING_INDEPENDENT_EVIDENCE"
+    MISSING_CONTRADICTING_EVIDENCE = "MISSING_CONTRADICTING_EVIDENCE"
+    SILENT_GROUP = "SILENT_GROUP"
+
+
+class AcquisitionState(StrEnum):
+    DISCOVERING = "DISCOVERING"
+    CANDIDATE = "CANDIDATE"
+    RIGHTS_CHECK = "RIGHTS_CHECK"
+    QUEUED_DOWNLOAD = "QUEUED_DOWNLOAD"
+    DOWNLOADING = "DOWNLOADING"
+    IMPORTING = "IMPORTING"
+    READY = "READY"
+    DISCOVERY_ONLY = "DISCOVERY_ONLY"
+    BLOCKED_RIGHTS = "BLOCKED_RIGHTS"
+    BLOCKED_AUTH = "BLOCKED_AUTH"
+    FAILED = "FAILED"
+
+
+class RightsStatus(StrEnum):
+    PUBLIC_DOMAIN = "PUBLIC_DOMAIN"
+    OPEN_LICENSE = "OPEN_LICENSE"
+    RESTRICTED = "RESTRICTED"
+    LOGIN_REQUIRED = "LOGIN_REQUIRED"
+    SUBSCRIPTION_REQUIRED = "SUBSCRIPTION_REQUIRED"
+    PAYWALL = "PAYWALL"
+    CAPTCHA = "CAPTCHA"
+    AUTOMATION_PROHIBITED = "AUTOMATION_PROHIBITED"
+    RIGHTS_UNKNOWN = "RIGHTS_UNKNOWN"
+
+
+class ConnectorProtocol(StrEnum):
+    REST_JSON = "REST_JSON"
+    IIIF = "IIIF"
+    OAI_PMH = "OAI_PMH"
+    SRU = "SRU"
+    SPARQL = "SPARQL"
+    BULK_DATASET = "BULK_DATASET"
+    RSS = "RSS"
+    SITEMAP = "SITEMAP"
+    PERMITTED_HTML = "PERMITTED_HTML"
+
+
+PROTOCOL_PRIORITY = [
+    ConnectorProtocol.REST_JSON,
+    ConnectorProtocol.IIIF,
+    ConnectorProtocol.OAI_PMH,
+    ConnectorProtocol.SRU,
+    ConnectorProtocol.SPARQL,
+    ConnectorProtocol.BULK_DATASET,
+    ConnectorProtocol.RSS,
+    ConnectorProtocol.SITEMAP,
+    ConnectorProtocol.PERMITTED_HTML,
+]
+
+
+class ComponentHealth(StrEnum):
+    READY = "READY"
+    CODE_READY = "CODE_READY"
+    RESOURCES_MISSING = "RESOURCES_MISSING"
+    MODEL_MISSING = "MODEL_MISSING"
+    DEGRADED = "DEGRADED"
+    UNAVAILABLE = "UNAVAILABLE"
+    BLOCKED_EXTERNAL = "BLOCKED_EXTERNAL"
+
+
+class CapabilitySource(StrEnum):
+    PROVIDER_METADATA = "PROVIDER_METADATA"
+    BUILT_IN_REGISTRY = "BUILT_IN_REGISTRY"
+    USER_OVERRIDE = "USER_OVERRIDE"
+    CAPABILITY_PROBE = "CAPABILITY_PROBE"
+
+
+class ProviderStatus(StrEnum):
+    READY = "READY"
+    DEGRADED = "DEGRADED"
+    UNAVAILABLE = "UNAVAILABLE"
+    AUTH_ERROR = "AUTH_ERROR"
+    RATE_LIMITED = "RATE_LIMITED"
+    CAPABILITY_MISMATCH = "CAPABILITY_MISMATCH"
+    BLOCKED_PRIVACY_POLICY = "BLOCKED_PRIVACY_POLICY"
+    BLOCKED_BUDGET_POLICY = "BLOCKED_BUDGET_POLICY"
+
+
+class StorageState(StrEnum):
+    NOT_INITIALIZED = "NOT_INITIALIZED"
+    READY_FOR_INITIALIZATION = "READY_FOR_INITIALIZATION"
+    READY = "READY"
+    STORAGE_UNAVAILABLE = "STORAGE_UNAVAILABLE"
+    IDENTITY_MISMATCH = "IDENTITY_MISMATCH"
+    RELOCATION_IN_PROGRESS = "RELOCATION_IN_PROGRESS"
+    MAINTENANCE_LOCK = "MAINTENANCE_LOCK"
+
+
+class NormalizationChangeType(StrEnum):
+    TRADITIONAL_SIMPLIFIED = "TRADITIONAL_SIMPLIFIED"
+    VARIANT_CHARACTER = "VARIANT_CHARACTER"
+    TABOO_CHARACTER = "TABOO_CHARACTER"
+    OCR_CORRECTION = "OCR_CORRECTION"
+    PUNCTUATION = "PUNCTUATION"
+    TOKENIZATION = "TOKENIZATION"
+    PERSON_NAME_NORMALIZATION = "PERSON_NAME_NORMALIZATION"
+    PLACE_NAME_NORMALIZATION = "PLACE_NAME_NORMALIZATION"
+    NUMBER_CORRECTION = "NUMBER_CORRECTION"
+    SEXAGENARY_CORRECTION = "SEXAGENARY_CORRECTION"
+    OTHER = "OTHER"
+
+
+class CandidateStatus(StrEnum):
+    CANDIDATE = "CANDIDATE"
+    ACCEPTED = "ACCEPTED"
+    REJECTED = "REJECTED"
+    SUPERSEDED = "SUPERSEDED"
+    UNKNOWN = "UNKNOWN"
+
+
+class MemoryLevel(StrEnum):
+    EVENT = "EVENT"
+    ANNUAL = "ANNUAL"
+    PERIOD = "PERIOD"
+    LONG_CYCLE = "LONG_CYCLE"
+
+
+class AdjudicationLock(StrEnum):
+    SOFT = "SOFT"
+    HARD = "HARD"
+
+
+class EntityAction(StrEnum):
+    MERGE = "MERGE"
+    SPLIT = "SPLIT"
+    RELINK = "RELINK"
+    RECALCULATE = "RECALCULATE"
+    UNMERGE = "UNMERGE"
+
+
+class WorkerRole(StrEnum):
+    INGESTION = "INGESTION"
+    DOCUMENT_PARSER = "DOCUMENT_PARSER"
+    OCR = "OCR"
+    STRUCTURE = "STRUCTURE"
+    METADATA = "METADATA"
+    SOURCE_CRITICISM = "SOURCE_CRITICISM"
+    VARIANT_DETECTOR = "VARIANT_DETECTOR"
+    ENTITY = "ENTITY"
+    ENTITY_RESOLVER = "ENTITY_RESOLVER"
+    TEMPORAL = "TEMPORAL"
+    PLACE_RESOLVER = "PLACE_RESOLVER"
+    EVENT = "EVENT"
+    CLAIM = "CLAIM"
+    STRUCTURED_DATASET = "STRUCTURED_DATASET"
+    OBSERVATION = "OBSERVATION"
+    EVIDENCE = "EVIDENCE"
+    CONFLICT = "CONFLICT"
+    SOURCE_GENEALOGY = "SOURCE_GENEALOGY"
+    INDEX_GRAPH = "INDEX_GRAPH"
+    RECOMPUTE = "RECOMPUTE"
+    HISTORICAL_CALENDAR = "HISTORICAL_CALENDAR"
+    HISTORICAL_METROLOGY = "HISTORICAL_METROLOGY"
+    TEXT_LAYER = "TEXT_LAYER"
+    PHILOLOGY = "PHILOLOGY"
+    RESEARCH_QUESTION = "RESEARCH_QUESTION"
+    EVIDENCE_COVERAGE = "EVIDENCE_COVERAGE"
+    GOLDEN_REGRESSION = "GOLDEN_REGRESSION"
+    RESEARCH_RUN = "RESEARCH_RUN"

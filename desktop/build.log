@@ -1,0 +1,209 @@
+86 INFO: PyInstaller: 6.21.0, contrib hooks: 2026.6
+87 INFO: Python: 3.13.14
+116 INFO: Platform: Windows-11-10.0.26200-SP0
+116 INFO: Python environment: C:\Users\手艺人\AppData\Local\Programs\Python\Python313
+660 INFO: Module search paths (PYTHONPATH):
+['D:\\GIT\\历史知识库\\hcis\\backend',
+ 'D:\\GIT\\历史知识库\\desktop',
+ 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\python313.zip',
+ 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\DLLs',
+ 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib',
+ 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313',
+ 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages',
+ 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\win32',
+ 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\win32\\lib',
+ 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\pythonwin',
+ 'D:\\GIT\\历史知识库\\desktop',
+ 'D:\\GIT\\历史知识库\\hcis\\backend']
+917 INFO: Appending 'datas' from .spec
+918 INFO: checking Analysis
+918 INFO: Building Analysis because Analysis-00.toc is non existent
+918 INFO: Looking for Python shared library...
+918 INFO: Using Python shared library: C:\Users\手艺人\AppData\Local\Programs\Python\Python313\python313.dll
+918 INFO: Running Analysis Analysis-00.toc
+918 INFO: Target bytecode optimization level: 0
+918 INFO: Initializing module dependency graph...
+918 INFO: Initializing module graph hook caches...
+925 INFO: Analyzing modules for base_library.zip ...
+1829 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+2107 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+2769 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+3313 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+3610 INFO: Caching module dependency graph...
+3641 INFO: Analyzing D:\GIT\历史知识库\desktop\hcis_desktop.py
+3853 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+3884 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+3888 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+3934 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+4174 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+4309 INFO: Processing standard module hook 'hook-anyio.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+4631 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+4632 INFO: SetuptoolsInfo: initializing cached setuptools info...
+5171 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+5245 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+5909 INFO: Processing standard module hook 'hook-pydantic.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+6340 INFO: Processing standard module hook 'hook-rich.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+6787 INFO: Processing standard module hook 'hook-pygments.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+7575 INFO: Processing standard module hook 'hook-chardet.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+8930 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+10047 INFO: Processing standard module hook 'hook-sqlalchemy.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+10514 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10515 INFO: Setuptools: 'importlib_metadata' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.importlib_metadata'!
+10519 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+10529 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10550 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10550 INFO: Setuptools: 'jaraco' appears to be a partial setuptools-vendored copy - extending search paths to ['C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\jaraco', 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\setuptools\\_vendor\\jaraco']!
+10551 INFO: Processing pre-safe-import-module hook 'hook-jaraco.functools.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10558 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10715 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10847 INFO: Processing pre-safe-import-module hook 'hook-jaraco.text.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10847 INFO: Setuptools: 'jaraco.text' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco.text'!
+10858 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+10859 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10860 INFO: Processing pre-safe-import-module hook 'hook-jaraco.context.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10866 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+10866 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+11126 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11126 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+11497 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11497 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+11538 INFO: Processing standard module hook 'hook-setuptools._vendor.importlib_metadata.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+11557 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11557 INFO: Setuptools: 'zipp' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.zipp'!
+14599 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+15019 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+15654 INFO: Processing standard module hook 'hook-psutil.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+16422 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+16885 INFO: Processing standard module hook 'hook-openpyxl.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17021 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17237 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17367 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+17637 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+17717 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+18064 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+18588 INFO: Processing standard module hook 'hook-pandas.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+20546 INFO: Processing standard module hook 'hook-pandas.io.formats.style.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+21537 INFO: Processing standard module hook 'hook-pyarrow.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22166 INFO: Processing standard module hook 'hook-urllib3.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22734 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+22798 INFO: Processing standard module hook 'hook-cryptography.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+25658 INFO: hook-cryptography: cryptography does not seem to be using dynamically linked OpenSSL.
+25902 INFO: Processing standard module hook 'hook-fsspec.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27052 INFO: Processing standard module hook 'hook-pandas.plotting.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+27483 INFO: Processing standard module hook 'hook-lz4.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27535 INFO: Processing standard module hook 'hook-dateutil.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27656 INFO: Processing pre-safe-import-module hook 'hook-six.moves.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+28747 INFO: Processing standard module hook 'hook-pandas.io.clipboard.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+28910 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+29191 INFO: Processing standard module hook 'hook-pytest.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29414 INFO: Processing standard module hook 'hook-py.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+37300 INFO: Processing standard module hook 'hook-keyring.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+37726 INFO: Processing standard module hook 'hook-uvicorn.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+38384 INFO: Processing standard module hook 'hook-websockets.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+38829 INFO: Analyzing hidden import 'hcis.acquisition'
+38830 INFO: Analyzing hidden import 'hcis.acquisition.connectors'
+39031 INFO: Analyzing hidden import 'hcis.acquisition.dedup'
+39046 INFO: Analyzing hidden import 'hcis.acquisition.query_planner'
+39061 INFO: Analyzing hidden import 'hcis.acquisition.service'
+39087 INFO: Analyzing hidden import 'hcis.adapters.deezymatch'
+39115 INFO: Analyzing hidden import 'hcis.adapters.external_benchmarks'
+39155 INFO: Analyzing hidden import 'hcis.adapters.mapreader'
+39167 INFO: Analyzing hidden import 'hcis.adapters.mineru'
+39195 INFO: Analyzing hidden import 'hcis.adapters.tres'
+39231 INFO: Analyzing hidden import 'hcis.api.routes.acquisition'
+39246 INFO: Analyzing hidden import 'hcis.api.routes.external'
+39250 INFO: Analyzing hidden import 'hcis.api.routes.gates'
+39264 INFO: Analyzing hidden import 'hcis.api.routes.model_control'
+39352 INFO: Processing standard module hook 'hook-jsonschema.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+39478 INFO: Processing standard module hook 'hook-jsonschema_specifications.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+39620 INFO: Analyzing hidden import 'hcis.domain.contracts'
+39622 INFO: Analyzing hidden import 'hcis.repositories'
+39623 INFO: Analyzing hidden import 'hcis.repositories.contracts'
+39624 INFO: Analyzing hidden import 'hcis.repositories.sqlalchemy_impl'
+39626 INFO: Analyzing hidden import 'hcis.research'
+39626 INFO: Analyzing hidden import 'hcis.research.contracts'
+39627 INFO: Analyzing hidden import 'hcis.services.metadata'
+39634 INFO: Analyzing hidden import 'hcis.services.metrology_link'
+39647 INFO: Analyzing hidden import 'hcis.services.place_resolution'
+39661 INFO: Analyzing hidden import 'hcis.services.text_layers'
+39672 INFO: Analyzing hidden import 'hcis.services.wikitext'
+39676 INFO: Analyzing hidden import 'uvicorn.__main__'
+39676 INFO: Analyzing hidden import 'uvicorn.lifespan'
+39677 INFO: Analyzing hidden import 'uvicorn.lifespan.off'
+39678 INFO: Analyzing hidden import 'uvicorn.lifespan.on'
+39682 INFO: Analyzing hidden import 'uvicorn.loops'
+39684 INFO: Analyzing hidden import 'uvicorn.loops.asyncio'
+39686 INFO: Analyzing hidden import 'uvicorn.loops.auto'
+39688 INFO: Analyzing hidden import 'uvicorn.protocols.http.auto'
+39689 INFO: Analyzing hidden import 'uvicorn.protocols.websockets.auto'
+39689 INFO: Analyzing hidden import 'uvicorn.workers'
+39692 INFO: Analyzing hidden import 'anyio._backends._asyncio'
+39784 INFO: Analyzing hidden import 'sqlalchemy.dialects.sqlite'
+39860 INFO: Analyzing hidden import 'email.mime.text'
+39862 INFO: Processing module hooks (post-graph stage)...
+39909 WARNING: Hidden import "ascii__mypyc" not found!
+39909 WARNING: Hidden import "confusion__mypyc" not found!
+39910 WARNING: Hidden import "escape__mypyc" not found!
+39910 WARNING: Hidden import "language__mypyc" not found!
+39911 WARNING: Hidden import "magic__mypyc" not found!
+39911 WARNING: Hidden import "orchestrator__mypyc" not found!
+39912 WARNING: Hidden import "postprocess__mypyc" not found!
+39912 WARNING: Hidden import "statistical__mypyc" not found!
+39913 WARNING: Hidden import "structural__mypyc" not found!
+39913 WARNING: Hidden import "utf1632__mypyc" not found!
+39913 WARNING: Hidden import "utf8__mypyc" not found!
+39914 WARNING: Hidden import "validity__mypyc" not found!
+41193 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+41292 INFO: Processing standard module hook 'hook-pycparser.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+41856 WARNING: Hidden import "pycparser.lextab" not found!
+41856 WARNING: Hidden import "pycparser.yacctab" not found!
+42358 INFO: Processing standard module hook 'hook-win32ctypes.core.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+42947 INFO: Processing standard module hook 'hook-pywintypes.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+43025 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+43446 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+45037 INFO: Processing standard module hook 'hook-sqlalchemy.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks'
+45323 WARNING: Hidden import "pysqlite2" not found!
+45324 WARNING: Hidden import "MySQLdb" not found!
+45324 WARNING: Hidden import "psycopg2" not found!
+46074 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+46075 INFO: Processing standard module hook 'hook-tzdata.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+46524 INFO: Performing binary vs. data reclassification (1345 entries)
+46641 INFO: Looking for ctypes DLLs
+46753 INFO: Analyzing run-time hooks ...
+46764 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46766 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46768 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46770 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46771 INFO: Including run-time hook 'pyi_rth_cryptography_openssl.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+46772 INFO: Including run-time hook 'pyi_rth_pywintypes.py' from 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+46821 INFO: Creating base_library.zip...
+46849 INFO: Looking for dynamic libraries
+48682 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\numpy.libs', 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\rapidfuzz.libs', 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\pandas.libs', 'C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\pyarrow.libs']
+48683 INFO: Extra DLL search directories (PATH): []
+50517 INFO: Warnings written to D:\GIT\历史知识库\desktop\build\HCIS\warn-HCIS.txt
+50728 INFO: Graph cross-reference written to D:\GIT\历史知识库\desktop\build\HCIS\xref-HCIS.html
+50822 INFO: checking PYZ
+50822 INFO: Building PYZ because PYZ-00.toc is non existent
+50822 INFO: Building PYZ (ZlibArchive) D:\GIT\历史知识库\desktop\build\HCIS\PYZ-00.pyz
+53434 INFO: Building PYZ (ZlibArchive) D:\GIT\历史知识库\desktop\build\HCIS\PYZ-00.pyz completed successfully.
+53495 INFO: checking PKG
+53495 INFO: Building PKG because PKG-00.toc is non existent
+53495 INFO: Building PKG (CArchive) HCIS.pkg
+53526 INFO: Building PKG (CArchive) HCIS.pkg completed successfully.
+53526 INFO: Bootloader C:\Users\手艺人\AppData\Local\Programs\Python\Python313\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+53527 INFO: checking EXE
+53527 INFO: Building EXE because EXE-00.toc is non existent
+53527 INFO: Building EXE from EXE-00.toc
+53527 INFO: Copying bootloader EXE to D:\GIT\历史知识库\desktop\build\HCIS\HCIS.exe
+53530 INFO: Copying icon to EXE
+53533 INFO: Copying 0 resources to EXE
+53533 INFO: Embedding manifest in EXE
+53535 INFO: Appending PKG archive to EXE
+53551 INFO: Fixing EXE headers
+53651 INFO: Building EXE from EXE-00.toc completed successfully.
+53660 INFO: checking COLLECT
+53660 INFO: Building COLLECT because COLLECT-00.toc is non existent
+53661 INFO: Building COLLECT COLLECT-00.toc
+55202 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+55232 INFO: Build complete! The results are available in: D:\GIT\历史知识库\desktop\dist
+SPEC OK：收集 hcis 子模块 124 个，必需项全部在场

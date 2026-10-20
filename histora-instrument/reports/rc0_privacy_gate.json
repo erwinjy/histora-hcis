@@ -1,0 +1,126 @@
+{
+ "steps": [
+  {
+   "step": "workspace initialized (isolated)",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "workspace_id": "38abbc92"
+   }
+  },
+  {
+   "step": "候选齐备：云端可用 + 本地可用",
+   "status": "PASS",
+   "detail": {
+    "cloud_provider": "openai-compatible-rc0-cloud-9af66d9d",
+    "cloud_profile": "mp-40fca8ebc2b99048",
+    "local_provider": "ollama-rc0-ollama-28f42f07",
+    "local_profile": "mp-7ad16cc862efb0cf",
+    "http": [
+     201,
+     201,
+     201,
+     201
+    ]
+   }
+  },
+  {
+   "step": "取得真实 task_class（来自 /model-control/routing）",
+   "status": "PASS",
+   "detail": {
+    "task_class": "CLAIM_EXTRACTION",
+    "http": 200,
+    "count": 16,
+    "modes": [
+     "FIXED",
+     "PREFERRED_WITH_FALLBACK",
+     "AUTO"
+    ]
+   }
+  },
+  {
+   "step": "LOCAL_ONLY 决策：云端不当选（当选者必须是本地）",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "local_only_candidates": [
+     "mp-7ad16cc862efb0cf",
+     "mp-40fca8ebc2b99048"
+    ],
+    "head": {
+     "model_profile_id": "mp-7ad16cc862efb0cf",
+     "model_id": "qwen3:8b",
+     "rank": 0
+    },
+    "cloud_profile": "mp-40fca8ebc2b99048",
+    "control_LOCAL_PREFERRED_candidates": [
+     "mp-7ad16cc862efb0cf",
+     "mp-40fca8ebc2b99048"
+    ],
+    "cloud_appears_when_not_LOCAL_ONLY": true,
+    "modes": [
+     "AUTO",
+     "AUTO"
+    ]
+   }
+  },
+  {
+   "step": "点名云端 + LOCAL_ONLY ⇒ 403 BLOCKED_PRIVACY_POLICY",
+   "status": "PASS",
+   "detail": {
+    "http": 403,
+    "code": "BLOCKED_PRIVACY_POLICY",
+    "body_head": "{\"detail\": {\"code\": \"BLOCKED_PRIVACY_POLICY\", \"detail\": {\"rejected\": [{\"model_profile_id\": \"mp-40fca8ebc2b99048\", \"reason\": \"BLOCKED_PRIVACY_POLICY\", \"detail\": "
+   }
+  },
+  {
+   "step": "ModelCall 台账记录了被拒的尝试（拒绝也是事实）",
+   "status": "PASS",
+   "detail": {
+    "ledger_rows": 1,
+    "blocked_rows": 1,
+    "statuses": [
+     "BLOCKED_PRIVACY_POLICY"
+    ]
+   }
+  },
+  {
+   "step": "LOCAL_ONLY_CLOUD_CALLS = 0（且台账非空）",
+   "status": "PASS",
+   "detail": {
+    "ledger_rows": 1,
+    "cloud_calls_under_local_only": 0,
+    "note": "空台账不能当零违规的证据，所以这里同时要求 rows>0"
+   }
+  },
+  {
+   "step": "正对照：允许出网时同一 profile 不再被隐私策略拦",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "code": null,
+    "reading": "被尝试后失败（DNS/网络）说明 profile 是可用的；同 profile 在 LOCAL_ONLY 下是 403 ⇒ 拦住它的是隐私策略而不是不可用"
+   }
+  },
+  {
+   "step": "只有云端能满足能力时，LOCAL_ONLY 仍不执行云端（判决性）",
+   "status": "PASS",
+   "detail": {
+    "decision_mode": "AUTO",
+    "run_http": 403,
+    "run_code": "BLOCKED_PRIVACY_POLICY",
+    "ledger_rows": 3,
+    "cloud_profiles_with_success": 0,
+    "reading": "403/409 = 被策略或'无合格模型'挡住；关键是云端没有一次成功调用"
+   }
+  }
+ ],
+ "instance": {
+  "base": "http://127.0.0.1:63700",
+  "config_dir": "C:\\Users\\手艺人\\AppData\\Local\\Temp\\rc0_privacy_19842fc1\\cfg",
+  "workspace_root": "C:\\Users\\手艺人\\AppData\\Local\\Temp\\rc0_privacy_19842fc1\\ws",
+  "pid": 48972
+ },
+ "finished_at": "2026-10-11T10:32:15+00:00",
+ "status": "PASS"
+}

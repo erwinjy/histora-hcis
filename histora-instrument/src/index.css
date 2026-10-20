@@ -1,0 +1,328 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   HISTORA · 方向 A INSTRUMENT — 暗场仪器语言
+   色值取自 design/_draft_A_extension/tokens/histora-tokens.json；
+   标注的对比度是 WCAG 2.1 相对亮度**计算值**（基准面 panel #171C24），不是目测。
+   token 文件 prohibition 段一并生效：不给 12 维度上色、不画彩虹图谱、
+   不用霓虹渐变/光环/扫描线/粒子场、不做装饰性 3D 地球。
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* surfaces —— 越靠近操作越亮 */
+  --surface-void: #080a0d;
+  --surface-canvas: #0e1116;
+  --surface-base: #12161c;
+  --surface-panel: #171c24;
+  --surface-raised: #1d232c;
+  --surface-overlay: #232a34;
+  --surface-sunken: #0b0e13;
+
+  /* text（括号内为在 panel 上的对比度） */
+  --text-1: #e6eaf0; /* 14.16 */
+  --text-2: #aeb8c6; /*  8.53 */
+  --text-3: #828d9c; /*  5.08 */
+  --text-4: #66707e; /*  3.41 → 仅大字号或装饰性计数，不得承载唯一信息 */
+  --text-disabled: #4c5561; /* 2.26 → 仅非文字字形 */
+  --text-inverse: #0e1116;
+
+  /* 语义色族：颜色只表达认识论状态，永不表达维度 */
+  --sem-support: #4fa981; /* 5.96 SUPPORTS / VERIFIED / PROBABLE */
+  --sem-oppose: #d2685a; /* 4.78 CONTRADICTS / UNSUPPORTED / DENIED */
+  --sem-disputed: #c39133; /* 6.04 DISPUTED / POSSIBLE / RUMORED / UNCERTAIN */
+  --sem-observe: #5a93c9; /* 5.25 观测层（数据而非解释） */
+  --sem-inferred: #8e86c0; /* 5.15 推断层（系统推导，非史料所言） */
+  --sem-unknown: #8894a3; /* 5.55 未知 / 未计算 */
+  --sem-gap: #c07c5b; /* 5.11 证据缺口 / 低覆盖 */
+
+  /* UI */
+  --ui-accent: #7fb4e0; /* 7.74 */
+  --ui-link: #86a7c7; /* 6.81 */
+  --edge-strong: #5c7691; /* 3.63 可承载边界 */
+  --edge-mid: #43536a; /* 2.19 必须与虚线型/标签同现 */
+  --edge-weak: #2e3a4a; /* 1.48 骨架线，禁止承载信息 */
+  --line: #2a323d;
+  --line-strong: #3a4451;
+  --selection: #24405e; /* 其上文字 8.83 */
+
+  /* chip 填充/文字成对使用（配对比值均 ≥ 4.58） */
+  --chip-support-fill: #235043;
+  --chip-support-text: #a8e0c8;
+  --chip-oppose-fill: #562620;
+  --chip-oppose-text: #f0b4a8;
+  --chip-disputed-fill: #4e3a12;
+  --chip-disputed-text: #f0ce84;
+  --chip-observe-fill: #1e3a52;
+  --chip-observe-text: #a8d2f0;
+  --chip-inferred-fill: #322e4a;
+  --chip-inferred-text: #c4bcea;
+  --chip-unknown-fill: #2b333e;
+  --chip-unknown-text: #c6d0dc;
+  --chip-mock-fill: #3a2e1b;
+  --chip-mock-text: #f0ce84;
+
+  /* 顺序色阶（azure）：只用于密度/分位，不用于类别 */
+  --scale-1: #16222f;
+  --scale-2: #1e3a52;
+  --scale-3: #2c5679;
+  --scale-4: #3e7699;
+  --scale-5: #5a93c9;
+  --scale-6: #7fb4e0;
+  --scale-7: #a8d2f0;
+
+  /* 字体 */
+  --font-ui: "Geist Variable", Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-original: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --font-readout: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* 布局常量 */
+  --rail-expanded: 224px;
+  --rail-collapsed: 64px;
+  --inspector-width: 420px;
+  --command-bar: 56px;
+  --status-strip: 28px;
+  --row-compact: 28px;
+  --row-default: 34px;
+  --row-spacious: 40px;
+
+  /* 动效（reduced-motion 下归零） */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-spatial: 360ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.3, 0.8, 0.3, 1);
+  --ease-spatial: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* shadcn 语义层（组件库读这一层） */
+  --background: var(--surface-canvas);
+  --foreground: var(--text-1);
+  --card: var(--surface-panel);
+  --card-foreground: var(--text-1);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text-1);
+  --primary: var(--ui-accent);
+  --primary-foreground: var(--text-inverse);
+  --secondary: var(--surface-overlay);
+  --secondary-foreground: var(--text-1);
+  --muted: var(--surface-raised);
+  --muted-foreground: var(--text-3);
+  --accent: var(--surface-overlay);
+  --accent-foreground: var(--text-1);
+  --destructive: var(--sem-oppose);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--ui-accent);
+  --radius: 0.375rem;
+  --chart-1: var(--scale-3);
+  --chart-2: var(--scale-4);
+  --chart-3: var(--scale-5);
+  --chart-4: var(--scale-6);
+  --chart-5: var(--scale-7);
+  --sidebar: var(--surface-base);
+  --sidebar-foreground: var(--text-2);
+  --sidebar-primary: var(--ui-accent);
+  --sidebar-primary-foreground: var(--text-inverse);
+  --sidebar-accent: var(--surface-overlay);
+  --sidebar-accent-foreground: var(--text-1);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--ui-accent);
+}
+
+/* 本方向暗场为默认；保留 .dark 使同一份 token 在被强制加 class 时也不走样 */
+.dark {
+  --background: var(--surface-canvas);
+  --foreground: var(--text-1);
+  --card: var(--surface-panel);
+  --card-foreground: var(--text-1);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text-1);
+  --secondary: var(--surface-overlay);
+  --muted: var(--surface-raised);
+  --accent: var(--surface-overlay);
+  --border: var(--line);
+  --input: var(--line-strong);
+}
+
+@theme inline {
+  --font-heading: var(--font-ui);
+  --font-sans: var(--font-ui);
+  --font-original: var(--font-original);
+  --font-mono: var(--font-readout);
+
+  --color-void: var(--surface-void);
+  --color-canvas: var(--surface-canvas);
+  --color-base: var(--surface-base);
+  --color-panel: var(--surface-panel);
+  --color-raised: var(--surface-raised);
+  --color-overlay: var(--surface-overlay);
+  --color-sunken: var(--surface-sunken);
+
+  --color-t1: var(--text-1);
+  --color-t2: var(--text-2);
+  --color-t3: var(--text-3);
+  --color-t4: var(--text-4);
+  --color-inverse: var(--text-inverse);
+
+  --color-support: var(--sem-support);
+  --color-oppose: var(--sem-oppose);
+  --color-disputed: var(--sem-disputed);
+  --color-observe: var(--sem-observe);
+  --color-inferred: var(--sem-inferred);
+  --color-unknown: var(--sem-unknown);
+  --color-gap: var(--sem-gap);
+
+  --color-accentline: var(--ui-accent);
+  --color-link: var(--ui-link);
+  --color-edgestrong: var(--edge-strong);
+  --color-edgemid: var(--edge-mid);
+  --color-edgeweak: var(--edge-weak);
+  --color-line: var(--line);
+  --color-linestrong: var(--line-strong);
+  --color-selection: var(--selection);
+
+  --color-chipsupport: var(--chip-support-text);
+  --color-chipsupport-bg: var(--chip-support-fill);
+  --color-chipoppose: var(--chip-oppose-text);
+  --color-chipoppose-bg: var(--chip-oppose-fill);
+  --color-chipdisputed: var(--chip-disputed-text);
+  --color-chipdisputed-bg: var(--chip-disputed-fill);
+  --color-chipobserve: var(--chip-observe-text);
+  --color-chipobserve-bg: var(--chip-observe-fill);
+  --color-chipinferred: var(--chip-inferred-text);
+  --color-chipinferred-bg: var(--chip-inferred-fill);
+  --color-chipunknown: var(--chip-unknown-text);
+  --color-chipunknown-bg: var(--chip-unknown-fill);
+  --color-chipmock: var(--chip-mock-text);
+  --color-chipmock-bg: var(--chip-mock-fill);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--selection);
+    color: var(--text-1);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* 读数一律等宽数字——仪器语言的底线，不是装饰 */
+  .readout {
+    font-family: var(--font-readout);
+    font-variant-numeric: tabular-nums;
+  }
+  .original {
+    font-family: var(--font-original);
+    line-height: 1.9;
+  }
+  .vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+  }
+  .row-h {
+    height: var(--row-default);
+  }
+  .row-h-compact {
+    height: var(--row-compact);
+  }
+  /* L1 面板不投影，靠 1px 边框 + 1px 内高光分层 */
+  .panel-l1 {
+    background: var(--surface-panel);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+  .panel-l2 {
+    background: var(--surface-raised);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+  /* 「未计算」的语法：灰阶 45° 斜纹 + 虚线边界，不用颜色表达 */
+  .not-computed {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--surface-raised),
+      var(--surface-raised) 4px,
+      var(--surface-base) 4px,
+      var(--surface-base) 8px
+    );
+    border: 1px dashed var(--edge-mid);
+  }
+  .hatch-fact {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--sem-support),
+      var(--sem-support) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-spatial: 0ms;
+  }
+}

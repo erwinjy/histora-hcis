@@ -1,0 +1,14 @@
+[
+  {
+    "case":"ocr_not_variant",
+    "scan_truth":"三万",
+    "ocr_text":"五万",
+    "expected":"OCR_ERROR_CANDIDATE"
+  },
+  {
+    "case":"real_variant",
+    "version_a_scan":"三万",
+    "version_b_scan":"五万",
+    "expected":"GENUINE_TEXTUAL_VARIANT"
+  }
+]

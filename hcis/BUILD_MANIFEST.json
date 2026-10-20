@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-10-06T05:12:25.651954+00:00",
+  "repository_root": "D:\\Project\\历史知识库\\hcis",
+  "git_commit": null,
+  "git_note": "this delivery tree is not a git repository, so no commit id is claimed",
+  "versions": {
+    "application_version": "0.2.0",
+    "database_schema_version": "0002",
+    "locked_schema_revision": "0001",
+    "extension_schema_revision": "0002",
+    "extraction_schema_version": "rc0-1",
+    "framework_version": "1.0",
+    "framework_addendum_version": "1.1",
+    "bundle_version": "1.7",
+    "third_party_manifest_version": "1.3",
+    "third_party_lock_version": "UNRESOLVED"
+  },
+  "runtime": {
+    "python": "3.13.14",
+    "python_executable": "C:\\Users\\手艺人\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "node": "v24.18.1",
+    "npm": "unavailable (FileNotFoundError)",
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)"
+  },
+  "third_party": {
+    "lock_file": "third_party\\third_party.lock.resolved.json",
+    "lock_version": "UNRESOLVED",
+    "components": {}
+  },
+  "source_inventory": {
+    "files_tracked": 281,
+    "content_sha256": "05d8a1a377593ac4592ba89e9d14a08a135e324ef09732f6f42665ac5861860c",
+    "backend_py_files": 201,
+    "test_files": 55
+  },
+  "artifacts": {
+    "frontend_dist_present": true,
+    "windows_installers": [
+      "HCIS_0.2.0_x64-setup.exe"
+    ],
+    "windows_installers_detail": [
+      {
+        "name": "HCIS_0.2.0_x64-setup.exe",
+        "bytes": 1953152,
+        "sha256": "47ba239a5519bc63f5479e81ddcd67b2616e0154cb45c7d786ceb720fe8b46c4"
+      }
+    ]
+  },
+  "real_corpus": {
+    "provenance_file": "corpus\\provenance.json",
+    "provenance_sha256": "ea0547d565682b7faa43ed947fe06ad0af48b343c9feec67f5b90e456bc95f5a",
+    "items": [
+      {
+        "title": "明季北略/卷01",
+        "provider": "zh.wikisource",
+        "sha256": "6d7f7f51bdfc07a442b42661f26b9c58749dd6377f0510c9af9d214515eedc1f",
+        "rights": "page text CC BY-SA 4.0; underlying work public domain",
+        "bytes": 27838,
+        "role": "narrative"
+      },
+      {
+        "title": "明季北略/卷13",
+        "provider": "zh.wikisource",
+        "sha256": "adb4150cde00e2ef6f24a87c482bd708579e0a9b85938376189007787688cc5e",
+        "rights": "page text CC BY-SA 4.0; underlying work public domain",
+        "bytes": 25858,
+        "role": "narrative"
+      },
+      {
+        "title": "明季北略/卷16",
+        "provider": "zh.wikisource",
+        "sha256": "d9a14daf8872c1a9b654bb561ec35c66421fe80d0619b0a756b67566c2b7430f",
+        "rights": "page text CC BY-SA 4.0; underlying work public domain",
+        "bytes": 23445,
+        "role": "narrative"
+      },
+      {
+        "title": "崇禎長編/卷001",
+        "provider": "zh.wikisource",
+        "sha256": "02210ff7b0dfd37b0dbe2809e556d4f91b5ae684918d569dddd907a6e268e24b",
+        "rights": "page text CC BY-SA 4.0; underlying work public domain",
+        "bytes": 6034,
+        "role": "narrative"
+      },
+      {
+        "title": "崇禎長編/卷033",
+        "provider": "zh.wikisource",
+        "sha256": "0fad932943bc4cf964a3a4ab6397c2390ca24b9292d21c5ef3edba1a22722ecc",
+        "rights": "page text CC BY-SA 4.0; underlying work public domain",
+        "bytes": 42458,
+        "role": "narrative"
+      },
+      {
+        "title": "國榷/卷一百四",
+        "provider": "zh.wikisource",
+        "sha256": "a0580f116f746a05330ab2194b1d8968b914a99674995e3b813a945172ad4ab4",
+        "rights": "page text CC BY-SA 4.0; underlying work public domain",
+        "bytes": 78320,
+        "role": "narrative"
+      },
+      {
+        "title": "明史/卷77",
+        "provider": "zh.wikisource",
+        "sha256": "5d9e4e55ec89c609df8a0c91ca862a56c62156dea51ef3e058128ea8f3d41f60",
+        "rights": "page text CC BY-SA 4.0; underlying work public domain",
+        "bytes": 20099,
+        "role": "structured_source_text"
+      },
+      {
+        "title": "明史 (四庫全書本)/卷077",
+        "provider": "zh.wikisource",
+        "sha256": "28c7b059e99fab1c8d6d4eee519f36250a910fb4f371a27a308033e45b6dface",
+        "rights": "page text CC BY-SA 4.0; underlying work public domain",
+        "bytes": 17249,
+        "role": "narrative_edition"
+      },
+      {
+        "title": "File:Harvard drs 12666360 大明英宗睿皇帝實錄 卷九十一.pdf",
+        "provider": "wikimedia_commons",
+        "sha256": "23b828d46426f175cedac90fcaaca4efe7897efcd45cdfc91c6a4667ec90000a",
+        "rights": "Public domain",
+        "bytes": 8109994,
+        "role": "scan_for_ocr"
+      },
+      {
+        "title": "File:CADAL06060783 明儒言行錄·卷一.djvu",
+        "provider": "wikimedia_commons",
+        "sha256": "2842c93eddb5da11e16eb7c1e732f61811baea783c6c3802d8d17ca5863cf6a8",
+        "rights": "Public domain",
+        "bytes": 4655043,
+        "role": "scan_for_ocr"
+      },
+      {
+        "title": "China total population 1820-1900 (WDI)",
+        "provider": "worldbank_api",
+        "sha256": "7e57ffb9709a2a4e889b8f510c29f39d7ab15756fa6df2c2b2c972c941b178f9",
+        "rights": "CC BY 4.0 (World Bank Open Data terms)",
+        "bytes": 12010,
+        "role": "structured_historical_dataset"
+      }
+    ]
+  },
+  "code_lock": {
+    "manifest": "CODE_LOCK_MANIFEST.json",
+    "locked_file_count": 15,
+    "verification_command": "python scripts/verify_code_lock.py"
+  },
+  "environment_overrides": {}
+}

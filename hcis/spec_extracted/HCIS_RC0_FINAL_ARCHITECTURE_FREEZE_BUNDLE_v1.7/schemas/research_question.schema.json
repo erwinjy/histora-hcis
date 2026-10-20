@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResearchQuestion v1",
+  "type": "object",
+  "required": [
+    "id",
+    "question",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "ACTIVE",
+        "CLOSED",
+        "ARCHIVED"
+      ]
+    },
+    "scope_time": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "scope_place": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "scope_entities": {
+      "type": [
+        "array",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

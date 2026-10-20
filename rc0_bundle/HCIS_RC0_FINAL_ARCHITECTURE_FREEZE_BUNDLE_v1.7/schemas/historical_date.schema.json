@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HistoricalDate v1",
+  "type": "object",
+  "required": [
+    "original_expression",
+    "confidence"
+  ],
+  "properties": {
+    "original_expression": {
+      "type": "string"
+    },
+    "calendar_system": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reign_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reign_year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "lunar_month": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "leap_month": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "lunar_day": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sexagenary_day": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "normalized_start": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "normalized_end": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conversion_rule_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": true
+}

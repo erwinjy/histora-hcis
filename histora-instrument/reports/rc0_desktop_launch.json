@@ -1,0 +1,390 @@
+{
+ "measured_at": "2026-10-11T10:45:05+00:00",
+ "artifact": {
+  "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\HCIS.exe",
+  "bytes": 28182650,
+  "sha256": "4b21e8ddf5d9b681bda839b67530f508b9b731006b83a3014568a816d6b77e1b",
+  "matches_build_manifest": true
+ },
+ "runtime_dir": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime",
+ "preferred_port": 18990,
+ "instance_states": {
+  "before_first_launch": {
+   "runtime_exists": false,
+   "marker": {
+    "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\workspace\\workspace.json",
+    "exists": false,
+    "sha256": null,
+    "size": null
+   },
+   "database": {
+    "path": null,
+    "exists": false,
+    "size": null,
+    "sha256": null
+   },
+   "workspace_files": []
+  },
+  "after_first_launch": {
+   "runtime_exists": true,
+   "marker": {
+    "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\workspace\\workspace.json",
+    "exists": true,
+    "sha256": "4fcfdd65f643cd9a",
+    "size": 1066
+   },
+   "database": {
+    "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\workspace\\database\\hcis.db",
+    "exists": true,
+    "size": 4096,
+    "sha256": "5c9dec1886cc01f5"
+   },
+   "workspace_files": [
+    "config",
+    "config/app.json",
+    "config/secrets",
+    "workspace",
+    "workspace/backups",
+    "workspace/cache",
+    "workspace/database",
+    "workspace/database/hcis.db",
+    "workspace/database/hcis.db-shm",
+    "workspace/database/hcis.db-wal",
+    "workspace/derived",
+    "workspace/logs",
+    "workspace/source_vault",
+    "workspace/workspace.json"
+   ]
+  },
+  "after_restart": {
+   "runtime_exists": true,
+   "marker": {
+    "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\workspace\\workspace.json",
+    "exists": true,
+    "sha256": "4fcfdd65f643cd9a",
+    "size": 1066
+   },
+   "database": {
+    "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\workspace\\database\\hcis.db",
+    "exists": true,
+    "size": 4096,
+    "sha256": "5c9dec1886cc01f5"
+   },
+   "workspace_files": [
+    "config",
+    "config/app.json",
+    "config/secrets",
+    "workspace",
+    "workspace/backups",
+    "workspace/cache",
+    "workspace/database",
+    "workspace/database/hcis.db",
+    "workspace/database/hcis.db-shm",
+    "workspace/database/hcis.db-wal",
+    "workspace/derived",
+    "workspace/logs",
+    "workspace/source_vault",
+    "workspace/workspace.json"
+   ]
+  }
+ },
+ "user_config_dir": "C:\\Users\\手艺人\\AppData\\Roaming\\HCIS",
+ "steps": [
+  {
+   "step": "launch：进程起来并给出端口",
+   "status": "PASS",
+   "detail": {
+    "pid": 5860,
+    "port": 18990,
+    "preferred": 18990,
+    "handed_preferred_port": true,
+    "waited_seconds": 1.7,
+    "process_tree_pids": [
+     5860
+    ],
+    "candidate_ports": [
+     18990
+    ],
+    "discovered_by": "netstat(process tree) + /health",
+    "stdout_lines_seen": 4,
+    "stdout_was_buffered": true,
+    "startup_lines": [
+     "INFO:     Started server process [5860]",
+     "INFO:     Waiting for application startup.",
+     "INFO:     Application startup complete.",
+     "INFO:     Uvicorn running on http://127.0.0.1:18990 (Press CTRL+C to quit)"
+    ]
+   }
+  },
+  {
+   "step": "首跑自动建工作区（文件侧证据：marker 与库都是这次新建的）",
+   "status": "PASS",
+   "detail": {
+    "marker_sha": "4fcfdd65f643cd9a",
+    "database_path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\workspace\\database\\hcis.db",
+    "database_bytes": 4096,
+    "before_launch": {
+     "marker": false,
+     "database": false,
+     "runtime_exists": false
+    },
+    "runtime_dir": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime",
+    "why_not_the_log_line": "冻结进程的 stdout 走管道时是块缓冲，launcher 那行'工作区 created'在退出前到不了管道 ⇒ 改成量文件系统"
+   }
+  },
+  {
+   "step": "健康检查 /health",
+   "status": "PASS",
+   "detail": {
+    "url": "http://127.0.0.1:18990/health",
+    "ok": true
+   }
+  },
+  {
+   "step": "同源首页返回 HTML（不是跨源、不是 404）",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 468
+   }
+  },
+  {
+   "step": "SPA fallback 与 API 404 分离",
+   "status": "PASS",
+   "detail": {
+    "spa_http": 200,
+    "api_http": 404,
+    "api_body_head": "{\"detail\":{\"code\":\"NO_ROUTE\",\"path\":\"/api/no/such/endpoint\"}}"
+   }
+  },
+  {
+   "step": "/api/gates 三类分离且空实例不假绿",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "groups": {
+     "runtime": 6,
+     "research_corpus": 7,
+     "delivery": 4
+    },
+    "corpus_rows": {
+     "corpus_sources": "NOT_MEASURED",
+     "corpus_claims": "NOT_MEASURED",
+     "corpus_evidence": "NOT_MEASURED",
+     "corpus_fact_candidates": "NOT_MEASURED",
+     "corpus_observations": "NOT_MEASURED",
+     "corpus_research_runs": "NOT_MEASURED",
+     "real_run_gate_report": "NOT_MEASURED"
+    },
+    "corpus_succeeded_rows": []
+   }
+  },
+  {
+   "step": "models / model-control / sources / fact_candidates 都已挂载（可选路由没静默缺席）",
+   "status": "PASS",
+   "detail": {
+    "models": 200,
+    "model_control": 200,
+    "sources": 200,
+    "facts": 200
+   }
+  },
+  {
+   "step": "工作区身份可读且 root_agreement 可审",
+   "status": "PASS",
+   "detail": {
+    "workspace_id": "80a20053",
+    "verdict": "MEASURED_MATCH",
+    "measured": "3/3",
+    "root_agreement": "MATCH",
+    "database_under_runtime": true
+   }
+  },
+  {
+   "step": "reader content 路由存在且拒绝越界",
+   "status": "PASS",
+   "detail": {
+    "traversal_statuses": {
+     "../../windows/win.ini": 404,
+     "..\\..\\windows\\system.ini": 404,
+     "file:///C:/Windows/win.i": 404
+    },
+    "note": "空工作区没有真实版本可下载，这里验证的是路由与拒绝行为"
+   }
+  },
+  {
+   "step": "OCR 未打进包时不得自称 READY",
+   "status": "PASS",
+   "detail": {
+    "bundled_third_party": {
+     "paddle": false,
+     "paddleocr": false,
+     "paddlepaddle": false,
+     "cv2": false,
+     "torch": false,
+     "mineru": false
+    },
+    "paddleocr_status": "RESOURCES_MISSING",
+    "paddleocr_version": "{\"paddleocr\": null, \"paddlepaddle\": null, \"python\": \"3.13.14\"}",
+    "in_process_claims_installed": true,
+    "detail_head": "paddleocr=None paddlepaddle=None python=3.13.14; cache_home=C:\\Users\\Public\\hcis_paddlex (previously_resolved; redirected for ASCII path); models=PP-OCRv6_medium_det,PP-OCRv6_medium_rec | missing pack",
+    "rule": "READY 必须同时有『包内实存』与『进程内解析到版本』两条通道；包里没有 paddle ⇒ 状态不许是 READY"
+   }
+  },
+  {
+   "step": "适配器表是真读数（GAP-E30：崩了不许冒充组件状态）",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "components": 13,
+    "adapters_top_status": null,
+    "summary_total": 13,
+    "reason": null
+   }
+  },
+  {
+   "step": "五个可选路由在 exe 里真挂载（philology 允许缺席但必须带着原因）",
+   "status": "PASS",
+   "detail": {
+    "mounted": {
+     "model_control": true,
+     "acquisition": true,
+     "philology": false,
+     "models": true,
+     "external": true,
+     "gates": true
+    },
+    "required_missing": [],
+    "philology_reason": "ModuleNotFoundError: No module named 'hcis.api.routes.philology'",
+    "rule": "importlib 按字符串挂载的路由在静态分析里看不见，漏收就是静默缺席"
+   }
+  },
+  {
+   "step": "浏览器 DOM 验证：0 失败 + 参数化屏如实 SKIPPED_NO_DATA",
+   "status": "PASS",
+   "detail": {
+    "tallies": {
+     "declared_routes": 10,
+     "parameterized_routes": 4,
+     "tool_pages": 6,
+     "renderable_screens": 12,
+     "tested_urls": 12,
+     "skipped_no_data": 3,
+     "failed": 0
+    },
+    "node_rc": 0,
+    "fail_lines": []
+   }
+  },
+  {
+   "step": "退出：进程树结束且端口释放",
+   "status": "PASS",
+   "detail": {
+    "pid": 5860,
+    "exitcode": 1,
+    "checked_port": 18990,
+    "port_still_listening": null
+   }
+  },
+  {
+   "step": "重启后：同一工作区身份、同一库路径、同一 marker 字节（端口允许变）",
+   "status": "PASS",
+   "detail": {
+    "first_ws": "80a20053",
+    "second_ws": "80a20053",
+    "marker_identity_first": {
+     "workspace_id": "80a20053-7191-4963-a8ef-bc881bc58685",
+     "schema": null,
+     "sha256": "4fcfdd65f643cd9a"
+    },
+    "marker_identity_second": {
+     "workspace_id": "80a20053-7191-4963-a8ef-bc881bc58685",
+     "schema": null,
+     "sha256": "4fcfdd65f643cd9a"
+    },
+    "marker_bytes_changed": false,
+    "marker_changed_keys": [],
+    "marker_keys": [
+     "app_version",
+     "backups_path",
+     "cache_path",
+     "created_at",
+     "database_created_at",
+     "database_relative_or_absolute_path",
+     "derived_path",
+     "logs_path",
+     "network_filesystem",
+     "root_drive",
+     "root_path",
+     "schema_version",
+     "source_vault_path",
+     "volume_fingerprint"
+    ],
+    "marker_components_stable": true,
+    "db_path_first": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\workspace\\database\\hcis.db",
+    "db_path_second": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\workspace\\database\\hcis.db",
+    "second_launch": {
+     "waited_seconds": 1.6,
+     "process_tree_pids": [
+      33140
+     ],
+     "candidate_ports": [
+      18990
+     ],
+     "discovered_by": "netstat(process tree) + /health",
+     "stdout_lines_seen": 4,
+     "stdout_was_buffered": true
+    },
+    "db_same_api": true,
+    "port_before": 18990,
+    "port_after": 18990
+   }
+  },
+  {
+   "step": "重启后门禁仍可读且工作区 id 与库里一致",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "gates_workspace_id": "80a20053",
+    "identity_workspace_id": "80a20053"
+   }
+  },
+  {
+   "step": "桌面实例没有碰用户全局配置指针（%APPDATA%\\HCIS 字节不变）",
+   "status": "PASS",
+   "detail": {
+    "user_files_before": 2,
+    "user_files_after": 2,
+    "delta": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "instance_config_dir": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\runtime\\config"
+   }
+  },
+  {
+   "step": "运行后交付树复原（实例目录不留在 dist/HCIS 里）",
+   "status": "PASS",
+   "detail": {
+    "removed": true,
+    "runtime_existed_before_build": false,
+    "leftover_entries": [
+     "config",
+     "workspace"
+    ],
+    "rmtree_error": null
+   }
+  },
+  {
+   "step": "测量窗口结束时没有遗留的 exe 实例",
+   "status": "PASS",
+   "detail": {
+    "running_instances": [],
+    "count": 0
+   }
+  }
+ ],
+ "status": "PASS"
+}

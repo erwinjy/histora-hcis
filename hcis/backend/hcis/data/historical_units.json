@@ -1,0 +1,468 @@
+{
+  "_meta": {
+    "dataset": "historical_units",
+    "purpose": "docs/29 单位定义：单位不是常数，而是带时间/空间/制度语境的定义（unit card）。",
+    "rule_version": "historical_units/1",
+    "honesty_note": "definition 字段写的是可指名的通行说法（多出自吴承洛《中国度量衡史》、通史与制度史教材的量级），本构建未在离线环境逐条对照出土器或原书，故一律 verification_status=SECONDARY_UNCOLLATED、status=CANDIDATE。凡比值不明者（如漕斤）不写换算，只写定义 + no_conversion_reason。",
+    "official_or_practical_values": [
+      "OFFICIAL",
+      "PRACTICAL",
+      "LOCAL_CUSTOM",
+      "UNKNOWN"
+    ],
+    "condition_axes": {
+      "荒": "未加工/带壳/潮湿/欠净之状态（重量与容积都不能与净料同论）",
+      "熟": "已舂/已晒/净料状态",
+      "note": "荒/熟（以及潮/晒、带壳/去壳）改变的是『同一石数』所代表的实质量，引擎必须以不同 rule 处理，不得视为同一常数"
+    }
+  },
+  "units": [
+    {
+      "unit_name": "升",
+      "quantity_type": "VOLUME",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国（官制）",
+      "institutional_context": "OFFICIAL_VOLUME",
+      "official_or_practical": "OFFICIAL",
+      "definition": "容积基本单位；明清官制约 1 升 ≈ 1.035 公升（通行说法，出自量器实测与《中国度量衡史》一类综合）",
+      "evidence_refs": [
+        "吴承洛《中国度量衡史》明清升量通说",
+        "出土/传世明量器（本构建未核校）"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.55
+    },
+    {
+      "unit_name": "合",
+      "quantity_type": "VOLUME",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "OFFICIAL_VOLUME",
+      "official_or_practical": "OFFICIAL",
+      "definition": "升之下等分，1 升 = 10 合（十进制塔在制度内相当稳定，绝对量随升制而变）",
+      "evidence_refs": [
+        "明清度支成法十进等分"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.7
+    },
+    {
+      "unit_name": "斗",
+      "quantity_type": "VOLUME",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "OFFICIAL_VOLUME",
+      "official_or_practical": "OFFICIAL",
+      "definition": "1 斗 = 10 升；但有官斗/民斗/漕斗之别，同一「斗」字在不同衙门与仓库并不等量",
+      "evidence_refs": [
+        "明代会典·户部仓制通说",
+        "漕运则例（未核校）"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.6
+    },
+    {
+      "unit_name": "石",
+      "quantity_type": "VOLUME",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "GRANARY_OFFICIAL_大石",
+      "official_or_practical": "OFFICIAL",
+      "definition": "1 石 = 10 斗 = 100 升（大石/官石口径：仓石、官俸石、田赋石多用较大之斗）；「大石/小石」之别正是本引擎存在的理由，不得合并成一个常数",
+      "evidence_refs": [
+        "明初户制大石通说",
+        "《明史·食货志》俸粮/田赋折石诸条（未核校）"
+      ],
+      "verification_status": "DISPUTED",
+      "confidence": 0.35,
+      "requires_context": true
+    },
+    {
+      "unit_name": "石",
+      "quantity_type": "VOLUME",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国（民间/减耗场合）",
+      "institutional_context": "PRIVATE_SMALL_小石",
+      "official_or_practical": "PRACTICAL",
+      "definition": "小石口径：以较小之斗计石，与官石同一石数不同实量；两者比值诸家所说不一，本构建只给宽带不给点值",
+      "evidence_refs": [
+        "明初改大石为小石之制（通说，未核校）"
+      ],
+      "verification_status": "DISPUTED",
+      "confidence": 0.25,
+      "requires_context": true
+    },
+    {
+      "unit_name": "斛",
+      "quantity_type": "VOLUME",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "GRANARY_OFFICIAL",
+      "official_or_practical": "UNKNOWN",
+      "definition": "古制十斗为斛，宋以后以五斗为斛之俗亦存；史料中「斛」与「石」的对应随时期变化，须按原文保留",
+      "evidence_refs": [
+        "宋元以来斛制变更通说"
+      ],
+      "verification_status": "DISPUTED",
+      "confidence": 0.25,
+      "requires_context": true
+    },
+    {
+      "unit_name": "斤",
+      "quantity_type": "MASS",
+      "valid_time_start": "1368",
+      "valid_time_end": "1958",
+      "valid_place": "中国",
+      "institutional_context": "MARKET_16",
+      "official_or_practical": "PRACTICAL",
+      "definition": "旧制 1 斤 = 16 两（『半斤八两』即此；1958 年后改十两制，故 16:1 本身也有 valid_time）",
+      "evidence_refs": [
+        "明清斤十六两通制"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.8
+    },
+    {
+      "unit_name": "两",
+      "quantity_type": "MASS",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "SILVER_OFFICIAL",
+      "official_or_practical": "OFFICIAL",
+      "definition": "1 两 = 10 钱；作为银两时其重量随平色（库平/关平/漕平/司马平等）而变，绝不可当一个克数",
+      "evidence_refs": [
+        "清代银两诸平通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.55,
+      "aliases": [
+        "兩"
+      ]
+    },
+    {
+      "unit_name": "钱",
+      "quantity_type": "MASS",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "中国",
+      "institutional_context": "MARKET_16",
+      "official_or_practical": "PRACTICAL",
+      "definition": "1 钱 = 10 分 = 0.1 两",
+      "evidence_refs": [
+        "通行十进等分"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.8,
+      "aliases": [
+        "錢"
+      ]
+    },
+    {
+      "unit_name": "分",
+      "quantity_type": "MASS",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "中国",
+      "institutional_context": "MARKET_16",
+      "official_or_practical": "PRACTICAL",
+      "definition": "1 分 = 10 厘 = 0.1 钱；成色亦用『分』（银成色十成制），语义随语境切换",
+      "evidence_refs": [
+        "十进等分/银成色通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.65
+    },
+    {
+      "unit_name": "厘",
+      "quantity_type": "MASS",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "中国",
+      "institutional_context": "MARKET_16",
+      "official_or_practical": "PRACTICAL",
+      "definition": "1 厘 = 0.001 钱；亦用于成色与利率（年息一厘）",
+      "evidence_refs": [
+        "通行"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.6,
+      "aliases": [
+        "釐"
+      ]
+    },
+    {
+      "unit_name": "库平两",
+      "quantity_type": "MASS",
+      "valid_time_start": "1645",
+      "valid_time_end": "1935",
+      "valid_place": "清（户部/国库）",
+      "institutional_context": "TREASURY_TAEL",
+      "official_or_practical": "OFFICIAL",
+      "definition": "户部库平一两 ≈ 37.30 克（通行值）",
+      "evidence_refs": [
+        "清代库平常行值通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.6,
+      "aliases": [
+        "庫平兩"
+      ]
+    },
+    {
+      "unit_name": "关平两",
+      "quantity_type": "MASS",
+      "valid_time_start": "1842",
+      "valid_time_end": "1930",
+      "valid_place": "海关/对外贸易（上海、广州）",
+      "institutional_context": "MARITIME_TAEL",
+      "official_or_practical": "OFFICIAL",
+      "definition": "海关两（关平）一两 ≈ 37.75 克，约库平一两的 1.012 倍（通行值）",
+      "evidence_refs": [
+        "近代海关两与库平之比通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.55,
+      "aliases": [
+        "關平兩"
+      ]
+    },
+    {
+      "unit_name": "司马斤",
+      "quantity_type": "MASS",
+      "valid_time_start": "1600",
+      "valid_time_end": "1950",
+      "valid_place": "广东/澳门/华南贸易（广九、省港澳）",
+      "institutional_context": "CANTON_TRADE",
+      "official_or_practical": "LOCAL_CUSTOM",
+      "definition": "司马平一斤 = 16 司马两 ≈ 596.8 克（一说 604.8 克，两家所据器不同）",
+      "evidence_refs": [
+        "澳门/广州贸易司马斤通行值"
+      ],
+      "verification_status": "DISPUTED",
+      "confidence": 0.45,
+      "aliases": [
+        "司馬斤"
+      ]
+    },
+    {
+      "unit_name": "漕斤",
+      "quantity_type": "MASS",
+      "valid_time_start": "1400",
+      "valid_time_end": "1900",
+      "valid_place": "漕运（运河沿线仓库）",
+      "institutional_context": "TRIBUTARY_TRANSPORT",
+      "official_or_practical": "UNKNOWN",
+      "definition": "漕运用斤，重于市斤；各段、各仓、各朝加耗不同，比值记载不一",
+      "evidence_refs": [
+        "漕运则例诸条（未核校）"
+      ],
+      "verification_status": "UNDOCUMENTED",
+      "confidence": 0.15,
+      "no_conversion_reason": "未能给出可指名的单一比值来源；引擎必须返回 UNKNOWN 而不是取一个看似合理的常数"
+    },
+    {
+      "unit_name": "里",
+      "quantity_type": "LENGTH",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "OFFICIAL_LENGTH",
+      "official_or_practical": "OFFICIAL",
+      "definition": "1 里 = 360 步（一说 150 丈），一步 = 5 尺；以明营造尺 0.311 米计 ≈ 560 米，通说亦有 576 米/466 米两系",
+      "evidence_refs": [
+        "明营造尺与里制通说"
+      ],
+      "verification_status": "DISPUTED",
+      "confidence": 0.35
+    },
+    {
+      "unit_name": "步",
+      "quantity_type": "LENGTH",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "LAND_SURVEY",
+      "official_or_practical": "OFFICIAL",
+      "definition": "1 步 = 5 尺（田步，与行步不同）",
+      "evidence_refs": [
+        "田制五尺为步通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.5
+    },
+    {
+      "unit_name": "尺",
+      "quantity_type": "LENGTH",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "YINGZAO_YARD",
+      "official_or_practical": "OFFICIAL",
+      "definition": "营造尺：明代 ≈ 0.311 米，清代营尺 ≈ 0.32 米（通行值）；量布另有裁衣尺",
+      "evidence_refs": [
+        "明清营造尺通行值"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.5
+    },
+    {
+      "unit_name": "丈",
+      "quantity_type": "LENGTH",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "YINGZAO_YARD",
+      "official_or_practical": "OFFICIAL",
+      "definition": "1 丈 = 10 尺",
+      "evidence_refs": [
+        "十进等分"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.8
+    },
+    {
+      "unit_name": "亩",
+      "quantity_type": "AREA",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "LAND_TAX",
+      "official_or_practical": "OFFICIAL",
+      "definition": "1 亩 = 240 平方步（一说 60 平方步之大步制），约合 560–615 平方米；清官亩、各地大亩小亩差异极大，且存在『科则亩』（计税亩）与实测亩之别",
+      "evidence_refs": [
+        "明清田制亩法通说",
+        "地方科则差异诸条"
+      ],
+      "verification_status": "DISPUTED",
+      "confidence": 0.35,
+      "aliases": [
+        "畝"
+      ]
+    },
+    {
+      "unit_name": "顷",
+      "quantity_type": "AREA",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "LAND_TAX",
+      "official_or_practical": "OFFICIAL",
+      "definition": "1 顷 = 100 亩（十进制稳定，绝对量随亩制）",
+      "evidence_refs": [
+        "田制百亩为顷"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.75,
+      "aliases": [
+        "頃"
+      ]
+    },
+    {
+      "unit_name": "引",
+      "quantity_type": "QUANTITY_PACK",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清（盐区各不同）",
+      "institutional_context": "SALT_MONOPOLY",
+      "official_or_practical": "OFFICIAL",
+      "definition": "盐引之『引』既是凭照也是定量单位，各盐运司每引斤数不同（明初与中后期、两淮与长芦互异），必须按盐区/时期定则",
+      "evidence_refs": [
+        "明史食货志盐法诸条（未核校）"
+      ],
+      "verification_status": "DISPUTED",
+      "confidence": 0.3
+    },
+    {
+      "unit_name": "贯",
+      "quantity_type": "CURRENCY_COUNT",
+      "valid_time_start": "960",
+      "valid_time_end": "1911",
+      "valid_place": "中国",
+      "institutional_context": "COPPER_CASH_ACCOUNTING",
+      "official_or_practical": "OFFICIAL",
+      "definition": "名义 1 贯 = 1000 文，但通行『省陌/短陌』以 770 文（或 800/850）为贯，官定与实折常不一致",
+      "evidence_refs": [
+        "唐宋以来省陌通说",
+        "明初以七百七十文为贯之制（未核校）"
+      ],
+      "verification_status": "DISPUTED",
+      "confidence": 0.45,
+      "aliases": [
+        "貫"
+      ]
+    },
+    {
+      "unit_name": "文",
+      "quantity_type": "CURRENCY_COUNT",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "COPPER_CASH",
+      "official_or_practical": "OFFICIAL",
+      "definition": "制钱一枚为一文；含铜量、钱重随时期与钱局而变，故『文』不是恒定价值",
+      "evidence_refs": [
+        "明清钱法通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.6
+    },
+    {
+      "unit_name": "银两",
+      "quantity_type": "CURRENCY",
+      "valid_time_start": "1400",
+      "valid_time_end": "1935",
+      "valid_place": "明/清中国",
+      "institutional_context": "SILVER_STANDARD",
+      "official_or_practical": "OFFICIAL",
+      "definition": "以重量计价的白银货币单位；同一『两』在不同平色（库平/关平/漕平/市平）下重量不同，且成色（纹银/低色/私铸）另计",
+      "evidence_refs": [
+        "明清银两平色通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.5,
+      "aliases": [
+        "銀兩"
+      ]
+    },
+    {
+      "unit_name": "宝钞",
+      "quantity_type": "CURRENCY",
+      "valid_time_start": "1375",
+      "valid_time_end": "1450",
+      "valid_place": "明（初期全国）",
+      "institutional_context": "PAPER_MONEY",
+      "official_or_practical": "OFFICIAL",
+      "definition": "大明宝钞，初行时官定与铜钱/银并行，因无准备金而迅速贬值；其与银的比价是随年份剧烈变动的历史数据，不是常数",
+      "evidence_refs": [
+        "明史食货志宝钞条通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.4,
+      "aliases": [
+        "寶鈔"
+      ]
+    },
+    {
+      "unit_name": "黄金",
+      "quantity_type": "CURRENCY",
+      "valid_time_start": "1368",
+      "valid_time_end": "1911",
+      "valid_place": "明/清中国",
+      "institutional_context": "PRECIOUS_METAL",
+      "official_or_practical": "UNKNOWN",
+      "definition": "以两计值的黄金；与银的比值中外差异是明代白银流入的关键变量之一",
+      "evidence_refs": [
+        "中外金银比价差异通说"
+      ],
+      "verification_status": "SECONDARY_UNCOLLATED",
+      "confidence": 0.4
+    }
+  ]
+}

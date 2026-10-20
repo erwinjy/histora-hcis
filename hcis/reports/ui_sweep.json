@@ -1,0 +1,19 @@
+{
+  "total": 83,
+  "failed": 0,
+  "failures": [],
+  "http_4xx_and_5xx": [],
+  "generated_at": "2026-10-06T04:56:30Z",
+  "backend": "http://127.0.0.1:8765 (uvicorn run from the AUDIT COPY, isolated workspace at .audit_copy/.runtime/ui_workspace)",
+  "dev_server": "http://127.0.0.1:5199 (vite from the audit copy, real mode, /api proxied)",
+  "workspace_id": "seeded through POST /api/workspace/initialize; 4 sources, full narrative chain",
+  "provenance_note": "produced in D:/Project/历史知识库/.audit_copy, a byte-identical copy of this tree (tree_identity.py: 392 files hashed, 0 differences, MANIFEST_SHA in the auditor log). Screenshots: reports/.. / .scratch/ui-verify/real-*.png",
+  "coverage_added_this_round": [
+    "entities list non-empty + both counts as numbers",
+    "entity detail renders and quotes real source text",
+    "external benchmark block + live provider-state search from the UI",
+    "claim / event / fact-candidate / conflict detail pages (each: content + no page error)",
+    "http_4xx_and_5xx response URLs captured per route window"
+  ],
+  "note": "run against the real backend with real historical corpus sources; fixture mode is excluded by assertion"
+}

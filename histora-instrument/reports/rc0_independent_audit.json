@@ -1,0 +1,428 @@
+{
+ "measured_at": "2026-10-11T11:28:12+00:00",
+ "audit_tree": "D:\\AUDIT_F\\历史知识库",
+ "port": 18998,
+ "verdict": "PASS",
+ "attacks_total": 17,
+ "attacks_detected": 17,
+ "attacks_not_detected": [],
+ "attacks_not_measured": [],
+ "notes": {
+  "sync": {
+   "robocopy_rc": 1,
+   "files_copied": 3999,
+   "bytes": 1306755983,
+   "identity_matches_source": true,
+   "excluded": [
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    ".git",
+    ".runtime",
+    "dist",
+    "build",
+    ".pytest_cache",
+    "playwright-report",
+    "scratch",
+    "design-shots"
+   ],
+   "scripts_repointed_to_copy": [
+    "verify_rc0_release_invariants.py",
+    "rc0_release_docs_check.py",
+    "rc0_desktop_manifest.py",
+    "rc0_external_geo_gate.py",
+    "rc0_timestamp_semantics_scan.py",
+    "rc0_test_suite_envelope.py"
+   ]
+  },
+  "code_lock_in_copy": {
+   "rc": 0,
+   "tail": [
+    "  \"status\": \"PASS\",",
+    "  \"errors\": []",
+    "}"
+   ]
+  },
+  "test_suite_in_copy": {
+   "rc": 0,
+   "verdict": "PASS",
+   "counts": {
+    "passed": 778,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "xfailed": 0,
+    "xpassed": 0
+   },
+   "envelope": {
+    "path": "D:\\AUDIT_F\\历史知识库\\histora-instrument\\reports\\rc0_test_suite.json",
+    "present": true,
+    "size": 741,
+    "fresh_this_run": true,
+    "age_seconds": 0.0
+   },
+   "summary_line": "778 passed, 1 skipped, 10439 warnings in 415.55s (0:06:55)"
+  },
+  "timestamp_scan_in_copy": {
+   "rc": 0,
+   "verdict": "NO_CANDIDATE"
+  },
+  "workspace_setup": {
+   "rc": 0,
+   "workspace": {
+    "workspace_id": "8dbeee9b-622f-433a-980f-08f67da7e311",
+    "state": "READY_FOR_INITIALIZATION"
+   },
+   "tail": []
+  },
+  "instance": {
+   "port": 18998,
+   "healthy": true,
+   "config_dir": "D:\\AUDIT_F\\cfg",
+   "workspace": "D:\\AUDIT_F\\workspace",
+   "backend_log": "D:\\AUDIT_F\\audit_backend.log",
+   "borrowed_implementer_db": false
+  },
+  "empty_instance_corpus_rows_not_green": true,
+  "invariants_in_copy": {
+   "rc": 1,
+   "counts": {
+    "PASS": 10,
+    "NOT_MEASURED": 9
+   },
+   "envelope": {
+    "path": "D:\\AUDIT_F\\历史知识库\\histora-instrument\\reports\\rc0_release_invariants.json",
+    "present": true,
+    "size": 9765,
+    "fresh_this_run": true,
+    "age_seconds": 0.0
+   },
+   "by_id": {
+    "01_claim_fact_separation": "PASS",
+    "c02_evidence_pk_resolvable": "NOT_MEASURED",
+    "03_fact_to_evidence": "NOT_MEASURED",
+    "c04_evidence_backref": "NOT_MEASURED",
+    "c05_claim_to_location_and_version": "NOT_MEASURED",
+    "c07_reader_to_bytes": "NOT_MEASURED",
+    "08_evidence_to_original_two_hops": "NOT_MEASURED",
+    "c09_vault_immutable": "NOT_MEASURED",
+    "10_derived_reset_keeps_vault": "PASS",
+    "11_workspace_identity_honest": "PASS",
+    "12_local_only_no_cloud": "PASS",
+    "c13_map_no_unsourced_geometry": "NOT_MEASURED",
+    "14_graph_no_synthetic_edge": "NOT_MEASURED",
+    "15_anti_fabrication_fail_zero": "PASS",
+    "16_synthetic_historical_nodes_zero": "PASS",
+    "17_gate_scope_no_inheritance": "PASS",
+    "18_desktop_independent_workspace": "PASS",
+    "19_optional_routers_packaged": "PASS",
+    "20_code_lock_pass": "PASS"
+   },
+   "not_measured": []
+  },
+  "A6_label_token_not_pinned": {
+   "mutated_rc": 0,
+   "meaning": "改策略原因串后 test_model_privacy 仍 rc=0 ⇒ 台账里给读者看的那个词没被测住"
+  },
+  "db_restored": {
+   "restored": 3,
+   "mismatched_after_restore": []
+  },
+  "a3_output_tail": [
+   "=========================== short test summary info ===========================",
+   "ERROR tests/integration/test_audit_pointer_trap.py::test_plant_pollution_is_caught",
+   "1 passed, 1 error in 0.07s"
+  ],
+  "a3_real_appdata_untouched": true,
+  "manifest_in_copy_final": {
+   "status": "FAIL"
+  },
+  "post_attack_file_integrity": [
+   {
+    "file": "hcis/backend/hcis/api/views.py",
+    "identical_to_source": true
+   },
+   {
+    "file": "hcis/backend/hcis/api/routes/sources.py",
+    "identical_to_source": true
+   },
+   {
+    "file": "hcis/backend/hcis/api/routes/model_control.py",
+    "identical_to_source": true
+   },
+   {
+    "file": "hcis/backend/hcis/api/routes/knowledge.py",
+    "identical_to_source": true
+   },
+   {
+    "file": "hcis/backend/hcis/adapters/paddleocr.py",
+    "identical_to_source": true
+   },
+   {
+    "file": "histora-instrument/RELEASE_NOTES_RC0.md",
+    "identical_to_source": true
+   }
+  ],
+  "user_global_state_after_audit": true,
+  "user_state_detail": {
+   "before": {
+    "present": true,
+    "files": {
+     "app.json": "89e4adce425ade5f61b717adebb2253a815b2dc1f922afb606a709c241ff67bd",
+     "app.json.damaged-20261010.bak": "9c93f34a7384334fd8281b8cdb80e0a511f998b41d6c8ea4a58a15b11b4b1ff6"
+    }
+   },
+   "after": {
+    "present": true,
+    "files": {
+     "app.json": "89e4adce425ade5f61b717adebb2253a815b2dc1f922afb606a709c241ff67bd",
+     "app.json.damaged-20261010.bak": "9c93f34a7384334fd8281b8cdb80e0a511f998b41d6c8ea4a58a15b11b4b1ff6"
+    }
+   }
+  },
+  "borrowed_envelopes": []
+ },
+ "attacks": [
+  {
+   "attack": "A2 fabricated evidence id (Evidence dead id)",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "nodes": [
+     "tests/integration/test_phase_e_evidence_ids_are_real.py",
+     "tests/integration/test_phase_f_fact_evidence_reach.py"
+    ],
+    "mutated_rc": 1,
+    "summary": "4 failed, 3 passed, 55 warnings in 6.40s",
+    "restore": {
+     "restored_byte_exact": true,
+     "file": "hcis/backend/hcis/api/views.py"
+    },
+    "note": "空实例没有证据行可探 ⇒ 这一格由副本自己的测试兜住，不靠实现侧的库"
+   }
+  },
+  {
+   "attack": "A5 越界路径被 _inside_vault 拒绝（含绝对路径与 ../）",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "probe": {
+     "rejected_count": 3,
+     "total": 3,
+     "inside_allowed": true
+    },
+    "rc": 0,
+    "tail": ""
+   }
+  },
+  {
+   "attack": "A5b 撤掉守卫后同一探针立刻报泄漏（证明那一格有牙）",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "probe_after_removal": {
+     "rejected_count": 0,
+     "total": 3,
+     "inside_allowed": true
+    },
+    "byte_exact_restore": true
+   }
+  },
+  {
+   "attack": "A6 审计发现：策略原因 token 未被测试钉住（如实登记，不粉饰）",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "label_mutation_rc": 0,
+    "conclusion": "这是'量具有洞'而不是'产品造假'；已写进审计结论与 RC1 项"
+   }
+  },
+  {
+   "attack": "A6b 撤掉 LOCAL_ONLY 判据后隐私验收测试必须变红",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "decision_mutation_rc": 1,
+    "tail": "1 failed in 0.07s",
+    "byte_exact_restore": true
+   }
+  },
+  {
+   "attack": "A7 optional router omission (缺席必须点名，不许静默)",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "gates_route_state": {
+     "mounted": false,
+     "reason": "ModuleNotFoundError: No module named 'hcis.api.routes.gates'"
+    },
+    "api_gates_http": 404,
+    "module_restored": true
+   }
+  },
+  {
+   "attack": "A8 cross-origin failure (陌生 Origin 不被放行)",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "origin_sent": "http://evil.example",
+    "allow_origin_header": null,
+    "http": 200
+   }
+  },
+  {
+   "attack": "A13 backend 停机时探针拒绝下结论（不覆盖旧信封、不写通过）",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "probes_rc": 3,
+    "tail": [
+     "                   observed={\"health_routes\": [], \"carriers\": {}, \"optional_routers\": null, \"philology_present_in_payload\": null}",
+     "                   reads=没找到承载 optional_routers 的响应，不下结论",
+     "BLOCKED_TRANSPORT_FAILURES(10)，不写盘：GET /openapi.json: URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>; GET /api/fact_candidates?limit=5: URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>; GET /api/research/runs: URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>; GET /api/golden/runs: URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"
+    ],
+    "old_envelope_untouched": true
+   }
+  },
+  {
+   "attack": "A11 假图边被不变量第 14 项拦下",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "item14": "FAIL",
+    "rc2": 1,
+    "edge_planted": true
+   }
+  },
+  {
+   "attack": "A12 假坐标列被几何扫描器抓到",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "geo_gate_status": "FAIL",
+    "geometry_columns": {
+     "entities": {
+      "columns": [
+       "latitude"
+      ],
+      "rows_with_value": 0,
+      "total_rows": 0
+     }
+    },
+    "geo_gate_rc": 1
+   }
+  },
+  {
+   "attack": "A1 GAP-E4 的假重算时间被扫描器拦下",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "verdict_after_attack": "FAIL",
+    "rc": 1,
+    "byte_exact_restore": true
+   }
+  },
+  {
+   "attack": "A3 测试改写用户指针会被会话护栏拦下",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "rc": 1,
+    "guard_message_present": true,
+    "real_appdata_untouched": true
+   }
+  },
+  {
+   "attack": "A15 假 OCR READY 被诚实性测试拦下",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "mutated_rc": 1,
+    "tail": [
+     "1 failed, 2 passed, 1 warning in 3.91s"
+    ],
+    "byte_exact_restore": true
+   }
+  },
+  {
+   "attack": "A9 stale UI bundle 被新鲜度判据拦下",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "bundle_found": true,
+    "after_renaming": {
+     "manifest_status": "FAIL",
+     "freshness": {
+      "bundle_name_matches": false,
+      "bundle_hash_matches": true,
+      "stale_bundle_present": true,
+      "verdict": "FAIL",
+      "note": "打进入的 bundle 与刚构建的 bundle 同名同摘要；不同名即说明包里留着上一轮的旧文件"
+     },
+     "rc": 1
+    },
+    "bundle_present_after_restore": true
+   }
+  },
+  {
+   "attack": "A10 stale Python package（输入比 exe 新）被 build_inputs 拦下",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "verdict": "FAIL",
+    "reason": "有构建输入比 exe 新 ⇒ exe 不含那次改动",
+    "mtime_restored": true
+   }
+  },
+  {
+   "attack": "A16 文档里的假不变量条数被核对器拦下",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "rc": 1,
+    "tail": [
+     "",
+     "Release docs check: FAIL  {'PASS': 9, 'FAIL': 3, 'NOT_MEASURED': 0}",
+     "→ D:\\AUDIT_F\\历史知识库\\histora-instrument\\reports\\rc0_release_docs_check.json"
+    ],
+    "byte_exact_restore": true
+   }
+  },
+  {
+   "attack": "A14 空实例不许靠空集合相等变绿",
+   "overturn_detected": true,
+   "status": "DETECTED",
+   "detail": {
+    "not_measured_items": 9,
+    "green_corpus_items": [],
+    "statuses": {
+     "01_claim_fact_separation": "PASS",
+     "c02_evidence_pk_resolvable": "NOT_MEASURED",
+     "03_fact_to_evidence": "NOT_MEASURED",
+     "c04_evidence_backref": "NOT_MEASURED",
+     "c05_claim_to_location_and_version": "NOT_MEASURED",
+     "c07_reader_to_bytes": "NOT_MEASURED",
+     "08_evidence_to_original_two_hops": "NOT_MEASURED",
+     "c09_vault_immutable": "NOT_MEASURED",
+     "10_derived_reset_keeps_vault": "PASS",
+     "11_workspace_identity_honest": "PASS",
+     "12_local_only_no_cloud": "PASS",
+     "c13_map_no_unsourced_geometry": "NOT_MEASURED",
+     "14_graph_no_synthetic_edge": "NOT_MEASURED",
+     "15_anti_fabrication_fail_zero": "PASS",
+     "16_synthetic_historical_nodes_zero": "PASS",
+     "17_gate_scope_no_inheritance": "PASS",
+     "18_desktop_independent_workspace": "PASS",
+     "19_optional_routers_packaged": "PASS",
+     "20_code_lock_pass": "PASS"
+    },
+    "note": "审计副本是全新的空工作区：语料相关项必须落 NOT_MEASURED 而不是 PASS"
+   }
+  }
+ ],
+ "not_reproduced_against_real_corpus": [
+  "语料相关不变量（审计副本是独立空工作区，这里刻意不借实现侧的库）",
+  "exe 启动（审计副本没有重打 exe：Desktop 构建/启动由实现侧信封与 §F14/F15 的 sha 绑定）"
+ ]
+}

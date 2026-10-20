@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCIS AcquisitionCandidate v1",
+  "type": "object",
+  "required": [
+    "provider_id",
+    "external_id",
+    "title",
+    "acquisition_mode"
+  ],
+  "properties": {
+    "provider_id": {
+      "type": "string"
+    },
+    "external_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "creator": {
+      "type": [
+        "string",
+        "array",
+        "null"
+      ]
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "persistent_identifier": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "landing_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "media_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rights": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "relevance": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "acquisition_mode": {
+      "enum": [
+        "AUTO_DOWNLOAD",
+        "METADATA_AND_LINK",
+        "DISCOVERY_ONLY",
+        "BLOCKED_RIGHTS",
+        "BLOCKED_AUTH"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

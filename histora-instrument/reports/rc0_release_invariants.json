@@ -1,0 +1,381 @@
+{
+ "status": "PASS",
+ "measured_at": "2026-10-11T10:44:24+00:00",
+ "origin": "http://127.0.0.1:4181",
+ "status_vocabulary": [
+  "BLOCKED_EXTERNAL",
+  "FAIL",
+  "NOT_MEASURED",
+  "PASS"
+ ],
+ "rule": "任何 NOT_MEASURED 都不许被当作 PASS；overall 取最严的一侧",
+ "counts": {
+  "PASS": 20
+ },
+ "checks": [
+  {
+   "id": "01_claim_fact_separation",
+   "title": "Claim 与 FactCandidate 分离（Level A 验收测试为准）",
+   "status": "PASS",
+   "measurement": {
+    "rc": 0,
+    "passed": 1,
+    "skipped": null,
+    "failed_or_errored": 0,
+    "summary_line": "1 passed in 0.05s"
+   },
+   "evidence": "tests/acceptance/test_claim_fact_separation.py",
+   "reason": "验收测试全绿"
+  },
+  {
+   "id": "02_evidence_pk_resolvable",
+   "title": "Evidence ID 必须可解析或显式 null",
+   "status": "PASS",
+   "measurement": {
+    "real_ids_sampled": 3,
+    "real_http": [
+     200,
+     200,
+     200
+    ],
+    "prefixed_fake_ids_http": {
+     "ev:000000000000": 404,
+     "claim:000000000000": 404
+    },
+    "db": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\資料庫\\hcis.db"
+   },
+   "evidence": "GET /api/evidence/{id} + GET /api/evidence/{ev:...|claim:...}",
+   "reason": "真实主键 200、拼装前缀 id 一律 404（GAP-E25 的方向）"
+  },
+  {
+   "id": "03_fact_to_evidence",
+   "title": "FactCandidate → Evidence 可达",
+   "status": "PASS",
+   "measurement": {
+    "sampled": 12,
+    "linked_and_resolvable": 12,
+    "broken": [],
+    "broken_count": 0
+   },
+   "evidence": "GET /api/fact_candidates/{id} → supporting_evidence[] → GET /api/evidence/{id}",
+   "reason": "每条被采样的事实都能落到可解析的证据"
+  },
+  {
+   "id": "04_evidence_backref",
+   "title": "Evidence → Claim/Observation 可达",
+   "status": "PASS",
+   "measurement": {
+    "sampled": 8,
+    "with_backref": 8,
+    "explicitly_unresolved": 0,
+    "silent_no_backref": []
+   },
+   "evidence": "GET /api/evidence/{id} 的 evidence/origin 两层回指",
+   "reason": "每条要么有真实回指，要么显式给 unresolved_reason ⇒ 没有静默死链"
+  },
+  {
+   "id": "05_claim_to_source_location",
+   "title": "Claim → SourceLocation 可达",
+   "status": "PASS",
+   "measurement": {
+    "sampled": 6,
+    "without_locator": 0,
+    "locator_present": 6
+   },
+   "evidence": "GET /api/claims/{id} 的 location 段",
+   "reason": "被采样的主张都能落到一个 locator（缺 locator 的条目本身标未记录）"
+  },
+  {
+   "id": "06_source_location_to_source_version",
+   "title": "SourceLocation → SourceVersion 可达",
+   "status": "PASS",
+   "measurement": {
+    "with_version_ref": 6,
+    "unresolvable": [],
+    "http_per_ref": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   },
+   "evidence": "GET /api/sources/versions/{id}",
+   "reason": "locator 指向的版本全部可解析"
+  },
+  {
+   "id": "07_reader_to_source_bytes",
+   "title": "Reader → Source bytes 可达",
+   "status": "PASS",
+   "measurement": {
+    "versions_sampled": 8,
+    "bytes_served_sites": 8,
+    "max_bytes": 78320,
+    "sha_all_match_record": true,
+    "detail": [
+     {
+      "version": "f05f044b",
+      "content_http": 200,
+      "bytes": 27838,
+      "sha_matches_record": true
+     },
+     {
+      "version": "4fff7d4d",
+      "content_http": 200,
+      "bytes": 25858,
+      "sha_matches_record": true
+     },
+     {
+      "version": "5061e746",
+      "content_http": 200,
+      "bytes": 23445,
+      "sha_matches_record": true
+     },
+     {
+      "version": "d4b95943",
+      "content_http": 200,
+      "bytes": 6034,
+      "sha_matches_record": true
+     }
+    ]
+   },
+   "evidence": "content 端点取回字节后当场重算 SHA256 与库内记录比对",
+   "reason": "字节可达且摘要与库里记录的 sha256 一致"
+  },
+  {
+   "id": "08_evidence_to_original_two_hops",
+   "title": "Evidence → 原件 ≤ 2 次交互",
+   "status": "PASS",
+   "measurement": {
+    "trace_measured_at": "2026-10-11T10:44:11+00:00",
+    "break_point_count": 0,
+    "claims_walked": 12,
+    "trace_origin": "http://127.0.0.1:4181",
+    "instance_origin": "http://127.0.0.1:4181",
+    "origin_matches": true,
+    "ui_interaction_count_source": "reports/rc0_browser_real.json（F13 产出后才算实测）"
+   },
+   "evidence": "reports/phase_e_reverse_trace.json",
+   "reason": "反查链 0 断点，且信封来自被测实例本身"
+  },
+  {
+   "id": "09_source_vault_immutable",
+   "title": "Raw Source Vault 不可变",
+   "status": "PASS",
+   "measurement": {
+    "vault_files_compared": 10,
+    "changed_after_reads": [],
+    "traversal_probes": [
+     [
+      "../../windows/win.ini",
+      404
+     ],
+     [
+      "..%2f..%2fetc%2fpasswd",
+      404
+     ],
+     [
+      "/etc/passwd",
+      404
+     ]
+    ]
+   },
+   "evidence": "读前/读后 mtime_ns+size 比对 + 三条穿越探针",
+   "reason": "读取原件不改动 vault，穿越一律被拒"
+  },
+  {
+   "id": "10_derived_reset_keeps_vault",
+   "title": "Derived reset 不删 Source Vault",
+   "status": "PASS",
+   "measurement": {
+    "rc": 0,
+    "passed": 4,
+    "skipped": null,
+    "failed_or_errored": 0,
+    "summary_line": "4 passed, 610 warnings in 1.51s"
+   },
+   "evidence": "tests/integration/test_derived_reset_api.py",
+   "reason": "由该集成测试在隔离工作区里实测（含 vault 未被删的一侧）"
+  },
+  {
+   "id": "11_workspace_identity_honest",
+   "title": "工作区身份诚实",
+   "status": "PASS",
+   "measurement": {
+    "verdict": "MEASURED_MATCH",
+    "measured": 3,
+    "expected": 3,
+    "consistent": true,
+    "missing": [],
+    "may_claim_agreement": true,
+    "root_agreement": "MATCH",
+    "ui_label": "3 / 3 已量测"
+   },
+   "evidence": "GET /api/storage/identity 的三票与判定",
+   "reason": "2/3 只能给 PARTIALLY_MEASURED 且 consistent=null，不许冒充一致"
+  },
+  {
+   "id": "12_local_only_no_cloud",
+   "title": "LOCAL_ONLY 不路由到云端模型",
+   "status": "PASS",
+   "measurement": {
+    "privacy_acceptance": {
+     "rc": 0,
+     "passed": 1,
+     "skipped": null,
+     "failed_or_errored": 0,
+     "summary_line": "1 passed in 0.84s"
+    },
+    "modules_http": 200,
+    "privacy_fields_seen": [
+     "adapters",
+     "optional_routers",
+     "pipeline_stages",
+     "storage"
+    ],
+    "transport": null
+   },
+   "evidence": "tests/acceptance/test_model_privacy.py",
+   "reason": "隐私验收测试全绿（含候选云端可用时仍被拒的方向）"
+  },
+  {
+   "id": "13_map_no_unsourced_geometry",
+   "title": "地图不画无来源几何",
+   "status": "PASS",
+   "measurement": {
+    "entity_table_geometry_columns": [],
+    "entities_sampled": 200,
+    "entities_with_any_geometry": 0
+   },
+   "evidence": "sqlite pragma + GET /api/entities",
+   "reason": "既没有几何列也没有几何读数 ⇒ 地图只能画未定位带"
+  },
+  {
+   "id": "14_graph_no_synthetic_edge",
+   "title": "图里没有合成历史关系",
+   "status": "PASS",
+   "measurement": {
+    "edges": 64225,
+    "edges_missing_endpoints": 0,
+    "edge_kinds": [
+     "ASSERTED_AT",
+     "ATTESTED_AT",
+     "DEPENDENCY_DEPENDS_ON",
+     "DEPENDENCY_DERIVED_FROM",
+     "DEPENDENCY_EVIDENCES",
+     "DEPENDENCY_OBSERVED_AT",
+     "DEPENDENCY_SUPPORTED_BY",
+     "DERIVED_FROM_VERSION",
+     "GENEALOGY_POSSIBLY_DEPENDS_ON",
+     "HAS_ALIAS",
+     "LOCATED_IN_VERSION",
+     "MEASURED_AT"
+    ],
+    "synthetic_named_kinds": []
+   },
+   "evidence": "GET /api/graph 的边表逐条检查端点与命名",
+   "reason": "每条边都有两端引用，且没有 demo/mock 类命名"
+  },
+  {
+   "id": "15_anti_fabrication_fail_zero",
+   "title": "反伪造扫描 FAIL=0",
+   "status": "PASS",
+   "measurement": {
+    "scan_rc": 0,
+    "fail": 0,
+    "warn": 1,
+    "baseline_warning_total": 19,
+    "dispositions_registered": 19
+   },
+   "evidence": "scripts/ui_anti_fabrication_scan.py 当场重跑",
+   "reason": "FAIL=0，WARN=1 全部有登记处置"
+  },
+  {
+   "id": "16_synthetic_historical_nodes_zero",
+   "title": "生产 UI 合成历史节点=0",
+   "status": "PASS",
+   "measurement": {
+    "scan_fail": 0,
+    "synth_line": null,
+    "ledger_statuses": [
+     "LABEL_NOW_VERIFIED",
+     "NO_LONGER_EMITTED",
+     "PRESENT_AND_DISPOSITIONED"
+    ]
+   },
+   "evidence": "同一扫描的 SYNTH 规则 + 反伪造终账",
+   "reason": "合成历史对象规则 0 命中（E-FAKE-1 的方向）"
+  },
+  {
+   "id": "17_gate_scope_no_inheritance",
+   "title": "门禁不继承别的 Workspace 的 PASS",
+   "status": "PASS",
+   "measurement": {
+    "groups": {
+     "runtime": 6,
+     "research_corpus": 7,
+     "delivery": 4
+    },
+    "real_run_gate": "NOT_MEASURED",
+    "real_run_reason": "报告记录的工作区 workspace_id=5a901591-98a5-4a6d-86e6-e48c5c98217d 与当前工作区 cdb97444-3c53-401b-9934-4585e04db843 不一致 ⇒ 不继承其判定（该报告声明的 12 项 gate 未在当前工作区",
+    "scope_mismatch_rows": [],
+    "inherited_true_rows": []
+   },
+   "evidence": "GET /api/gates 逐行看 scope/inherited/applies_to_current_workspace",
+   "reason": "报告工作区与当前不一致时保持 NOT_MEASURED，且没有 current_workspace 冒用"
+  },
+  {
+   "id": "18_desktop_independent_workspace",
+   "title": "Desktop 使用独立工作区",
+   "status": "PASS",
+   "measurement": {
+    "database_under_runtime": true,
+    "workspace_id": "448890c5",
+    "verdict": "MEASURED_MATCH",
+    "first_run_built": "PASS",
+    "user_pointer_delta": {
+     "added": [],
+     "removed": [],
+     "changed": []
+    },
+    "manifest_sha_match": true,
+    "build_manifest": "D:\\Project\\历史知识库\\desktop\\RC0_DESKTOP_BUILD_MANIFEST.json"
+   },
+   "evidence": "F15 实测：库落在 exe 同级 runtime/ 下、首跑真的新建工作区、%APPDATA%\\HCIS 逐文件摘要前后不变",
+   "reason": "桌面实例与开发机指针隔离已被三次独立测量共同支持"
+  },
+  {
+   "id": "19_optional_routers_packaged",
+   "title": "可选路由完整打包",
+   "status": "PASS",
+   "measurement": {
+    "mounted": {
+     "model_control": true,
+     "acquisition": true,
+     "philology": false,
+     "models": true,
+     "external": true,
+     "gates": true
+    },
+    "required_missing": [],
+    "philology_reason": "ModuleNotFoundError: No module named 'hcis.api.routes.philology'",
+    "artifact_sha": "4b21e8ddf5d9b681"
+   },
+   "evidence": "exe 实例的 /api/system/modules.optional_routers 实测",
+   "reason": "五个必需可选路由都在包里且真挂载；philology 本来就没有这个模块，缺席原因照原样吐"
+  },
+  {
+   "id": "20_code_lock_pass",
+   "title": "Code Lock PASS",
+   "status": "PASS",
+   "measurement": {
+    "rc": 0,
+    "status": "PASS",
+    "errors": []
+   },
+   "evidence": "hcis/scripts/verify_code_lock.py（15 个锁定文件当场复算 SHA256）",
+   "reason": "封板文件未被改动"
+  }
+ ]
+}

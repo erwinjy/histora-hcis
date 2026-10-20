@@ -1,0 +1,349 @@
+{
+  "bundle": "HCIS_RC0_CODE_LOCKED_BOOTSTRAP",
+  "version": "2.0",
+  "architecture_source": "HCIS RC0 Final Architecture Freeze v1.7",
+  "lock_level": "CODE_CONTRACT",
+  "locked_file_count": 15,
+  "files": [
+    {
+      "path": "CODE_LOCK_MANIFEST.json",
+      "sha256": "b9165ed58d0879f3833fd17d083c9e4d9f2c7430b571ab1fbce53f072491ccb0",
+      "size": 2362
+    },
+    {
+      "path": "CODE_LOCK_POLICY.md",
+      "sha256": "487695512aadb9fe40c82abc74a87481cf0314af2633258e7cf20462660d2431",
+      "size": 956
+    },
+    {
+      "path": "README.md",
+      "sha256": "b30e57ae06ae946dc4f9fd6fa1bc5dba48070a570fee23d8170efb85ea9f6fb6",
+      "size": 1304
+    },
+    {
+      "path": "RUN_AGENT_PROMPT.txt",
+      "sha256": "95ffeb49f64564193aa0b2e66184e9eefa77a2c77253cedfce970acfe7f79ab2",
+      "size": 2251
+    },
+    {
+      "path": "backend/alembic.ini",
+      "sha256": "14b74ff59b7cb562ca603f79255b0a5bdc578c026db90313b43551072fada0b6",
+      "size": 86
+    },
+    {
+      "path": "backend/hcis/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/acquisition/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/acquisition/connectors.py",
+      "sha256": "a610a40d414eacf1c1b8913f40548de0c5794570e4e80fccebe9eeb2e2b37886",
+      "size": 1734
+    },
+    {
+      "path": "backend/hcis/acquisition/contracts.py",
+      "sha256": "9ce4c9cfe8026071eadb0c7fd0346dd4a8db7b731cefe535e9b8a7f09aa2d19b",
+      "size": 781
+    },
+    {
+      "path": "backend/hcis/adapters/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/adapters/contracts.py",
+      "sha256": "86e1ce2f727f2486c4fea09615d9afd91f5498035c4daed47ce9f079d24fb3de",
+      "size": 1099
+    },
+    {
+      "path": "backend/hcis/api/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/api/contracts.py",
+      "sha256": "31ed392eb7a433e5cdd59be6ffe4b01cdda5ba582e4e7490bce8b86771230691",
+      "size": 222
+    },
+    {
+      "path": "backend/hcis/api/routes/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/api/routes/health.py",
+      "sha256": "909f95c2dcb57ead8e02a7b6e1a34bb0527be22e5463e5585935f491daa9823e",
+      "size": 314
+    },
+    {
+      "path": "backend/hcis/api/routes/models.py",
+      "sha256": "644f7af67e03498f249ffedba5ca8a53b91881387287fbe2919fc6d92bc2d08a",
+      "size": 403
+    },
+    {
+      "path": "backend/hcis/api/routes/research.py",
+      "sha256": "eec758483280c27d66fa96c6fd511a4587bbef1de12610e9cc6986e0856742c4",
+      "size": 316
+    },
+    {
+      "path": "backend/hcis/api/routes/sources.py",
+      "sha256": "20b50f815bfed04e5263ed7f68c15abdf2bc9cfde2e74f999c9bf35edf2fb40a",
+      "size": 1098
+    },
+    {
+      "path": "backend/hcis/core/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/core/db.py",
+      "sha256": "ff6e631b96a887137513e8d83642e9c8f094a32d4911854865195fef63819107",
+      "size": 424
+    },
+    {
+      "path": "backend/hcis/core/enums.py",
+      "sha256": "44e3c87ad8045b1919e313d11b6a3d627a63e00fde7cd45fa47c55a39283bffd",
+      "size": 1639
+    },
+    {
+      "path": "backend/hcis/core/settings.py",
+      "sha256": "57708d007f106efbd5772b39baf721f1f8c41113b61f7c0e7eb1b2a01f1adb10",
+      "size": 390
+    },
+    {
+      "path": "backend/hcis/domain/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/domain/contracts.py",
+      "sha256": "486d0e88b99cf37cc8847c74c537a3cf9578151cb3d0077fadf5493ac622f46c",
+      "size": 1214
+    },
+    {
+      "path": "backend/hcis/domain/models.py",
+      "sha256": "80aa55e8764f136974b0c3d99362bb4ff3d83f277244cd6798102ba92df67ede",
+      "size": 19413
+    },
+    {
+      "path": "backend/hcis/main.py",
+      "sha256": "055293d59f284ec67d4f6c26a31b449112e52e31f2dbf971df977dfc4d68361a",
+      "size": 654
+    },
+    {
+      "path": "backend/hcis/migrations/env.py",
+      "sha256": "5007907e1fd921c79bd594ac295eaaea88f2332604a3b15aeaa6618f94ddd548",
+      "size": 811
+    },
+    {
+      "path": "backend/hcis/migrations/script.py.mako",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/migrations/versions/0001_initial_schema.py",
+      "sha256": "38d3ad9d305dabeb3223f49f325e667690a843cd6590946c89318a9e4d0c0b2e",
+      "size": 285
+    },
+    {
+      "path": "backend/hcis/model_control/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/model_control/contracts.py",
+      "sha256": "f406ac63bc4a0ddf51f45ed2601b9dd826da965a7f40527ce3e72f950c50800e",
+      "size": 1064
+    },
+    {
+      "path": "backend/hcis/model_control/providers.py",
+      "sha256": "3c18f9e3f555dabb84bbe1d09ed2823a543d4934ab124b77fc75dd8674a1595e",
+      "size": 2950
+    },
+    {
+      "path": "backend/hcis/model_control/router.py",
+      "sha256": "96c7147d05513b1d3d190799cacb897b1278406e7e35c168232e1595022e5ceb",
+      "size": 1189
+    },
+    {
+      "path": "backend/hcis/repositories/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/repositories/contracts.py",
+      "sha256": "4ad0bec295d608b719c492db28f912efbc7a75da031f5500a64d2d2b95185f77",
+      "size": 820
+    },
+    {
+      "path": "backend/hcis/repositories/sqlalchemy_impl.py",
+      "sha256": "459045147adbaae8538686109bee97c0dc5a4ea90b4e923980a5aa47b084e935",
+      "size": 1163
+    },
+    {
+      "path": "backend/hcis/research/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/research/contracts.py",
+      "sha256": "0f4392f29f042402b31dcfc3aeb372cec849ce0b7d395a6349de1ce35fde4df8",
+      "size": 522
+    },
+    {
+      "path": "backend/hcis/services/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/services/entity_resolution.py",
+      "sha256": "838884de476e0cf9268d35a7eb550007d7187cdd955b781306530d6d637c4204",
+      "size": 754
+    },
+    {
+      "path": "backend/hcis/services/epistemic.py",
+      "sha256": "77d2f964e78cee8c372e25b2c276dc06be6337da667c6ebcce08de728a5c9321",
+      "size": 432
+    },
+    {
+      "path": "backend/hcis/services/source_vault.py",
+      "sha256": "64060850cb8d3ebf0071561a69f7fc49e34e5c46ae110b0a2d601357369cad01",
+      "size": 1652
+    },
+    {
+      "path": "backend/hcis/storage/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/storage/contracts.py",
+      "sha256": "f2d80207439b68880a09e7e360c34a056acd539a3497d427f76ba0d9e407c3e3",
+      "size": 560
+    },
+    {
+      "path": "backend/hcis/storage/workspace.py",
+      "sha256": "293d23a6cf09e2c7deb8e8ca3eda6790f2b4f49bf925c5f181f5b4899d4d2d20",
+      "size": 2422
+    },
+    {
+      "path": "backend/hcis/workers/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size": 1
+    },
+    {
+      "path": "backend/hcis/workers/job_state.py",
+      "sha256": "29054bde0e5c8fd35f1d3845911a77d757949da538f92df75bc6b240f8e1b7aa",
+      "size": 931
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "sha256": "1697b1f1dbdb3fc5e27d0b4b5597d9551a954a910b5237ed9f584574eb37c70e",
+      "size": 538
+    },
+    {
+      "path": "backend/tests/acceptance/test_architecture_freeze_objects.py",
+      "sha256": "ff22dfd29572de8e094f45f58784fa92234b3c5f3800ee30a75920558ae4f3a6",
+      "size": 445
+    },
+    {
+      "path": "backend/tests/acceptance/test_claim_fact_separation.py",
+      "sha256": "b2c6272683a7c40842e39d400d481f5d4f497240fe428a6ec5f0d331e881818e",
+      "size": 260
+    },
+    {
+      "path": "backend/tests/acceptance/test_job_transitions.py",
+      "sha256": "eb7fc0e351f1db6cf843ccad554f760383c0de8dfab11545f58eecba7eec200a",
+      "size": 257
+    },
+    {
+      "path": "backend/tests/acceptance/test_model_privacy.py",
+      "sha256": "03466171cbedc9acd395a50411148108b0cdcfb67e8641ad13fc5b5cbc9ccd02",
+      "size": 377
+    },
+    {
+      "path": "backend/tests/acceptance/test_source_genealogy_schema.py",
+      "sha256": "ad43248f202e99b97cd82b107aa09f7800ec79f3c92b3a28779216d895b9fc16",
+      "size": 149
+    },
+    {
+      "path": "backend/tests/acceptance/test_source_immutability_contract.py",
+      "sha256": "3bf80088228d2835e5a7f38211784476bf1a1cdeeacce71dc6a961cedca9a663",
+      "size": 273
+    },
+    {
+      "path": "backend/tests/acceptance/test_structured_observation.py",
+      "sha256": "5a85fb3bbc74281ac4340f7318d40e5de52d0edfda84260a935bb25e198b245c",
+      "size": 135
+    },
+    {
+      "path": "backend/tests/adversarial/test_hearsay_not_fact.py",
+      "sha256": "608d5f7c273011768ade70a705483f8831b705c72b9804a6b87031173d721aaa",
+      "size": 204
+    },
+    {
+      "path": "docs/IMPLEMENTER_GUIDE.md",
+      "sha256": "66419a5c98492dce6f53a5bb5dcc1543e37979a92261db0aec6ae1f488ee01a2",
+      "size": 406
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "4a528f95431e4251fda2710be50b2bf295ed2221ecc559ca4be982ae803c9ab4",
+      "size": 73
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "911f9226fedae69f9a0f34c5f45829ee44c42cdb3fc139b49a38e0a2b9cd0e14",
+      "size": 333
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "sha256": "ede16f902096c9a8841b1bbf315acaccf59f31e8f2a8b7dfa7e33688de85d6d0",
+      "size": 622
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "649e95e74c1098c86c6767f646259c990a59393ae5b063e96663038e1d8dd2c8",
+      "size": 182
+    },
+    {
+      "path": "frontend/src/style.css",
+      "sha256": "4bdf9ce71e5ca2eaadce23928a6df1fe5a3c11aee6f8af7697d0a36afb47f62a",
+      "size": 341
+    },
+    {
+      "path": "frontend/src-tauri/Cargo.toml",
+      "sha256": "faccff79548b1f0cb04eb846684b36b5319240e4f860f211ab6ae1f4b473d9aa",
+      "size": 100
+    },
+    {
+      "path": "frontend/src-tauri/src/main.rs",
+      "sha256": "1f5e7ec9ca54a167a3b98476ba69699c94104f8a560a9d0fff0aef2e93e5365f",
+      "size": 107
+    },
+    {
+      "path": "frontend/src-tauri/tauri.conf.json",
+      "sha256": "839d19c31e35b0e8318a6a1b8d0d27443603ef9a94a1d1d4b419b687f3bcf367",
+      "size": 267
+    },
+    {
+      "path": "scripts/verify_bootstrap.py",
+      "sha256": "636b7f20c0df46bf481b75b4987d2dd0e62753285cf2e60693d6a3f460b8a238",
+      "size": 1300
+    },
+    {
+      "path": "scripts/verify_code_lock.py",
+      "sha256": "393f2e67c03903e143a299cf4714d9949a78566893f1efbe7c4c0786563c56fe",
+      "size": 669
+    },
+    {
+      "path": "spec/HCIS_RC0_FINAL_ARCHITECTURE_FREEZE_BUNDLE_v1.7.zip",
+      "sha256": "1cb8fae7f9389ea1d534269da3ba1e8dde9e74389106014c1dc99ab16738dfd9",
+      "size": 124593
+    }
+  ]
+}

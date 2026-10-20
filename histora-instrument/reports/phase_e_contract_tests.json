@@ -1,0 +1,378 @@
+{
+ "base": "http://127.0.0.1:18993",
+ "failures": 0,
+ "warnings": 5,
+ "total_cases": 73,
+ "results": [
+  {
+   "case": "/api/storage/status top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['allowed_actions', 'components', 'first_run_complete', 'free_bytes', 'maintenance_paused', 'problems', 'sizes', 'state', 'warnings', 'workspace_id', 'workspace_root']"
+  },
+  {
+   "case": "/api/storage/status extra-keys",
+   "ok": true,
+   "warn": true,
+   "detail": "未声明的键 ['allowed_actions', 'first_run_complete', 'free_bytes', 'maintenance_paused', 'sizes', 'warnings', 'workspace_root']"
+  },
+  {
+   "case": "/api/research/questions top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['questions']"
+  },
+  {
+   "case": "/api/research/questions questions[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['id', 'question', 'scope', 'status']"
+  },
+  {
+   "case": "/api/claims?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['banner', 'claims']"
+  },
+  {
+   "case": "/api/claims?{'limit': 3} claims[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['claim_id', 'confidence', 'epistemic_status', 'evidence', 'id', 'layer_id', 'location_id', 'locator_label', 'object', 'predicate', 'source_title', 'source_version_id', 'subject', 'text']"
+  },
+  {
+   "case": "/api/fact_candidates?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['facts']"
+  },
+  {
+   "case": "/api/fact_candidates?{'limit': 3} facts[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['confidence', 'hearsay_only', 'id', 'independent_cluster_count', 'method_version', 'predicate', 'raw_source_count', 'status', 'subject']"
+  },
+  {
+   "case": "/api/entities?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['entities', 'total']"
+  },
+  {
+   "case": "/api/entities?{'limit': 3} entities[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['canonical_entity_id', 'canonical_label', 'claims', 'confidence', 'entity_id', 'entity_type', 'id', 'label', 'mentions', 'source_count_independent', 'source_count_raw', 'status', 'type']"
+  },
+  {
+   "case": "/api/events?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['events']"
+  },
+  {
+   "case": "/api/events?{'limit': 3} events[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['confidence', 'event_id', 'event_type', 'id', 'label', 'participants', 'places', 'status', 'time', 'time_end', 'time_start', 'type']"
+  },
+  {
+   "case": "/api/timeline?{'limit': 5} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['display_rule', 'events', 'total', 'unresolved_dropped']"
+  },
+  {
+   "case": "/api/timeline?{'limit': 5} events[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['calendar_system', 'claim_count', 'confidence', 'evidence', 'item_id', 'kind', 'label', 'location_id', 'normalized_end', 'normalized_start', 'original_time', 'place', 'places', 'ref_id']"
+  },
+  {
+   "case": "/api/coverage?{'scope_key': 'GLOBAL'} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['cells', 'fallback_applied', 'known_scopes', 'matched', 'note', 'rule', 'scope_key', 'total']"
+  },
+  {
+   "case": "/api/coverage?{'scope_key': 'GLOBAL'} cells[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['claim_count', 'coverage_level', 'dimensions', 'id', 'observation_count', 'source_count_independent', 'source_count_raw']"
+  },
+  {
+   "case": "/api/gaps?{'status': 'OPEN'} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['gaps']"
+  },
+  {
+   "case": "/api/gaps?{'status': 'OPEN'} gaps[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['acquisition_query_id', 'created_by', 'description', 'dimension', 'gap_type', 'id', 'severity', 'status']"
+  },
+  {
+   "case": "/api/conflicts top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['conflicts']"
+  },
+  {
+   "case": "/api/conflicts conflicts[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['id', 'member_count', 'status', 'topic']"
+  },
+  {
+   "case": "/api/variants top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['groups']"
+  },
+  {
+   "case": "/api/variants groups[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['confidence', 'detection_method', 'id', 'locus', 'readings', 'status']"
+  },
+  {
+   "case": "/api/independence/clusters top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['clusters', 'note']"
+  },
+  {
+   "case": "/api/independence/clusters clusters[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['confidence', 'id', 'members', 'representative', 'scope']"
+  },
+  {
+   "case": "/api/sources?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['count', 'sources']"
+  },
+  {
+   "case": "/api/sources?{'limit': 3} sources[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['authenticity_status', 'counts', 'created_at', 'edition', 'filename', 'immutable_path', 'independence_status', 'language', 'license', 'privacy_class', 'sha256', 'source_id', 'source_type', 'source_version_id']"
+  },
+  {
+   "case": "/api/jobs?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['jobs']"
+  },
+  {
+   "case": "/api/jobs?{'limit': 3} jobs[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['blocking_reason', 'created_at', 'current_stage', 'error', 'error_detail', 'finished_at', 'id', 'job_id', 'job_type', 'kind', 'progress', 'progress_basis', 'source_version_id', 'stage']"
+  },
+  {
+   "case": "/api/audit?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['events']"
+  },
+  {
+   "case": "/api/audit?{'limit': 3} events[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['action', 'actor', 'after', 'at', 'before', 'details', 'entry_id', 'evidence_ref_ids', 'evidence_refs', 'object_label', 'object_ref', 'reason']"
+  },
+  {
+   "case": "/api/adjudications top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['adjudications']"
+  },
+  {
+   "case": "/api/derived/status top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['artifacts', 'derived_states', 'edges', 'layers', 'stale']"
+  },
+  {
+   "case": "/api/derived/status layers[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['built_at', 'kind', 'record_count', 'stale', 'stale_basis', 'upstream_version']"
+  },
+  {
+   "case": "/api/research/runs top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['runs']"
+  },
+  {
+   "case": "/api/research/runs runs[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['created_at', 'evidence_set_hash', 'id', 'query', 'question_id', 'routing_policy_version']"
+  },
+  {
+   "case": "/api/golden/runs top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['runs']"
+  },
+  {
+   "case": "/api/golden/runs runs[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['component', 'decision', 'failed', 'from', 'hallucinated', 'id', 'pass_rate', 'passed', 'run_at', 'to']"
+  },
+  {
+   "case": "/api/acquisition/providers top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['blocked_external', 'build_versions', 'bundle_registry', 'discovery_only_default', 'protocols_in_use', 'provider_count', 'providers', 'registry_version']"
+  },
+  {
+   "case": "/api/acquisition/providers extra-keys",
+   "ok": true,
+   "warn": true,
+   "detail": "未声明的键 ['build_versions', 'bundle_registry', 'protocols_in_use']"
+  },
+  {
+   "case": "/api/acquisition/providers providers[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['auth_requirement', 'base_endpoint', 'connector', 'connector_type', 'connector_version', 'default_acquisition_mode', 'endpoints', 'health', 'http_policy', 'id', 'institution', 'jurisdiction', 'last_verified_at', 'measured']"
+  },
+  {
+   "case": "/api/acquisition/candidates?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['candidates', 'count']"
+  },
+  {
+   "case": "/api/acquisition/gaps?{'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['count', 'gaps']"
+  },
+  {
+   "case": "/api/external/candidates?{'kind': 'PLACE', 'limit': 3} top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['count', 'epistemic_status', 'items', 'note']"
+  },
+  {
+   "case": "/api/external/candidates?{'kind': 'PLACE', 'limit': 3} extra-keys",
+   "ok": true,
+   "warn": true,
+   "detail": "未声明的键 ['note']"
+  },
+  {
+   "case": "/api/external/candidates?{'kind': 'PLACE', 'limit': 3} items[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['external_candidate_id', 'external_id', 'hcis_ref', 'kind', 'label', 'license', 'match_confidence', 'payload', 'provenance', 'provider_id', 'retrieved_at']"
+  },
+  {
+   "case": "/model-control/routing top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['modes', 'policies', 'task_classes']"
+  },
+  {
+   "case": "/model-control/routing policies[] item-keys",
+   "ok": true,
+   "detail": "首行缺键 []；实到 ['complexity_thresholds', 'fallback_model_profile_ids', 'max_attempts', 'max_cost', 'min_capabilities', 'mode', 'notes', 'policy_id', 'primary_model_profile_id', 'privacy_requirement', 'required_capabilities', 'seeded_default', 'task_class']"
+  },
+  {
+   "case": "/model-control/summary top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['budget_policies', 'local_models', 'models', 'providers', 'routing', 'task_classes']"
+  },
+  {
+   "case": "/model-control/summary extra-keys",
+   "ok": true,
+   "warn": true,
+   "detail": "未声明的键 ['budget_policies', 'routing']"
+  },
+  {
+   "case": "/model-control/budget top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['policies', 'spend']"
+  },
+  {
+   "case": "/models/providers top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['providers']"
+  },
+  {
+   "case": "/models/profiles top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['models']"
+  },
+  {
+   "case": "/models/secrets/status top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['backend', 'note', 'persistent', 'providers_with_secrets', 'refs', 'scheme']"
+  },
+  {
+   "case": "/models/secrets/status extra-keys",
+   "ok": true,
+   "warn": true,
+   "detail": "未声明的键 ['note', 'scheme']"
+  },
+  {
+   "case": "/api/system/modules top-keys",
+   "ok": true,
+   "detail": "缺键 []；实到 ['adapters', 'optional_routers', 'pipeline_stages', 'storage']"
+  },
+  {
+   "case": "graph node kinds are real",
+   "ok": true,
+   "detail": "kinds=['ALIAS', 'CLAIM', 'DERIVED', 'ENTITY', 'EVENT', 'EVIDENCE', 'LOCATION', 'MENTION', 'OBSERVATION', 'SOURCE', 'SOURCE_VERSION', 'UPSTREAM']"
+  },
+  {
+   "case": "graph is non-empty on real workspace",
+   "ok": true,
+   "detail": "node_count=28777"
+  },
+  {
+   "case": "graph nodes expose ref_id",
+   "ok": true,
+   "detail": "缺 ref_id 的节点=[]"
+  },
+  {
+   "case": "graph ref_id resolves against knowledge routes",
+   "ok": true,
+   "detail": "解析成功=12 失败=[]"
+  },
+  {
+   "case": "GET /api/evidence/{id} serves real rows",
+   "ok": true,
+   "detail": "检查=8"
+  },
+  {
+   "case": "GET /api/evidence/{id} 404s honestly",
+   "ok": true,
+   "detail": "status=404"
+  },
+  {
+   "case": "read-side evidence ids are real rows",
+   "ok": true,
+   "detail": "采样=58，全部可解析或显式为 null"
+  },
+  {
+   "case": "GAP-E1 question detail 7638daea",
+   "ok": true,
+   "detail": "coverage_summary=dict; hypotheses=2"
+  },
+  {
+   "case": "GAP-E1 counts consistent 7638daea",
+   "ok": true,
+   "detail": "summary 合计=762 全库 cell=762 分布={'VERY_LOW': 762}"
+  },
+  {
+   "case": "GAP-E8 unknown scope returns zero, not everything",
+   "ok": true,
+   "detail": "total=0 fallback=False known=['GLOBAL', 'REAL_RUN']"
+  },
+  {
+   "case": "GAP-E8 known scope still returns its cells",
+   "ok": true,
+   "detail": "GLOBAL cells=367"
+  },
+  {
+   "case": "§7 members match the stored cell",
+   "ok": true,
+   "detail": "claims=2318/2318 obs=0/0 drift={}"
+  },
+  {
+   "case": "§7 why explains the level",
+   "ok": true,
+   "detail": "why={\"rule\": \"等级只按**独立来源簇数**判，不按原始条数\", \"independent_clusters\": 1, \"raw_versions\": 8, \"thresholds\": [{\"at_least\": 12, \"level\""
+  },
+  {
+   "case": "§7 every evidence id dereferences",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "case": "§7 every source version dereferences",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "case": "GAP-E2 scope really filters",
+   "ok": true,
+   "detail": "scoped=18 unscoped=28777 seeds=4/6 unresolved=0"
+  },
+  {
+   "case": "GAP-E2 no dangling edges",
+   "ok": true,
+   "detail": "edges=36"
+  },
+  {
+   "case": "§8 chain fact→evidence→reader",
+   "ok": true,
+   "detail": "抽样 5 个 FactCandidate，走通 5；断点分布 {} —— 若 no_evidence 占满，则该工作区缺 fact↔evidence 链接（数据状态）"
+  }
+ ]
+}

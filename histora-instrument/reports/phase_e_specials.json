@@ -1,0 +1,111 @@
+{
+ "ran_at": "2026-10-09T15:25:25.368Z",
+ "app": "http://127.0.0.1:4180",
+ "api": "http://127.0.0.1:8765",
+ "sweep_counts": {
+  "declared": 11,
+  "parameterized": 4,
+  "renderable": 19,
+  "tested": 19,
+  "skipped": 0,
+  "failed": 0
+ },
+ "checks": [
+  {
+   "special": "sweep.auto_enumerated",
+   "ok": true,
+   "evidence": "declared=11 parameterized=4 renderable=19 tested=19 skipped=0 failed=0",
+   "blocker": ""
+  },
+  {
+   "special": "rq_to_sphere",
+   "ok": true,
+   "evidence": "rq=7638daea nodes=21 edges=42 抽样回指成功=12",
+   "blocker": ""
+  },
+  {
+   "special": "fact_to_evidence",
+   "ok": true,
+   "evidence": "fact=2330de84 supporting=40 带 id=40 全部可解引用",
+   "blocker": ""
+  },
+  {
+   "special": "evidence_to_claim",
+   "ok": true,
+   "evidence": "evidence=a66cfb61 type=— 证据→claim=null claim 详情证据数=1",
+   "blocker": ""
+  },
+  {
+   "special": "claim_to_reader",
+   "ok": true,
+   "evidence": "claim=f7395bc9 locus=395418fc version=f05f044b 锚点命中=1 locus 在页内=true",
+   "blocker": ""
+  },
+  {
+   "special": "reader_source_bytes",
+   "ok": true,
+   "evidence": "HTTP 403：本工作区的 immutable_path 在史料库边界之外 ⇒ 按设计拒读；真字节证据见 phase_e_source_content_probe.json（200 / 8,109,994 字节 / sha 一致）",
+   "blocker": "EXPECTED_REFUSAL"
+  },
+  {
+   "special": "reader_reverse_trace",
+   "ok": true,
+   "evidence": "LOCATOR=PASS PIXEL=DATA_PRESENT_BUT_NOT_ON_ANY_CLAIM_LOCUS 走通=12 断点=0 带框 locus=3/5207",
+   "blocker": ""
+  },
+  {
+   "special": "coverage_cell",
+   "ok": true,
+   "evidence": "cell=20808aaa level=VERY_LOW 独立簇=1/原始=8 成员 claims=2318 evidence=3633 in_sync=true drift={}",
+   "blocker": ""
+  },
+  {
+   "special": "coverage_cell.no_fallback",
+   "ok": true,
+   "evidence": "未知 scope → total=0 fallback=false known=[\"GLOBAL\",\"REAL_RUN\"]",
+   "blocker": ""
+  },
+  {
+   "special": "workspace_identity",
+   "ok": true,
+   "evidence": "verdict=PARTIALLY_MEASURED measured=2/3 consistent=null 缺项=[\"config_pointer\"] runtime 计票=false",
+   "blocker": ""
+  },
+  {
+   "special": "gate_scope",
+   "ok": true,
+   "evidence": "runtime=6 corpus=7 delivery=4 counts={\"runtime\":{\"DEGRADED\":2,\"BLOCKED_EXTERNAL\":0,\"FAILED\":0,\"NOT_MEASURED\":1,\"SUCCEEDED\":3},\"research_corpus\":{\"DEGRADED\":0,\"BLOCKED_EXTERNAL\":0,\"FAILED\":0,\"NOT_MEASURED\":1,\"SUCCEEDED\":6},\"delivery\":{\"DEGRADED\":0,\"BLOCKED_EXTERNAL\":0,\"FAILED\":0,\"NOT_MEASURED\":0,\"SUCCEEDED\":4}}",
+   "blocker": ""
+  },
+  {
+   "special": "gate_scope.no_inherited_pass",
+   "ok": true,
+   "evidence": "real_run_gate_report=NOT_MEASURED 报告 ws=5a901591 当前 ws=cdb97444 inherited=false",
+   "blocker": "HONEST_ABSENT：旧报告的判定未被继承"
+  },
+  {
+   "special": "model_provider",
+   "ok": true,
+   "evidence": "providers=0 routing 行数=3",
+   "blocker": "EMPTY_STATE：本机没有注册 provider ⇒ 界面必须显示未记录而不是示例行"
+  },
+  {
+   "special": "browser.identity_probe",
+   "ok": true,
+   "evidence": "API verdict=PARTIALLY_MEASURED measured=2/3 consistent=null · browser checks=8 failed=0 | shot → D:\\Project\\历史知识库\\histora-instrument\\design-shots\\phase_e2\\workspace_identity.png",
+   "blocker": ""
+  },
+  {
+   "special": "browser.reverse_trace_probe",
+   "ok": true,
+   "evidence": " | origin=http://127.0.0.1:4180 boxCase=e6854477-4c31-5179-aff6-2102bce718e0 claimCase=395418fc-fdbd-5cc6-92a6-5b87ff3a5ee7 checks=7 failed=0",
+   "blocker": ""
+  }
+ ],
+ "not_exercised": [],
+ "expected_refusals": [
+  "reader_source_bytes"
+ ],
+ "failed": [],
+ "verdict": "PASS"
+}

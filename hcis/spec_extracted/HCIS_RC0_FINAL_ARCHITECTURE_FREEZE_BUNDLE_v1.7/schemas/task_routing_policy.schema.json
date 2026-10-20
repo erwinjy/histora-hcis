@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCIS TaskRoutingPolicy v1",
+  "type": "object",
+  "required": [
+    "task_class",
+    "mode"
+  ],
+  "properties": {
+    "task_class": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "FIXED",
+        "PREFERRED_WITH_FALLBACK",
+        "AUTO"
+      ]
+    },
+    "primary_model_profile_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fallback_model_profile_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "privacy_requirement": {
+      "enum": [
+        "SOURCE_POLICY",
+        "LOCAL_ONLY",
+        "LOCAL_PREFERRED",
+        "CLOUD_ALLOWED"
+      ]
+    },
+    "max_cost": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "additionalProperties": true
+}

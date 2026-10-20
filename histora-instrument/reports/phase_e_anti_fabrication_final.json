@@ -1,0 +1,451 @@
+{
+ "scanned_files": 16,
+ "rules": 15,
+ "failures": 0,
+ "warnings": 1,
+ "verified_endpoint_labels": 17,
+ "warnings_missing_disposition": [],
+ "warnings_bad_category": [],
+ "baseline_warning_total": 19,
+ "dispositions_registered": 19,
+ "disposition_status_counts": {
+  "LABEL_NOW_VERIFIED": 16,
+  "PRESENT_AND_DISPOSITIONED": 1,
+  "NO_LONGER_EMITTED": 2
+ },
+ "dispositions_no_longer_emitted": [
+  "FAKE_MODEL_ID|flows/tools/ToolPages.tsx",
+  "MOCK_TAG|flows/shared/types.ts"
+ ],
+ "dispositions_bad_category_registered": [],
+ "disposition_ledger": [
+  {
+   "key": "ENDPOINT_LITERAL|flows/object/ObjectDetail.tsx",
+   "baseline_index": 1,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/object/ObjectDetail.tsx",
+   "line": 82,
+   "value": "ref: 'GET /api/fact_candidates/{id} → supporting_evidence[]'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：标签指向 client.ts 中真实存在的调用，表内数值逐列取后端字段",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts: fact(id) => getJson(`/api/fact_candidates/${encodeURIComponent(id)}`)；门禁按段集相等核验通过",
+   "current_anchor": "flows/object/ObjectDetail.tsx:82",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/object/ObjectDetail.tsx",
+   "baseline_index": 2,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/object/ObjectDetail.tsx",
+   "line": 94,
+   "value": "provenance={{ kind: 'endpoint', ref: 'GET /api/fact_candidates/{id} → status' }}",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：epistemic_status 是后端返回字段，不做前端推断",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "同上；status 值域由 hcis/core/enums.py 的 FactStatus 给出",
+   "current_anchor": "flows/object/ObjectDetail.tsx:94",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/reader/Reader.tsx",
+   "baseline_index": 3,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/reader/Reader.tsx",
+   "line": 93,
+   "value": "ref: 'GET /api/sources/{version_id}/reader'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：Reader 载荷全部来自该端点；缺字段显示未记录",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts: reader(versionId) => `/api/sources/${encodeURIComponent(versionId)}/reader`",
+   "current_anchor": "flows/reader/Reader.tsx:93",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/reader/Reader.tsx",
+   "baseline_index": 4,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/reader/Reader.tsx",
+   "line": 192,
+   "value": "ref: 'GET /api/sources/locations/{id}'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：locator 只取 SourceLocation 行；因上文改动行号漂到 196",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts: location(id) => `/api/sources/locations/${encodeURIComponent(id)}`",
+   "current_anchor": "flows/reader/Reader.tsx:196",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/rq/RQWorkspace.tsx",
+   "baseline_index": 5,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/rq/RQWorkspace.tsx",
+   "line": 253,
+   "value": "ref: 'GET /api/research/questions/{id}'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留；并把'假说证据'一跳单独绑到 /api/research/hypotheses/{id}/evidence",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts 两个方法都存在；门禁曾把本条错配到 hypotheses（前缀匹配缺陷），已按段集相等修正",
+   "current_anchor": "flows/rq/RQWorkspace.tsx:253",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "DEMO_WORD|flows/shared/gaps.ts",
+   "baseline_index": 6,
+   "rule": "DEMO_WORD",
+   "file": "flows/shared/gaps.ts",
+   "line": 35,
+   "value": "G-M1 detail 文本含 'pool_origin=DEMO_SEED_ONLY'",
+   "category": "EXPLICIT_UNKNOWN",
+   "disposition": "保留：DEMO_SEED_ONLY 是后端原词，出现在'地名几何未接入'的缺口说明里，用途是声明不可用而非冒充数据",
+   "resolution": "BACKEND_ORIGINAL_WORD_KEPT",
+   "evidence": "hcis/backend/hcis/adapters/tres.py:648  self.pool_origin = \"DEMO_SEED_ONLY: unsourced, replace with a WHG/CHGIS export\"；UI 侧同屏 fallback 写'空间维一律显示未定位，绝不画点'",
+   "current_anchor": "flows/shared/gaps.ts:35",
+   "status": "PRESENT_AND_DISPOSITIONED"
+  },
+  {
+   "key": "MOCK_TAG|flows/shared/types.ts",
+   "baseline_index": 7,
+   "rule": "MOCK_TAG",
+   "file": "flows/shared/types.ts",
+   "line": 45,
+   "value": "Provenance 联合类型含 { kind: 'mock'; ref: string }",
+   "category": "EXPLICIT_UNKNOWN",
+   "disposition": "删除：词表里不再有 mock 这一态，生产屏需要占位时只能显示未记录；MockBadge 组件一并移除",
+   "resolution": "REMOVED_FROM_VOCABULARY",
+   "evidence": "grep -rn \"kind: 'mock'\" src/ = 0；grep -rn MockBadge src/ = 0；primitives.tsx 的 provenanceView 已无 case 'mock'",
+   "current_anchor": "已不存在（flows/shared/types.ts 第 45 行现为其它字段）",
+   "status": "NO_LONGER_EMITTED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/sphere/SphereHome.tsx",
+   "baseline_index": 8,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/sphere/SphereHome.tsx",
+   "line": 149,
+   "value": "ref: 'GET /api/graph?research_question_id=… · GET /api/{object}/{id}'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "删去无法核验的泛型写法 GET /api/{object}/{id}（后端不存在按 object 变量路由的调用）；改为只标注球体真正使用的 /api/graph?research_question_id=…，并注明下钻屏各自标注自己的具体路由",
+   "resolution": "UNVERIFIABLE_LABEL_REMOVED",
+   "evidence": "src/api/client.ts 按 kind 走具体路由（/api/claims/{id}、/api/fact_candidates/{id}、/api/entities/{id}、/api/events/{id}、/api/evidence/{id}、/api/sources/{id}、/api/sources/locations/{id}），见 ObjectDetail.tsx:217-226 的 switch；无 /api/{object}/{id} 形式",
+   "current_anchor": "flows/sphere/SphereHome.tsx:149",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "FAKE_MODEL_ID|flows/tools/ToolPages.tsx",
+   "baseline_index": 9,
+   "rule": "FAKE_MODEL_ID",
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 35,
+   "value": "name: 'ollama/qwen3:8b'（写死在 PROFILES 常量表里，配 state '已发现 · 11434'）",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "删除整张伪造 PROFILES 表；模型名与在线状态改为逐行渲染 GET /models/profiles 与 GET /model-control/routing 的返回，空则显示未记录",
+   "resolution": "REPLACED_BY_BACKEND_VALUE",
+   "evidence": "grep -rn \"ollama/\" src/ = 0；ToolPages.tsx:101/110/145 现绑 /model-control/routing、/models/profiles、/models/providers 且都在门禁 verified_labels 内",
+   "current_anchor": "已不存在（该文件重写）",
+   "status": "NO_LONGER_EMITTED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/tools/ToolPages.tsx",
+   "baseline_index": 10,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 39,
+   "value": "p: { kind: 'endpoint', ref: 'GET /model-control/profiles' }",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "随伪造 PROFILES 表一并删除。真实 profiles 出口是 /models/profiles（GET），不是 /model-control/profiles；新表用前者",
+   "resolution": "REMOVED_WITH_FAKE_TABLE",
+   "evidence": "hcis/backend/hcis/main.py:83 _models_router 以 /api 前缀注册；src/api/client.ts 有 /models/profiles；无 /model-control/profiles 路由",
+   "current_anchor": "已不存在",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/tools/ToolPages.tsx",
+   "baseline_index": 11,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 46,
+   "value": "p: { kind: 'endpoint', ref: 'GET /acquisition/health' }",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "随伪造表删除。该出口真实存在但是 POST（hcis/api/routes/acquisition.py:54 @router.post(\"/health\")），原标签把它当 GET 挂在'MinerU 状态'一行属于编造，前端也未调用",
+   "resolution": "REMOVED_WITH_FAKE_TABLE",
+   "evidence": "src/api/client.ts 无任何 acquisition/health 调用；采集页现绑 /api/acquisition/candidates|gaps|limits|providers",
+   "current_anchor": "已不存在",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/tools/ToolPages.tsx",
+   "baseline_index": 12,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 60,
+   "value": "p: { kind: 'endpoint', ref: 'GET /model-control/budget/evaluate' }",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "随伪造表删除。后端该路由是 POST（hcis/api/routes/model_control.py:287），原标签既是方法错、又把 BLOCKED_PRIVACY_POLICY 当写死状态展示；现改绑 GET /model-control/budget 取真实预算值",
+   "resolution": "REMOVED_WITH_FAKE_TABLE",
+   "evidence": "src/api/client.ts 有 /model-control/budget（GET），无 budget/evaluate 调用",
+   "current_anchor": "已不存在",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/views/Views.tsx",
+   "baseline_index": 13,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/views/Views.tsx",
+   "line": 87,
+   "value": "ref: 'GET /api/timeline → display_rule'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：时间轴条目与换算纪年都来自该端点；EVENT times 实测为 null 时显示未记录而非补年份",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts timeline(...) => /api/timeline",
+   "current_anchor": "flows/views/Views.tsx:87",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/views/Views.tsx",
+   "baseline_index": 14,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/views/Views.tsx",
+   "line": 167,
+   "value": "ref: 'GET /api/coverage → rule'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：rule_version/维度名直接取端点值，前端不再自封 12×5 矩阵",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts coverage(...) => /api/coverage",
+   "current_anchor": "flows/views/Views.tsx:178",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/views/Views.tsx",
+   "baseline_index": 15,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/views/Views.tsx",
+   "line": 230,
+   "value": "ref: 'GET /api/coverage → cells[]'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：格子计数取 cells[]，无独立落库的维度不画成已存在",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "同上；逐证据 provenance 出口的缺口见 §7",
+   "current_anchor": "flows/views/Views.tsx:242",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/views/Views.tsx",
+   "baseline_index": 16,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/views/Views.tsx",
+   "line": 244,
+   "value": "ref: 'GET /api/coverage/certainty'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：确定性分布取该端点，31%/38%/45% 一类写死值已删",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts certainty(q) => /api/coverage/certainty",
+   "current_anchor": "flows/views/Views.tsx:256",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/views/Views.tsx",
+   "baseline_index": 17,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/views/Views.tsx",
+   "line": 344,
+   "value": "ref: 'GET /api/conflicts/{id}'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：冲突详情按 id 取后端对象",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts conflict(id) => /api/conflicts/${encodeURIComponent(id)}",
+   "current_anchor": "flows/views/Views.tsx:356",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/views/Views.tsx",
+   "baseline_index": 18,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/views/Views.tsx",
+   "line": 373,
+   "value": "ref: 'GET /api/entities?entity_type='",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：实体计数（含 total=3051 这一真实值）来自该端点，属于端点值而非写死计数",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts entities(q) => /api/entities；门禁曾把该真实 total 当'写死计数'误报，已在 sweep 侧改正",
+   "current_anchor": "flows/views/Views.tsx:385",
+   "status": "LABEL_NOW_VERIFIED"
+  },
+  {
+   "key": "ENDPOINT_LITERAL|flows/views/Views.tsx",
+   "baseline_index": 19,
+   "rule": "ENDPOINT_LITERAL",
+   "file": "flows/views/Views.tsx",
+   "line": 417,
+   "value": "ref: 'GET /api/entity-resolution/proposals'",
+   "category": "REAL_BACKEND_VALUE",
+   "disposition": "保留：合并提案列表取该端点，空则 EmptyState 而非示例行",
+   "resolution": "VERIFIED_ENDPOINT_LABEL",
+   "evidence": "src/api/client.ts mergeProposals() => /api/entity-resolution/proposals",
+   "current_anchor": "flows/views/Views.tsx:429",
+   "status": "LABEL_NOW_VERIFIED"
+  }
+ ],
+ "verified_labels": [
+  {
+   "file": "flows/object/ObjectDetail.tsx",
+   "line": 82,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/fact_candidates/{id} → supporting_evidence[]' }} />",
+   "matched_calls": [
+    "/api/fact_candidates ⇒ client /api/fact_candidates"
+   ]
+  },
+  {
+   "file": "flows/object/ObjectDetail.tsx",
+   "line": 94,
+   "label": "provenance={{ kind: 'endpoint', ref: 'GET /api/fact_candidates/{id} → status' }} size=\"md\" />",
+   "matched_calls": [
+    "/api/fact_candidates ⇒ client /api/fact_candidates"
+   ]
+  },
+  {
+   "file": "flows/reader/Reader.tsx",
+   "line": 127,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/sources/{version_id}/reader' }} />",
+   "matched_calls": [
+    "/api/sources ⇒ client /api/sources"
+   ]
+  },
+  {
+   "file": "flows/reader/Reader.tsx",
+   "line": 288,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/sources/locations/{id}' }} />",
+   "matched_calls": [
+    "/api/sources/locations ⇒ client /api/sources/locations/${encodeURIComponent(id)}"
+   ]
+  },
+  {
+   "file": "flows/rq/RQWorkspace.tsx",
+   "line": 253,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/research/questions/{id}' }} />",
+   "matched_calls": [
+    "/api/research/questions ⇒ client /api/research/questions"
+   ]
+  },
+  {
+   "file": "flows/sphere/SphereHome.tsx",
+   "line": 149,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/graph?research_question_id=…（下钻屏各自标注自己的具体路由）' }} />",
+   "matched_calls": [
+    "/api/graph ⇒ client /api/graph"
+   ]
+  },
+  {
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 101,
+   "label": "<TableCell><ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /model-control/routing' }} /></TableCell>",
+   "matched_calls": [
+    "/model-control/routing ⇒ client /model-control/routing"
+   ]
+  },
+  {
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 110,
+   "label": "<Panel title={`已注册模型（${modelRows.length}）`} right={<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /models/profiles' }} ",
+   "matched_calls": [
+    "/models/profiles ⇒ client /models/profiles"
+   ]
+  },
+  {
+   "file": "flows/tools/ToolPages.tsx",
+   "line": 145,
+   "label": "<Panel title={`Provider（${providerRows.length}）`} right={<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /models/provide",
+   "matched_calls": [
+    "/models/providers ⇒ client /models/providers"
+   ]
+  },
+  {
+   "file": "flows/views/Views.tsx",
+   "line": 87,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/timeline → display_rule' }} />",
+   "matched_calls": [
+    "/api/timeline ⇒ client /api/timeline"
+   ]
+  },
+  {
+   "file": "flows/views/Views.tsx",
+   "line": 182,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/coverage → rule' }} />",
+   "matched_calls": [
+    "/api/coverage ⇒ client /api/coverage"
+   ]
+  },
+  {
+   "file": "flows/views/Views.tsx",
+   "line": 235,
+   "label": "right={selected ? <ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/coverage/{cell_id}/evidence' }} /> : undefined}>",
+   "matched_calls": [
+    "/api/coverage ⇒ client /api/coverage"
+   ]
+  },
+  {
+   "file": "flows/views/Views.tsx",
+   "line": 306,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/coverage → cells[]' }} />",
+   "matched_calls": [
+    "/api/coverage ⇒ client /api/coverage"
+   ]
+  },
+  {
+   "file": "flows/views/Views.tsx",
+   "line": 320,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/coverage/certainty' }} />",
+   "matched_calls": [
+    "/api/coverage/certainty ⇒ client /api/coverage/certainty"
+   ]
+  },
+  {
+   "file": "flows/views/Views.tsx",
+   "line": 420,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/conflicts/{id}' }} />",
+   "matched_calls": [
+    "/api/conflicts ⇒ client /api/conflicts"
+   ]
+  },
+  {
+   "file": "flows/views/Views.tsx",
+   "line": 449,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/entities?entity_type=' }} />",
+   "matched_calls": [
+    "/api/entities ⇒ client /api/entities"
+   ]
+  },
+  {
+   "file": "flows/views/Views.tsx",
+   "line": 493,
+   "label": "<ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/entity-resolution/proposals' }} />",
+   "matched_calls": [
+    "/api/entity-resolution/proposals ⇒ client /api/entity-resolution/proposals"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "rule": "DEMO_WORD",
+   "severity": "WARN",
+   "file": "flows/shared/gaps.ts",
+   "line": 35,
+   "why": "出现 DEMO 字样，须确认是否为后端原词",
+   "text": "'没有任何 HTTP 出口提供地名几何：place_aliases.json 31 条且无经纬度/无几何来源/无 licence；唯一消费者 philology router 文件不存在；内部 gazetteer 实测 records=4 且 pool_origin=DEMO_SEED_ONLY。',",
+   "disposition": {
+    "baseline_index": 6,
+    "key": "DEMO_WORD|flows/shared/gaps.ts",
+    "rule": "DEMO_WORD",
+    "file": "flows/shared/gaps.ts",
+    "line": 35,
+    "value": "G-M1 detail 文本含 'pool_origin=DEMO_SEED_ONLY'",
+    "category": "EXPLICIT_UNKNOWN",
+    "disposition": "保留：DEMO_SEED_ONLY 是后端原词，出现在'地名几何未接入'的缺口说明里，用途是声明不可用而非冒充数据",
+    "resolution": "BACKEND_ORIGINAL_WORD_KEPT",
+    "evidence": "hcis/backend/hcis/adapters/tres.py:648  self.pool_origin = \"DEMO_SEED_ONLY: unsourced, replace with a WHG/CHGIS export\"；UI 侧同屏 fallback 写'空间维一律显示未定位，绝不画点'",
+    "current_anchor": "flows/shared/gaps.ts:35",
+    "baseline_key": "DEMO_WORD|flows/shared/gaps.ts:35"
+   }
+  }
+ ]
+}

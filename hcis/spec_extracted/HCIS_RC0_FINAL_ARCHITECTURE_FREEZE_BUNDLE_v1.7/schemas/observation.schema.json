@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCIS Observation v1",
+  "type": "object",
+  "required": [
+    "variable",
+    "observation_type",
+    "source_location_id",
+    "confidence"
+  ],
+  "properties": {
+    "variable": {
+      "type": "string"
+    },
+    "original_value": {},
+    "parsed_value": {},
+    "value_min": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "value_max": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit_original": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unit_normalized": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "definition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_start": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_end": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "place_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "group_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observation_type": {
+      "enum": [
+        "DIRECT",
+        "PROXY",
+        "ADMINISTRATIVE",
+        "ESTIMATE"
+      ]
+    },
+    "coverage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spatial_resolution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "temporal_resolution": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "measurement_uncertainty": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_location_id": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": false
+}

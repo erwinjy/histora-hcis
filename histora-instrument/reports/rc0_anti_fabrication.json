@@ -1,0 +1,63 @@
+{
+ "measured_at": "2026-10-11T10:32:15+00:00",
+ "status": "PASS",
+ "steps": [
+  {
+   "step": "当前生产树扫描 FAIL=0",
+   "status": "PASS",
+   "detail": {
+    "fail": 0,
+    "warn": 1,
+    "scanned": 16,
+    "verified_endpoint_labels": 17
+   }
+  },
+  {
+   "step": "唯一保留的 WARN 是已登记的那条 DEMO_WORD",
+   "status": "PASS",
+   "detail": {
+    "warn": 1,
+    "kept": [
+     "DEMO_WORD|flows/shared/gaps.ts"
+    ],
+    "category": "EXPLICIT_UNKNOWN",
+    "baseline_total_registered": 19,
+    "registered": 7
+   }
+  },
+  {
+   "step": "种入假时间戳/假编号后扫描必须 FAIL",
+   "status": "PASS",
+   "detail": {
+    "fail_after_plant": 1,
+    "by_rule": "{\"DEMO_WORD\": 1, \"FAKE_TIMESTAMP\": 1}",
+    "scan_stdout": "rule={\"DEMO_WORD\": 1, \"FAKE_TIMESTAMP\": 1}\nledger registered=19 status={\"LABEL_NOW_VERIFIED\": 16, \"PRESENT_AND_DISPOSITIONED\": 1, \"NO_LONGER_EMITTED\": 2} baseline_total=19\nreport → D:\\Project\\历史知识库\\histora-instrument\\reports\\phase_e_anti_fa",
+    "note": "这一条红是**期望的红**：证明扫描器对当前生产树真的有牙（报告里 failures/warnings 是计数不是列表，不能按列表取）"
+   }
+  },
+  {
+   "step": "校准后按字节恢复",
+   "status": "PASS",
+   "detail": {
+    "sha_before": "201ac6bfee7ece0f",
+    "sha_after": "201ac6bfee7ece0f",
+    "identical": true
+   }
+  },
+  {
+   "step": "恢复后回到 FAIL=0",
+   "status": "PASS",
+   "detail": {
+    "fail": 0,
+    "warn": 1
+   }
+  }
+ ],
+ "baseline": {
+  "fail": 0,
+  "warn": 1,
+  "registered_kept": [
+   "DEMO_WORD|flows/shared/gaps.ts"
+  ]
+ }
+}

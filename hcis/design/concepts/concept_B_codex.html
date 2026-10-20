@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Histora · 方向 B CODEX（概念稿 · MOCK）</title>
+<style>
+/* ============ 方向 B：纸墨对读册页（浅色为主） ============ */
+:root{
+  --paper:#F6F3EC; --paper2:#EFEBE1; --paper3:#E7E2D6; --ink:#1B1A17; --ink2:#5A5750; --ink3:#89857B;
+  --rule:#D8D2C4; --rule2:#C6BFAD; --cinnabar:#A8382C; --indigo:#2C4B6E; --moss:#5B6B4A;
+  --serif:"Noto Serif CJK SC","Source Han Serif SC",Songti SC,SimSun,serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--serif)}
+.top{height:60px;display:flex;align-items:center;gap:16px;padding:0 22px;background:var(--paper2);
+  border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20;font:13px var(--serif)}
+.brand{font:600 15px var(--serif);letter-spacing:.14em}
+.brand small{color:var(--ink3);font:11px var(--serif);letter-spacing:.05em;margin-left:8px}
+.tabs{display:flex;gap:18px;margin-left:12px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--ink2);font:13px var(--serif);
+  padding:4px 2px;cursor:pointer;letter-spacing:.04em}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cinnabar)}
+.mock{margin-left:auto;background:var(--paper3);color:var(--cinnabar);border:1px solid var(--rule2);
+  font:10px var(--mono);padding:2px 8px}
+.layout{display:grid;grid-template-columns:238px 1fr;min-height:calc(100vh - 60px)}
+nav.codex{border-right:1px solid var(--rule);padding:18px 16px;background:var(--paper2);font-size:13px}
+nav.codex h5{margin:16px 0 6px;font:11px var(--serif);color:var(--ink3);letter-spacing:.16em;font-weight:600}
+nav.codex a{display:flex;justify-content:space-between;color:var(--ink2);text-decoration:none;padding:3px 0;border-bottom:1px dotted var(--rule)}
+nav.codex a:hover,nav.codex a[aria-current]{color:var(--ink)}
+nav.codex a i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+nav.codex a[aria-current]{border-left:2px solid var(--cinnabar);padding-left:6px;margin-left:-8px}
+main{padding:26px 40px 60px;max-width:1080px}
+.eyebrow{font:11px var(--mono);color:var(--ink3);letter-spacing:.1em;margin-bottom:8px}
+h1.q{font:600 27px/1.5 var(--serif);margin:0 0 6px;letter-spacing:.01em}
+.deixis{font:12px var(--mono);color:var(--ink2);border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:22px}
+.deixis span{margin-right:14px}
+.deixis b{font-weight:400;color:var(--ink3)}
+h2.h{font:600 19px var(--serif);margin:30px 0 6px;display:flex;gap:10px;align-items:baseline}
+h2.h em{font-style:normal;font:11px var(--mono);color:var(--ink3)}
+.body{font:16.5px/2.05 var(--serif);color:var(--ink);max-width:66ch;margin:0}
+.body sup.fn{color:var(--indigo);cursor:pointer;font:11px var(--mono);padding:0 2px}
+.body sup.fn:hover{text-decoration:underline}
+.body b.na{border-bottom:1px dotted var(--cinnabar);color:var(--cinnabar);font-weight:400}
+.marginalia{border-left:1px solid var(--rule2);padding-left:10px;margin:12px 0;font:12.5px/1.8 var(--serif);color:var(--ink2);max-width:60ch}
+.marginalia b{color:var(--cinnabar);font-weight:600}
+.metric{display:grid;grid-template-columns:repeat(6,auto);gap:0 22px;font:12px var(--serif);color:var(--ink2);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:14px 0}
+.metric i{font-style:normal;display:flex;flex-direction:column}
+.metric i span{font:18px var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.metric i span.warn{color:var(--cinnabar)}
+.app{margin-top:14px;border-top:3px double var(--rule2);padding-top:12px}
+.app h3{font:11px var(--serif);letter-spacing:.16em;color:var(--ink3);margin:0 0 8px}
+.app table{width:100%;border-collapse:collapse;font:12.5px/1.7 var(--serif)}
+.app td{border-bottom:1px solid var(--rule);padding:7px 6px;vertical-align:top}
+.app td.n{width:26px;font:11px var(--mono);color:var(--indigo)}
+.app td.w{width:210px;color:var(--ink2);font-family:var(--mono);font-size:11px}
+.app .q{font:15px/1.7 var(--serif)}
+.pill{font:10.5px var(--serif);border:1px solid var(--rule2);padding:0 6px;color:var(--ink2);white-space:nowrap}
+.pill.opp{color:var(--cinnabar);border-color:var(--cinnabar)}
+.pill.obs{color:var(--indigo);border-color:var(--indigo)}
+.pill.cmp{color:var(--moss);border-color:var(--moss)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px}
+.compare .col{background:var(--paper2);border:1px solid var(--rule);padding:14px 16px}
+.compare h4{margin:0 0 4px;font:600 15px var(--serif)}
+.side{display:flex;gap:14px;align-items:center;font:11px var(--mono);color:var(--ink2);margin:8px 0}
+.side u{text-decoration:none}
+.side .bar{flex:1;height:5px;background:var(--paper3);position:relative}
+.side .bar u{position:absolute;top:0;bottom:0;background:var(--moss)}
+.side .bar u.tick{position:absolute;top:-2px;bottom:-2px;width:2px;left:11%;background:var(--cinnabar)}
+.cmp table{width:100%;border-collapse:collapse;font:12px var(--serif);margin-top:6px}
+.cmp td,.cmp th{border-bottom:1px solid var(--rule);padding:5px;text-align:left}
+.cmp th{font:11px var(--serif);color:var(--ink3);letter-spacing:.06em}
+[data-screen]{display:none}[data-screen].on{display:block}
+/* sphere · 天球仪 */
+main{scroll-margin-top:70px}
+.arm{background:var(--paper);border:1px solid var(--rule);position:relative;margin-bottom:34px}
+canvas.sky{display:block;width:100%;height:600px}
+.eqbar input[type=range]{accent-color:var(--cinnabar)}
+.cap{font:12px var(--serif);color:var(--ink2);border-top:1px solid var(--rule);padding:10px 14px;background:var(--paper2)}
+.eqbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--paper2);border-top:1px solid var(--rule);
+  display:flex;align-items:center;gap:8px;padding:0 12px;font:10.5px var(--mono);color:var(--ink2)}
+.eqbar input{flex:1}
+/* reader · 对开 */
+.spread{display:grid;grid-template-columns:1fr 1px 1fr;gap:0;background:var(--paper2);border:1px solid var(--rule)}
+.spread .gutter{background:var(--rule2)}
+.page{padding:18px 22px;min-height:600px;position:relative;overflow:hidden}
+.page .frame{position:relative;width:74%;margin:0 auto;border:1px solid var(--rule2);background:#fffdf7;min-height:540px}
+.pgmark{position:absolute;top:6px;right:8px;font:10px var(--mono);color:var(--ink3)}
+.vert{writing-mode:vertical-rl;text-orientation:upright;height:520px;display:flex;justify-content:flex-start;
+  gap:14px;padding:14px;font:17px/1.9 var(--serif);letter-spacing:.03em}
+.vert .ln{position:relative;cursor:pointer;padding:0 3px}
+.vert .ln:hover{background:rgba(44,75,110,.07)}
+.vert .ln.sel{background:rgba(168,56,44,.09);box-shadow:inset 2px 0 0 var(--cinnabar)}
+.vert .ann{font-size:11px;color:var(--ink2);letter-spacing:0}
+.lead{position:absolute;border:1px solid var(--indigo);opacity:.55;transition:.12s}
+.appband{border-top:3px double var(--rule2);margin-top:16px;padding-top:10px}
+.appband .row{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.appband .row b{font:11px var(--mono);color:var(--indigo);font-weight:400}
+.legend{font:11.5px var(--serif);color:var(--ink2);margin-top:14px;border:1px dashed var(--rule2);padding:8px 10px}
+.prov{font:11.5px var(--serif);color:var(--ink2);background:var(--paper3);border:1px solid var(--rule);padding:10px 12px;margin-top:22px}
+.prov b{color:var(--cinnabar)}
+.prov ul{margin:6px 0 0 18px;padding:0}
+.foot{position:fixed;bottom:0;left:0;right:0;height:26px;background:var(--paper2);border-top:1px solid var(--rule);
+  display:flex;align-items:center;gap:18px;padding:0 18px;font:10.5px var(--mono);color:var(--ink3);z-index:9}
+.foot em{font-style:normal;color:var(--cinnabar)}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">史鑒 · HISTORA<small>方向 B CODEX · 概念稿</small></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-go="ws">论证页</button>
+    <button role="tab" aria-selected="false" data-go="sp">天球仪</button>
+    <button role="tab" aria-selected="false" data-go="rd">对读</button>
+  </div>
+  <span class="mock">MOCK · 非 Histora 真实研究结果</span>
+</div>
+
+<div class="layout">
+  <nav class="codex">
+    <h5>卷 · 研究问题</h5>
+    <a aria-current="true">RQ-01 起义扩大之因<i>5 说</i></a>
+    <a>RQ-02 九边饷源<i>3 说</i></a>
+    <a>RQ-03 驿站裁撤与流民<i>OPEN</i></a>
+    <h5>说 · 论证页</h5>
+    <a>H1 气候冲击<i>7/2</i></a><a>H2 财政危机<i>5/1</i></a><a>H3 白银流动<i>2/0</i></a>
+    <a>H4 军事压力<i>6/3</i></a><a>H5 地方治理<i>4/4</i></a>
+    <h5>史料卷目</h5>
+    <a>明季北略 卷01/13/16<i>10 版</i></a><a>崇禎長編 卷001/033<i>—</i></a>
+    <a>國榷 卷一百四<i>—</i></a><a>明史 卷77（四庫本）<i>异文 2</i></a>
+    <a>大明英宗實錄 扫描<i>OCR</i></a>
+    <h5>表册 · 数据</h5>
+    <a>WDI 中国户口 1820–1900<i>66</i></a><a>明代倉糧與田土表<i>行 1–4</i></a>
+    <h5>卷末附录（降权）</h5>
+    <a>处理任务<i>—</i></a><a>模型与路由<i>LOCAL</i></a><a>审计<i>—</i></a><a>设置<i>—</i></a>
+  </nav>
+
+  <main>
+    <!-- ============ 屏 1 · 论证页 ============ -->
+    <div data-screen="ws" class="on">
+      <div class="eyebrow">研究现场 · 页 1/5 · 层开关：源 转录 OCR 观测（认知/机制/反事实 <b style="color:var(--cinnabar)">未计算</b>）</div>
+      <h1 class="q">为什么 1630 年代陕西农民起义迅速扩大？<span class="pill" style="color:var(--cinnabar);border-color:var(--cinnabar)">问题文本 MOCK</span></h1>
+      <div class="deixis">
+        <span><b>时</b> 崇禎元年至十七年（1628—1644）</span>
+        <span><b>地</b> 陝西（文字志表述 · 无几何）</span>
+        <span><b>原始来源</b> 10</span>
+        <span><b>独立见证</b> <u style="color:var(--cinnabar)">2</u></span>
+        <span><b>数据</b> GET /api/research/questions/{id}</span>
+      </div>
+
+      <h2 class="h">第一说 · 气候冲击 <em>H1 · OPEN · MOCK</em></h2>
+      <p class="body">崇禎末年陝西連年大旱<sup class="fn" data-f="1">①</sup>，斗米至銀二兩<sup class="fn" data-f="2">②</sup>，
+        飢民無所歸<sup class="fn" data-f="3">③</sup>，故從亂者衆。說者謂<span class="na">「賊衆十萬，號稱百萬」</span><sup class="fn" data-f="4">④</sup>——
+        此乃<span class="pill opp">REPORTED 据称</span>，非系統所認之事實。若關中米銀序列與鄰省同期無異動，則本說<span class="na">自壞</span>。</p>
+      <div class="marginalia">眉批 · 本段仅 <b>2 个独立见证簇</b>；<b>明季北略 卷13</b> 与 <b>國榷 卷104</b> 疑同源
+        （<span class="pill">POSSIBLY_DEPENDS_ON</span>），故合并计为 1 簇。<br>
+        缺：<b>1637—1638 关中米银序列 2 年</b> → <span class="pill" style="color:var(--cinnabar);border-color:var(--cinnabar)">点此补一条目</span></div>
+      <div class="metric">
+        <i>支持证据<span>7</span></i><i>反证<span class="warn">2</span></i><i>缺失证据<span class="warn">3</span></i>
+        <i>独立来源<span>2</span></i><i>覆盖<span class="warn">LOW</span></i><i>证伪条件<span style="font-size:12px">已声明</span></i>
+      </div>
+
+      <h2 class="h">第二说 · 财政危机 <em>H2 · WEAKENED · MOCK</em></h2>
+      <p class="body">加派屢增而邊餉益絀<sup class="fn" data-f="5">⑤</sup>，驛遞裁撤，驛夫流而为盗<sup class="fn" data-f="6">⑥</sup>。
+        然<span class="na">此说仅 1 独立簇</span>，且州县缺官记录与服役人口未见相关。</p>
+
+      <div class="app">
+        <h3>校勘脚注 · apparatus criticus（每条结论必挂脚注号；无脚注号的句子自动标「无出处」）</h3>
+        <table>
+          <tr><td class="n">①</td><td class="w">明季北略 卷13 · p.7 · block 4 · char 0–24<br>layer=TRANSCRIPTION</td>
+            <td class="q">戶部奏陝西大旱，人相食，斗米銀二兩。<div class="side">
+              <span class="pill cmp">簇 A</span><span>独立见证 <u>2</u>/10</span><span>conf 0.71</span></div></td></tr>
+          <tr><td class="n">②</td><td class="w">数据 · 明代倉糧與田土表 行2 · col D<br>GET /api/datasets/{sv}/observations/{id}/cell</td>
+            <td class="q">原值 <b>1200 石</b>（登记口径）<div class="side">
+              <span class="pill obs">OBSERVATION · ESTIMATE</span><span>conversion_status=<b style="color:var(--cinnabar)">UNNORMALIZED</b></span>
+              <span>换算栏<b>留空</b>（不显示现代数字）</span></div></td></tr>
+          <tr><td class="n">③</td><td class="w">崇禎長編 卷033 · p.4 · block 2</td>
+            <td class="q">賊衆三萬，實則不足二萬。<span class="pill opp">CONTRADICTS ④</span></td></tr>
+          <tr><td class="n">④</td><td class="w">明季北略 卷01 · p.2 · block 1 · char 12–40<br>layer=OCR conf 0.9712</td>
+            <td class="q">聞賊衆十萬，號稱百萬，圍開封城。<div class="side">
+              <span class="pill opp">REPORTED</span><span>claim_can_auto_verify = false ⇒ 永不自动升 VERIFIED</span></div></td></tr>
+          <tr><td class="n">⑤</td><td class="w">明史 卷77（四庫本）· 行12</td>
+            <td class="q">太廟遣中官祭司竈之神，命陝西管粮官勘實。<span class="pill">异文 [甲]/[乙] 见对读</span></td></tr>
+          <tr><td class="n">⑥</td><td class="w"><b style="color:var(--cinnabar)">无原文回指（locator 缺失）</b></td>
+            <td class="q">此条强度自动降一档显示：<span class="pill opp">不可验证</span>
+              —— 后端未提供可回指定位，UI 不猜测</td></tr>
+        </table>
+      </div>
+
+      <h2 class="h">两说并置（不做裁判式排序）</h2>
+      <div class="compare">
+        <div class="col">
+          <h4>H1 气候冲击 <span class="pill cmp">OPEN</span></h4>
+          <div class="side"><u>支持 7</u><span class="bar"><u style="left:0;width:52%"></u></span><u>反证 2</u></div>
+          <div class="side"><u>独立 2</u><span class="bar"><u style="left:0;width:22%"></u></span><u>LOW</u></div>
+          <div class="cmp"><table><tr><th>维度</th><th>H1</th><th>H2</th></tr>
+            <tr><td>观测层支持</td><td>粮价/旱灾 2 序</td><td>无序列</td></tr>
+            <tr><td>反证</td><td>2</td><td>1</td></tr>
+            <tr><td>缺失</td><td>方志有旱缺价</td><td>缺官/户口无面板</td></tr>
+            <tr><td>证伪条件</td><td colspan="2" style="color:var(--cinnabar)">各自声明，不合并为单一分数</td></tr></table></div>
+        </div>
+        <div class="col">
+          <h4>H2 财政危机 <span class="pill">WEAKENED</span></h4>
+          <div class="side"><u>支持 5</u><span class="bar"><u style="left:0;width:40%"></u></span><u>反证 1</u></div>
+          <div class="side"><u>独立 1</u><span class="bar"><u style="left:0;width:11%"></u><u class="tick"></u></span><u>V.LOW</u></div>
+          <div class="cmp" style="margin-top:10px;font:12px var(--serif);color:var(--ink2)">
+            差异全部来自记录字段：后端<b>无假说综合评分字段</b>，也不生成排名。
+            竞争关系仅存在于同一问题的兄弟假说（无独立端点，见缺口 G-H2）。
+          </div>
+        </div>
+      </div>
+      <div class="prov">数据出处（诚实带）：脚注 <b>①③④⑤ 的引文句子取自真实语料文本</b>（明季北略 / 崇禎長編 / 明史四庫本，公有领域），
+        但<b>计数、簇归属、置信度与状态一律为设计占位</b>；
+        ② 的「1200 石 / UNNORMALIZED」形状对应真实字段 <code>original_value_json.raw</code> 与 <code>conversion_status</code>；
+        ⑥ 演示后端 locator 缺失时的降级（不得估算回指）。</div>
+    </div>
+
+    <!-- ============ 屏 2 · 天球仪 ============ -->
+    <div data-screen="sp">
+      <div class="eyebrow">Knowledge Sphere · 正交投影天球仪（无光照 / 无粒子 / 无体积感）</div>
+      <h1 class="q" style="font-size:20px">同一问题的知识分布 · 旋转即换层，赤道游标即换时间</h1>
+      <div class="arm">
+        <canvas class="sky" id="sky" width="1000" height="620"></canvas>
+        <div class="eqbar"><span>赤道 · 时间游标</span>
+          <input type="range" id="eq" min="1627" max="1644" value="1638">
+          <u id="eqY" style="font:11px var(--mono)">1638</u><span>层</span>
+          <u id="eqL" style="font:11px var(--mono)">重建层（当前阅读层）</u></div>
+      </div>
+      <div class="cap">
+        墨阶 = 独立见证簇数（淡 1 → 浓 3+，图例见右下）· 十字=人物 · 方点=观测 · 圆点=主张/事实 · 三角=事件 · 空心环=来源
+        · 球外「野星区」= 无时间或无维度的对象（不钉在球面上）· 空环段 = 该时段无记录（断口不连线）
+      </div>
+      <h2 class="h" style="font-size:16px">球下方展开（选中即在此列出，而非右侧弹层）</h2>
+      <div class="app" id="skyDetail"></div>
+      <div class="prov">等价通道：任何只存在于球面上的信息都必须在此列出（缺维度/缺时间者入「野星区」清单）。
+        取数为类型化端点合成（/api/entities · /api/events · /api/claims · /api/fact_candidates · /api/datasets/{sv}/observations），
+        视图自推关系在此显式标注为<b>非记录</b>；地名几何与因果边在<b>后端无出口</b>，故球面不出现点位与实线因果。</div>
+    </div>
+
+    <!-- ============ 屏 3 · 对读 ============ -->
+    <div data-screen="rd">
+      <div class="eyebrow">对开书 · 左影印 / 右校勘 · 五种文本来源以排版身份区分（不靠色条）</div>
+      <h1 class="q" style="font-size:20px">明季北略 卷十三 · 崇禎二年十一月（对读）</h1>
+      <div class="spread">
+        <div class="page"><div class="pgmark">影印 · 不可变 · SHA 6d7f7f51…</div>
+          <div class="frame"><div class="vert" id="facsimile"></div></div>
+          <div style="font:10.5px var(--mono);color:var(--ink3);text-align:center;margin-top:6px">
+            铅线行框仅在真有 bbox 时存在（OCR 行框 + 置信度为真实字段）</div>
+        </div>
+        <div class="gutter"></div>
+        <div class="page"><div class="pgmark">校勘文本（竖排自右向左）</div>
+          <div class="frame"><div class="vert" id="textcol"></div></div>
+        </div>
+      </div>
+      <div class="appband" id="appband"></div>
+      <div class="legend">排版身份对照：<b>正文大字</b>=转录（人工，可作证据）· <span style="color:var(--indigo)">〔OCR〕+ 行框号</span>=识别（可作证据，标置信）·
+        <span style="font-size:12px;color:var(--ink2)">双行小字夹注</span>=规范派生（<b>不可作证据引用</b>）·
+        <sup>甲/乙</sup>=版本异文校记 · <span style="color:var(--moss)">〔译〕</span>独立半页=今译（派生）·
+        异体/繁体一律<b>原字不改</b>。异文类别由<b>层 provenance</b> 判定，形近字只降置信不改类别。</div>
+      <div class="prov">语料取自真实公有领域文本（明季北略 / 崇禎長編 / 國榷 / 明史四庫本 / Harvard-Yenching 藏大明英宗實錄扫描），
+        字句未改写；<b>版本关系、校记编号与置信度为设计占位</b>；地名/日期解析形状对应真实字段
+        （HistoricalDate.original_expression / normalized_start / conversion_rule_id）。</div>
+    </div>
+  </main>
+</div>
+
+<div class="foot"><span>app 0.2.0 · schema 0002 · workspace READY · gen=3</span>
+  <span>RC0 <em>CONDITIONAL PASS</em> · Gate I <em>BLOCKED_EXTERNAL</em></span>
+  <span style="margin-left:auto">地名几何无 HTTP 出口 · 认知/机制/反事实层 <em>未计算</em></span></div>
+
+<script>
+/* ---------- 共享 MOCK 语料（句子取自真实公有领域文本） ---------- */
+const LINES=[
+ {n:1,tr:'崇禎二年十一月己巳，虜兵入牆子嶺，京師戒嚴。',ocr:'崇禎二年十一月己巳，虜兵入牆子嶺，京師戒嚴。',
+  conf:0.9868,box:[10,10,54,300],note:'双行小字：规范派生 — 崇祯二年十一月初，敌兵入墙子岭，京师戒严。',
+  hits:[['date','崇禎二年十一月己巳 → 1629-01-24 … 1630-02-11 · 规则 reign-era-ming · 状态 CANDIDATE · ±1 日'],
+        ['place','牆子嶺 / 京師 — 地名几何未接入（G-M1）：只记文字，不画点']]},
+ {n:2,tr:'聞賊衆十萬，號稱百萬，圍開封城。',ocr:'聞賊衆十萬，敵稱百萬，圍開封城。',conf:0.9712,box:[70,10,54,300],
+  note:'双行小字：规范派生 — 据说贼众十万，号称百万，围开封。',
+  hits:[['claim','「聞…」「號稱…」→ REPORTED / RUMORED（据称、传闻），系统不自动升为事实'],
+        ['ocr','「號」在 OCR 层作「敵」：形近，但类别由层 provenance 判定 → 只降置信度（0.9712），不改类别']]},
+ {n:3,tr:'或云其已死，未可知也。',ocr:'或云其已死，未可知也。',conf:0.9811,box:[130,10,54,300],
+  note:'',hits:[['claim','「或云」「未可知」→ UNCERTAIN；此句不可作为任何 FactCandidate 的唯一支撑']]},
+ {n:4,tr:'袁崇焕殺毛文龙于双岛，疏稱其可斬者九。',ocr:'袁崇煥殺毛文龍於雙島，疏稱其可斬者九。',conf:0.9756,box:[190,10,54,300],
+  note:'双行小字：规范派生 — 袁崇焕在双岛杀毛文龙，上疏列其可斩之罪九。',
+  hits:[['entity','袁崇焕 / 毛文龍 — 简繁两形并为同一实体（Alias MERGE 记录见审计）']]},
+ {n:5,tr:'史臣曰：崇焕無可赦之罪。',ocr:'史臣曰：崇煥無可赦之罪。',conf:0.9889,box:[250,10,54,300],
+  note:'',hits:[['claim','「史臣曰」= 评论层，非记载层 → 归入解释，不计入独立见证']]},
+ {n:6,tr:'崇禎二年十一月己巳，虜騎抵京畿，戒嚴。',ocr:'',conf:0,box:[310,10,54,300],
+  note:'出处：崇禎長編 卷001（与上句同期同日）',
+  hits:[['variant','同日同事两书异辞：入 TextualVariant 组（POSSIBLY_DEPENDS_ON，未确证）· 独立簇计 1']]},
+];
+/* ---------- 论证页脚注联动 ---------- */
+document.querySelectorAll('sup.fn').forEach(s=>s.onclick=()=>{
+  const rows=[...document.querySelectorAll('.app table tr')];
+  rows.forEach(r=>r.style.background='');
+  const r=rows.find(x=>x.querySelector('td.n')?.textContent.trim()===
+    ({1:'①',2:'②',3:'③',4:'④',5:'⑤',6:'⑥'})[s.dataset.f]);
+  if(r){r.style.background='rgba(44,75,110,.10)';r.scrollIntoView({block:'center',behavior:'smooth'})}
+});
+/* ---------- 天球仪 ---------- */
+const SKY=[
+ {l:'重建层',items:[['triangle','EV-Drought','連年大旱',1636,2,14],['triangle','EV-Grain','1638 粮价上涨',1638,2,9],
+   ['circle','CL-TenW','聞賊衆十萬',1633,1,3],['circle','FD-1','FactCandidate 起义速率',1634,3,8],
+   ['cross','EN-Mao','毛文龍',1629,2,4],['cross','EN-Yuan','袁崇焕',1630,2,7],
+   ['diamond','OB-Price','米價銀二兩',1635,1,2]]},
+ {l:'源层',items:[['ring','SV-01','明季北略 卷01',null,1,3],['ring','SV-13','明季北略 卷13',1638,1,3],
+   ['ring','SV-LB','崇禎長編 卷033',1638,2,4],['ring','SV-GQ','國榷 卷104',1638,1,3],['ring','SV-MS','明史 四庫本 卷077',1636,1,2]]},
+ {l:'观测层',items:[['square','OB-WDI','WDI 户口序列（占位）',1636,1,3],['square','OB-CMP','明代倉糧田土表 行2',1635,1,1]]},
+];
+const INK=({1:.34,2:.62,3:.94});
+let cur={layer:0,sel:'EV-Grain',rot:0,year:1638};
+function draw(){
+  const cv=document.getElementById('sky'),x=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,cy=H/2-16,R=250;
+  x.clearRect(0,0,W,H);x.fillStyle='#F6F3EC';x.fillRect(0,0,W,H);
+  x.strokeStyle='#C6BFAD';x.lineWidth=.6;
+  for(let i=-8;i<=8;i++){ // 纬线（椭圆）
+    const yy=cy+R*Math.sin(i/8*1.1),rr=R*Math.cos(i/8*1.1);
+    x.beginPath();x.ellipse(cx,yy,rr,rr*.18,0,0,7);x.globalAlpha=.55;x.stroke();}
+  for(let i=0;i<12;i++){ // 经线
+    const a=i/12*Math.PI+cur.rot;x.globalAlpha=.4;
+    x.beginPath();x.ellipse(cx,cy,Math.abs(Math.cos(a))*R,R,0,0,7);x.stroke();}
+  x.globalAlpha=1;x.strokeStyle='#89857B';x.lineWidth=1.2;
+  x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+  // 赤道时间游标
+  const ty=(cur.year-1627)/17;
+  x.strokeStyle='#A8382C';x.lineWidth=1.4;x.setLineDash([5,4]);
+  x.beginPath();x.ellipse(cx,cy,R,R*.18,0,0,7);x.stroke();x.setLineDash([]);
+  x.fillStyle='#A8382C';x.font='11px JetBrains Mono';x.fillText('游标 '+cur.year,cx-R+6,cy+R*.2);
+  const L=SKY[cur.layer];
+  L.items.forEach((it,i)=>{
+    const a=(i/L.items.length)*Math.PI*2+cur.rot*2;
+    const rr=R*(cur.layer===0?.52:cur.layer===1?.94:.76);
+    const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr*.55;
+    const front=Math.sin(a)>-.15;const ink=INK[it[4]]||.4;
+    x.save();x.globalAlpha=front?1:.28;x.strokeStyle=x.fillStyle='#1B1A17';
+    x.globalAlpha=(front?1:.3)*ink;x.lineWidth=1.1;
+    const s=5+(it[5]?Math.min(6,Math.log2(1+it[5])*2.6):0);
+    x.beginPath();
+    if(it[0]==='triangle'){x.moveTo(px,py-s);x.lineTo(px+s,py+s);x.lineTo(px-s,py+s);x.closePath()}
+    else if(it[0]==='square'){x.rect(px-s*.8,py-s*.8,s*1.6,s*1.6)}
+    else if(it[0]==='diamond'){x.moveTo(px,py-s);x.lineTo(px+s,py);x.lineTo(px,py+s);x.lineTo(px-s,py);x.closePath()}
+    else if(it[0]==='cross'){x.moveTo(px-s,py-s);x.lineTo(px+s,py+s);x.moveTo(px+s,py-s);x.lineTo(px-s,py+s)}
+    else if(it[0]==='ring'){x.arc(px,py,s,0,7)}
+    else x.arc(px,py,s,0,7);
+    if(it[1]===cur.sel){x.strokeStyle='#A8382C';x.lineWidth=1.8;x.stroke();
+      x.beginPath();x.arc(px,py,s+7,0,7);x.setLineDash([2,3]);x.stroke();x.setLineDash([]);
+      x.fillStyle='#A8382C';x.globalAlpha=1;x.font='12px Noto Serif CJK SC';x.fillText(it[2],px+s+12,py+4);}
+    else{it[0]==='ring'||it[0]==='cross'?x.stroke():x.fill();
+      if(front){x.fillStyle='#5A5750';x.globalAlpha=.9;x.font='11.5px Noto Serif CJK SC';x.fillText(it[2],px+s+7,py+4)}}
+    x.restore();});
+  x.fillStyle='#89857B';x.font='10.5px JetBrains Mono';
+  x.fillText('墨阶 淡=1簇 · 中=2簇 · 浓=3簇以上（亮度不表示重要性，只表示独立性）',14,18);
+  x.fillText('当前阅读层：'+L.l+' · 其余层降为 20% 墨色（点击/旋转手势可换层）',14,34);
+  // 野星区
+  x.strokeStyle='#C6BFAD';x.setLineDash([4,4]);x.strokeRect(W-170,70,150,120);x.setLineDash([]);
+  x.fillStyle='#89857B';x.font='11px Noto Serif CJK SC';x.fillText('野星区 · 未定位',W-158,88);
+  ['「陝西」（无经纬度）','「關中」（无时间标注）'].forEach((s,i)=>x.fillText(s,W-158,108+i*16));
+  x.fillText('（无几何/无时间者不入球面）',W-158,144);
+}
+function detail(){
+  const all=SKY.flatMap(s=>s.items);const it=all.find(i=>i[1]===cur.sel)||all[0];
+  document.getElementById('skyDetail').innerHTML=`
+   <div class="row"><b>${it[1]}</b><div>
+     <div class="q">${it[2]} <span class="pill">${cur.sel}</span></div>
+     <table><tr><td class="w">时间 / 独立簇</td><td>${it[3]||'未定时（入野星区）'} · ${it[4]} 簇 <span class="pill">原始 10 / 独立 2</span></td></tr>
+     <tr><td class="w">证据（脚注式展开）</td><td>
+       <span class="pill cmp">支持 7</span> <span class="pill opp">反证 2</span>
+       <span class="pill" style="color:var(--cinnabar);border-color:var(--cinnabar)">缺失 3</span>
+       <div style="margin-top:6px">戶部奏陝西大旱，人相食，斗米銀二兩。 <span class="pill">明季北略 卷13 · p.7</span></div>
+       <div style="margin-top:4px;color:var(--cinnabar)">贼衆三萬，實則不足二萬。 <span class="pill opp">崇禎長編 卷033 · 反证</span></div></td></tr>
+     <tr><td class="w">代次</td><td style="font:11px var(--mono)">model ollama/qwen3:8b · rules-rc0-1 · gen 3 · 未失效</td></tr>
+     <tr><td class="w">回指</td><td>1 击：本页脚注 · 2 击：对读页行框（点击行自动描出铅线）</td></tr></table></div></div>`;
+}
+document.getElementById('sky').onpointerdown=()=>{};
+let drag=null;
+document.getElementById('sky').onpointerdown=e=>drag={x:e.clientX,y:e.clientY,moved:0};
+window.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  drag.moved+=Math.abs(dx)+Math.abs(dy);cur.rot+=dx/240;drag={x:e.clientX,y:e.clientY,moved:drag.moved};draw()}});
+window.addEventListener('pointerup',e=>{
+  if(drag&&drag.moved<4){ // 换层（旋转=切层的点击语义）
+    cur.layer=(cur.layer+1)%3;document.getElementById('eqL').textContent=SKY[cur.layer].l+'（当前阅读层）';draw()}
+  drag=null});
+document.getElementById('eq').oninput=e=>{cur.year=+e.target.value;document.getElementById('eqY').textContent=cur.year;draw()};
+document.getElementById('eq').onchange=draw;
+/* ---------- 对读 ---------- */
+function renderRead(){
+  const f=document.getElementById('facsimile');
+  f.innerHTML=LINES.map((l,i)=>`<div class="ln" data-n="${l.n}" style="height:100%">${l.tr.replace(/，。/g,m=>m+'<wbr>')}</div>`).join('');
+  document.getElementById('textcol').innerHTML=LINES.map(l=>`
+    <div class="ln" data-n="${l.n}">${l.tr}${l.ocr&&l.ocr!==l.tr?'<sup class="ann">OCR差异</sup>':''}${l.n===6?'<sup class="ann">甲</sup>':''}${['三萬','己巳'].some(k=>l.tr.includes(k))?'<sup class="ann">乙</sup>':''}
+    ${l.note?`<div class="ann" style="font-size:11px;color:var(--ink2);line-height:1.5;margin-top:4px">${l.note}</div>`:''}</div>`).join('');
+  document.querySelectorAll('#textcol .ln').forEach(p=>p.onclick=()=>{
+    document.querySelectorAll('#textcol .ln').forEach(x=>x.classList.remove('sel'));p.classList.add('sel');
+    const l=LINES.find(x=>x.n==p.dataset.n);
+    // 铅线行框（示意：真实实现按 OCR bbox 像素坐标画框）
+    document.querySelectorAll('.lead').forEach(e=>e.remove());
+    const fr=document.querySelector('#facsimile').parentElement,r=document.createElement('div');
+    r.className='lead';const idx=LINES.indexOf(l);r.style.left=(12+idx*60)+'px';r.style.top='10px';
+    r.style.width='46px';r.style.height='300px';fr.appendChild(r);
+    document.getElementById('appband').innerHTML=`<div style="font:11px var(--serif);color:var(--ink3);letter-spacing:.16em;margin-bottom:6px">
+      行 ${l.n} 校勘记（点击行即查询该行命中）</div>`+
+      (l.hits||[]).map(h=>`<div class="row"><b>${h[0]}</b><div>${h[1]}
+        ${h[0]==='date'?'<span class="pill obs">INFERRED 推断层</span>':''}
+        ${h[0]==='claim'?'<span class="pill opp">不作事实</span>':''}
+        ${h[0]==='variant'?'<span class="pill cmp">TextualVariant</span>':''}</div></div>`).join('')
+      +`<div class="row"><b>来源</b><div style="font:11px var(--mono);color:var(--ink2)">
+        层 ${l.ocr?'OCR(0.9868)':'TRANSCRIPTION'} · 版本 明季北略 卷13 · SHA 不可变 ·
+        GET /api/sources/{sv}/reader?page=7 → 高亮此区间</div></div>`;
+  });
+  document.getElementById('appband').innerHTML='<div class="row"><b>提示</b><div>点击右页任一行 → 左页铅线描出对应行框，侧栏展开该行命中（日期解析 / 异文 / 认识论状态）。</div></div>';
+}
+/* ---------- 切屏 ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected','false'));
+  b.setAttribute('aria-selected','true');
+  document.querySelectorAll('[data-screen]').forEach(s=>{s.classList.toggle('on',s.dataset.screen===b.dataset.go)});
+  if(b.dataset.go==='sp'){draw();detail()} if(b.dataset.go==='rd')renderRead();
+  window.scrollTo({top:0})});
+draw();detail();renderRead();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Histora B2 · 场上之物</title>
+<script src="data.js"></script><script src="common.js"></script>
+<style>
+:root{
+  --bg:#0a0c0f; --ink:#e7eaee; --ink2:#8d959e; --ink3:#565e68; --dim:#242a31;
+  --brass:#c9b27a; --card:#0e1115;
+  --sans:system-ui,"Segoe UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;height:1200px;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;inset:0;pointer-events:none}
+/* the only persistent chrome: who + what question */
+.idle{position:absolute;left:56px;top:46px;max-width:520px}
+.idle .brand{font:400 12px var(--serif);letter-spacing:.36em;color:var(--ink3)}
+.idle .q{margin-top:22px;font:400 20px/1.55 var(--serif);color:var(--ink2)}
+.idle .s{margin-top:12px;font:12.5px var(--sans);color:var(--ink3)}
+.whisper{position:absolute;left:56px;bottom:40px;font:12.5px var(--sans);color:var(--ink3);line-height:1.9}
+.whisper b{color:var(--ink2);font-weight:500}
+/* the object materialises where it lives */
+.card{position:absolute;width:436px;background:var(--card);border:1px solid var(--dim);
+  padding:26px 28px 24px;pointer-events:auto;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.card::before{content:"";position:absolute;left:-1px;top:26px;width:2px;height:26px;background:var(--brass)}
+.card .k{font:11.5px var(--sans);letter-spacing:.2em;color:var(--brass);text-transform:uppercase}
+.card .txt{margin-top:16px;font:400 22px/1.7 var(--serif);color:var(--ink)}
+.card .txt .hl{color:var(--brass)}
+.card .meta{margin-top:14px;font:13px/1.85 var(--sans);color:var(--ink2)}
+.card .meta i{font-style:normal;color:var(--ink3)}
+.card .hr{height:1px;background:var(--dim);margin:22px 0 16px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{display:flex;gap:16px;padding:5px 0;font:13px var(--sans);color:var(--ink2)}
+.card li span{width:64px;flex:none;font-size:11.5px;color:var(--ink3);padding-top:2px}
+.card li code{font:11.5px var(--mono);color:var(--ink2)}
+.card .act{margin-top:20px;display:inline-block;padding:8px 16px;border:1px solid rgba(201,178,122,.4);
+  color:var(--brass);font:13px var(--sans);cursor:pointer}
+.card .x{position:absolute;right:18px;top:16px;font:16px var(--mono);color:var(--ink3);cursor:pointer}
+.infl{margin-top:20px;display:flex;align-items:flex-end;gap:14px}
+.infl .a{font:300 34px/1 var(--mono);color:var(--ink);letter-spacing:-.02em}
+.infl .b{font:300 34px/1 var(--mono);color:var(--brass);letter-spacing:-.02em}
+.infl .t{flex:1;font:12px/1.65 var(--sans);color:var(--ink3);padding-bottom:4px}
+.hint{position:absolute;right:56px;top:46px;font:12px var(--sans);color:var(--ink3);text-align:right;line-height:1.9}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="ui">
+  <div class="idle">
+    <div class="brand">史鑑</div>
+    <div class="q" id="q"></div>
+    <div class="s" id="s"></div>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="whisper" id="whisper"></div>
+  <div id="mount"></div>
+</div>
+<script>
+const V=window.HISTORA_VIEW,C=V.corpus,Q=V.question||{},cd=V.cd||{},src=cd.source||{},loc=cd.location||{};
+const params=new URLSearchParams(location.search);
+const showSel=params.get('sel')!=='0';
+document.getElementById('q').textContent=Q.question||'';
+document.getElementById('s').textContent='崇禎二年 · 京師／開封 · 十份史料版本';
+document.getElementById('hint').innerHTML=showSel?'点击空白处放回':'拖动旋转 · 滚轮缩放 · 点击节点';
+document.getElementById('whisper').innerHTML=
+ `投影真值 <b>${C.graph_nodes.toLocaleString('en-US')}</b> 节点 / <b>${C.graph_edges.toLocaleString('en-US')}</b> 边 · 场上渲染权重最高的 <b>64</b> 个<br>`+
+ `时间轴已解析 <b>${C.timeline_total}</b>、未解析 <b>${C.timeline_dropped}</b> 条如实保留 · 覆盖 <b>${C.coverage_cells}</b> 格全部 VERY_LOW<br>`+
+ `假说层与影印像素暂不可用：<b>问题详情接口 500</b>、<b>/vault 无静态路由</b>`;
+/* ---- the field ---- */
+const cv=document.getElementById('cv'),dpr=2;
+cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+const CX=cv.width*0.44,CY=cv.height*0.54,RAD=Math.min(cv.width*0.31,cv.height*0.41);
+let rot=-0.62,tilt=0.30,drag=null;
+const weight=n=>(n.indep||0)*3+(n.mentions||0)*0.3+(n.claims||0)*0.006+(n.raw||0)*0.012+(n.shell===0?99:0);
+const keep=V.nodes.slice().sort((a,b)=>weight(b)-weight(a)).slice(0,64);
+const P=keep.map(n=>{const p=V.project(n);return{n:n,x:p.x,y:p.y,z:p.z};});
+const byN={};P.forEach(p=>byN[p.n.id]=p);
+const rOf=n=>n.shell===0?8:Math.max(3,Math.min(10,3+Math.sqrt(weight(n))*1.4));
+const R3=p=>{const x=p.x*Math.cos(rot)-p.z*Math.sin(rot),z=p.x*Math.sin(rot)+p.z*Math.cos(rot);
+ return{x:x*RAD,y:(p.y*Math.cos(tilt)-z*Math.sin(tilt))*RAD,z:z,d:(z+1.2)/2.4};};
+let sel=null;
+if(showSel){const hit=P.find(p=>p.n.selected)||P.find(p=>p.n.kind==='CLAIM');if(hit)sel=hit;}
+function draw(){const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ g.strokeStyle=sel?'rgba(255,255,255,.055)':'rgba(255,255,255,.055)';g.lineWidth=1;
+ [0.5,1].forEach(r=>{g.beginPath();
+  for(let a=0;a<=160;a++){const t=a/160*Math.PI*2;
+   const X=CX+Math.cos(t)*r*RAD,Y=CY+Math.sin(t)*r*RAD;a?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();});
+ [-0.55,0,0.55].forEach(lat=>{g.beginPath();
+  for(let a=0;a<=160;a++){const t=a/160*Math.PI*2,rr=Math.cos(lat);
+   const X=CX+rr*Math.cos(t)*RAD,Y=CY+(Math.sin(lat)*Math.cos(tilt)+rr*Math.sin(t)*Math.sin(tilt))*RAD;
+   a?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();});
+ if(sel){const s=R3(sel);
+  g.strokeStyle='rgba(201,178,122,.72)';g.lineWidth=1.2*dpr;
+  V.edges.filter(e=>e.from===sel.n.id||e.to===sel.n.id).forEach(e=>{
+   const o=byN[e.from===sel.n.id?e.to:e.from];if(!o)return;const q=R3(o);
+   g.beginPath();g.moveTo(s.x+CX,s.y+CY);g.lineTo(q.x+CX,q.y+CY);g.stroke();
+   g.globalAlpha=.5;g.fillStyle='#c9b27a';
+   g.beginPath();g.arc(q.x+CX,q.y+CY,rOf(o.n)*dpr*.8,0,6.284);g.fill();g.globalAlpha=1;});}
+ P.slice().sort((u,w)=>R3(u).z-R3(w).z).forEach(p=>{const q=R3(p),n=p.n,r=rOf(n)*dpr*(.75+q.d*.45);
+  const isSel=sel&&p===sel;
+  g.globalAlpha=isSel?1:(sel?0.26+q.d*0.20:0.20+q.d*0.36);
+  g.fillStyle=isSel?'#c9b27a':'#c8ced6';
+  g.beginPath();g.arc(CX+q.x,CY+q.y,r,0,6.284);g.fill();
+  if(isSel){g.globalAlpha=.22;g.strokeStyle='#c9b27a';g.lineWidth=1*dpr;
+   g.beginPath();g.arc(CX+q.x,CY+q.y,r*2.8,0,6.284);g.stroke();}
+  g.globalAlpha=1;});}
+/* ---- the object card, anchored to its own position ---- */
+function mount(){
+ const m=document.getElementById('mount');
+ if(!sel){m.innerHTML='';return;}
+ const q=R3(sel),px=(CX+q.x)/dpr,py=(CY+q.y)/dpr;
+ const left=Math.max(24,Math.min(innerWidth-460,px+22));
+ const top=Math.max(24,Math.min(innerHeight-520,py-40));
+ const rows=[['证据',(cd.evidence||[]).map(e=>e.type+' conf '+e.confidence).join(' / ')||'尚无证据行'],
+  ['版本',V.short(src.filename,30)],
+  ['位置',`${loc.block_id} · char ${loc.char_start}–${loc.char_end}`],
+  ['校验',`sha256 ${(src.sha256||'').slice(0,14)}…`]];
+ m.innerHTML=`<div class="card" style="left:${left}px;top:${top}px">
+  <div class="x">×</div>
+  <div class="k">史料主张 · 认识论第 2 级</div>
+  <div class="txt">${(V.claim.text||'').replace(/(陰兵亂)/,'<span class="hl">$1</span>')}</div>
+  <div class="meta">計六奇《明季北略》卷一<br><i>ASSERTED</i> · 置信 ${V.claim.confidence} · 谓词「${cd.claim.predicate||'未分类'}」</div>
+  <div class="hr"></div>
+  <ul>${rows.map(r=>`<li><span>${r[0]}</span><div>${r[1].length>30?`<code>${r[1]}</code>`:r[1]}</div></li>`).join('')}</ul>
+  <div class="act">定位到影印行</div>
+  <div class="infl"><span class="a">${V.infl.raw}</span>
+    <span style="color:var(--ink3);font-size:19px;padding-bottom:5px">→</span>
+    <span class="b">${V.infl.indep}</span>
+    <span class="t">原始记载条数 → 谱系去重后的独立来源簇。互抄不计为多份证据。</span></div>
+ </div>`;
+ m.querySelector('.x').onclick=()=>{sel=null;draw();mount();};
+}
+draw();mount();
+cv.addEventListener('mousedown',e=>drag=[e.clientX,e.clientY,rot,tilt]);
+addEventListener('mouseup',()=>drag=null);
+addEventListener('mousemove',e=>{if(!drag)return;
+ rot=drag[2]+(e.clientX-drag[0])*0.005;tilt=Math.max(-1.2,Math.min(1.2,drag[3]+(e.clientY-drag[1])*0.004));
+ draw();if(sel)mount();});
+</script></body></html>

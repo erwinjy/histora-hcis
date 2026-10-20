@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "dataset": "traditional_simplified",
+    "purpose": "docs/34 繁简对照，用于生成 TRADITIONAL_SIMPLIFIED 规范化候选（绝不改写原文层）。",
+    "rule_version": "traditional_simplified/1",
+    "policy": "多对一合并（髮/髮→发、麵/面→面、乾/幹/干→干）在『简→繁』方向不可逆：任何反向映射必须标 AMBIGUOUS_REVERSE，引擎只能出 CANDIDATE 且置信度下调，绝不自动接受。",
+    "honesty_note": "对照取自通行简化字总表常载字组，本构建未逐字核校官方表，故 status=CANDIDATE。表外字不映射（引擎不自造）。",
+    "verification_status": "SECONDARY_UNCOLLATED"
+  },
+  "pairs": [
+    {"traditional": "萬", "simplified": "万", "confidence": 0.95},
+    {"traditional": "與", "simplified": "与", "confidence": 0.9},
+    {"traditional": "專", "simplified": "专", "confidence": 0.9},
+    {"traditional": "業", "simplified": "业", "confidence": 0.9},
+    {"traditional": "從", "simplified": "从", "confidence": 0.9},
+    {"traditional": "倉", "simplified": "仓", "confidence": 0.9},
+    {"traditional": "們", "simplified": "们", "confidence": 0.9},
+    {"traditional": "個", "simplified": "个", "confidence": 0.9},
+    {"traditional": "動", "simplified": "动", "confidence": 0.9},
+    {"traditional": "務", "simplified": "务", "confidence": 0.9},
+    {"traditional": "區", "simplified": "区", "confidence": 0.9},
+    {"traditional": "醫", "simplified": "医", "confidence": 0.9},
+    {"traditional": "歷", "simplified": "历", "confidence": 0.85, "ambiguous_reverse": ["曆", "歷"]},
+    {"traditional": "曆", "simplified": "历", "confidence": 0.85, "ambiguous_reverse": ["曆", "歷"]},
+    {"traditional": "髮", "simplified": "发", "confidence": 0.9, "ambiguous_reverse": ["髮", "發"], "note": "頭髮之髮 與 發達之發 同簡為『发』"},
+    {"traditional": "發", "simplified": "发", "confidence": 0.9, "ambiguous_reverse": ["髮", "發"]},
+    {"traditional": "麵", "simplified": "面", "confidence": 0.9, "ambiguous_reverse": ["麵", "面"]},
+    {"traditional": "穀", "simplified": "谷", "confidence": 0.9, "ambiguous_reverse": ["穀", "谷"]},
+    {"traditional": "後", "simplified": "后", "confidence": 0.9, "ambiguous_reverse": ["後", "后"], "note": "『后』本為皇后之后，簡化后與『後』合"},
+    {"traditional": "於", "simplified": "于", "confidence": 0.85, "ambiguous_reverse": ["於", "于"]},
+    {"traditional": "乾", "simplified": "干", "confidence": 0.8, "ambiguous_reverse": ["乾", "幹", "干"]},
+    {"traditional": "幹", "simplified": "干", "confidence": 0.8, "ambiguous_reverse": ["乾", "幹", "干"]},
+    {"traditional": "臺", "simplified": "台", "confidence": 0.8, "ambiguous_reverse": ["臺", "台", "檯"]},
+    {"traditional": "鐘", "simplified": "钟", "confidence": 0.85, "ambiguous_reverse": ["鐘", "鍾"]},
+    {"traditional": "範", "simplified": "范", "confidence": 0.85},
+    {"traditional": "塗", "simplified": "涂", "confidence": 0.8},
+    {"traditional": "徵", "simplified": "征", "confidence": 0.8, "note": "姓氏/五音『徵』讀zhǐ時不簡化為『征』"},
+    {"traditional": "盛", "simplified": "盛", "identity": true, "note": "非簡化字：常用文本中的『盛』不映射，測試據此驗證引擎不會越界"},
+    {"traditional": "里", "simplified": "里", "identity": true, "note": "里程之里非里/裏合併項"},
+    {"traditional": "皇后", "simplified": "皇后", "identity": true, "multi_char": true, "note": "占位說明：本表只收單字對映，多字條目一律拒收"}
+  ],
+  "rejected_examples": [
+    {"pattern": "多字條目（如 皇后）", "reason": "單字表混入多字項會造成錯誤批量替換；引擎加載時須跳過並報警"},
+    {"pattern": "identity=true 且 traditional==simplified", "reason": "不得產生候选（原文與規範同形）"}
+  ]
+}

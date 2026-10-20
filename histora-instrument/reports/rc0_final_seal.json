@@ -1,0 +1,337 @@
+{
+ "seal": "HCIS RC0",
+ "measured_at": "2026-10-11T11:28:22+00:00",
+ "items_total": 18,
+ "items": [
+  {
+   "item": "code_lock",
+   "status": "PASS",
+   "source": "本次当场复算",
+   "detail": {
+    "errors": []
+   },
+   "expected": [
+    "PASS"
+   ]
+  },
+  {
+   "item": "bootstrap",
+   "status": "PASS",
+   "source": "本次当场复算",
+   "detail": {
+    "errors": []
+   },
+   "expected": [
+    "PASS"
+   ]
+  },
+  {
+   "item": "release_invariants",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_release_invariants.json",
+   "envelope_sha256": "26243d981d1cd337",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:44:24+00:00",
+   "newest_input": "2026-10-11T10:18:48+00:00",
+   "newest_input_file": "histora-instrument/scripts/verify_rc0_release_invariants.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:44:24+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "anti_fabrication",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_anti_fabrication.json",
+   "envelope_sha256": "2740653c49389a70",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:32:15+00:00",
+   "newest_input": "2026-10-11T10:32:15+00:00",
+   "newest_input_file": "histora-instrument/src/flows/shared/gaps.ts",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:32:15+00:00",
+   "stale_vs_measured_at": true,
+   "note": ""
+  },
+  {
+   "item": "timestamp_semantics",
+   "status": "NO_CANDIDATE",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_timestamp_semantics_scan.json",
+   "envelope_sha256": "4f139a30a8d2a816",
+   "expected": [
+    "NO_CANDIDATE"
+   ],
+   "measured_at": "2026-10-11T11:16:09+00:00",
+   "newest_input": "2026-10-11T10:32:15+00:00",
+   "newest_input_file": "histora-instrument/src/flows/shared/gaps.ts",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T11:16:09+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "evidence_trace",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_release_invariants.json",
+   "envelope_sha256": "26243d981d1cd337",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:44:24+00:00",
+   "newest_input": "2026-10-11T08:07:20+00:00",
+   "newest_input_file": "hcis/backend/hcis/storage/workspace.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:44:24+00:00",
+   "stale_vs_measured_at": false,
+   "note": "证据链由不变量第 2/3/4/5/6 项复算"
+  },
+  {
+   "item": "workspace_safety",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_workspace_safety.json",
+   "envelope_sha256": "082b544e813382ac",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:32:10+00:00",
+   "newest_input": "2026-10-11T08:07:20+00:00",
+   "newest_input_file": "hcis/backend/hcis/storage/workspace.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:32:10+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "global_state_mutation_guard",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_workspace_safety.json",
+   "envelope_sha256": "082b544e813382ac",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:32:10+00:00",
+   "newest_input": "2026-10-11T05:00:04+00:00",
+   "newest_input_file": "hcis/backend/tests/conftest.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:32:10+00:00",
+   "stale_vs_measured_at": false,
+   "note": "USER_GLOBAL_STATE_MUTATIONS 必须为 0"
+  },
+  {
+   "item": "privacy",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_privacy_gate.json",
+   "envelope_sha256": "4f730990706524ef",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": null,
+   "newest_input": "2026-10-11T08:07:20+00:00",
+   "newest_input_file": "hcis/backend/hcis/storage/workspace.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:32:15+00:00",
+   "stale_vs_measured_at": null,
+   "note": ""
+  },
+  {
+   "item": "reader_source_bytes",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_reader_gate.json",
+   "envelope_sha256": "ba716586770dff30",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:32:13+00:00",
+   "newest_input": "2026-10-11T08:07:20+00:00",
+   "newest_input_file": "hcis/backend/hcis/storage/workspace.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:32:13+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "browser_empty",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_browser_empty.json",
+   "envelope_sha256": "36bb34bda44eeecf",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:43:56.926Z",
+   "newest_input": "2026-10-11T10:32:15+00:00",
+   "newest_input_file": "histora-instrument/src/flows/shared/gaps.ts",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:43:56+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "browser_real",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_browser_real.json",
+   "envelope_sha256": "2cd982552907ea98",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:43:30.924Z",
+   "newest_input": "2026-10-11T10:32:15+00:00",
+   "newest_input_file": "histora-instrument/src/flows/shared/gaps.ts",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:43:30+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "desktop_build",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\desktop\\RC0_DESKTOP_BUILD_MANIFEST.json",
+   "envelope_sha256": "06ca0f041efaeffa",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:44:25+00:00",
+   "newest_input": "2026-10-11T10:32:15+00:00",
+   "newest_input_file": "histora-instrument/src/flows/shared/gaps.ts",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:44:31+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "desktop_launch",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_desktop_launch.json",
+   "envelope_sha256": "f497c2458f0486fe",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T10:45:05+00:00",
+   "newest_input": "2026-10-11T10:32:15+00:00",
+   "newest_input_file": "histora-instrument/src/flows/shared/gaps.ts",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T10:45:05+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "gap_consistency",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\CURRENT_GAP_STATUS.json",
+   "envelope_sha256": "9c8c9ab0db015bde",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T11:05:37+00:00",
+   "newest_input": "2026-10-11T08:27:38+00:00",
+   "newest_input_file": "histora-instrument/scripts/phase_e_gap_status.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T11:05:37+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "release_manifest_consistency",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\RC0_RELEASE_MANIFEST.json",
+   "envelope_sha256": "3183280d4b1b1d3b",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T11:28:21+00:00",
+   "newest_input": "2026-10-11T11:17:05+00:00",
+   "newest_input_file": "histora-instrument/scripts/rc0_release_manifest.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T11:28:22+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "release_docs_consistency",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_release_docs_check.json",
+   "envelope_sha256": "8557435f85a0a036",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T11:28:21+00:00",
+   "newest_input": "2026-10-11T09:11:42+00:00",
+   "newest_input_file": "histora-instrument/RELEASE_NOTES_RC0.md",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T11:28:21+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  },
+  {
+   "item": "independent_audit",
+   "status": "PASS",
+   "source": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_independent_audit.json",
+   "envelope_sha256": "17826575a4b0f92a",
+   "expected": [
+    "PASS"
+   ],
+   "measured_at": "2026-10-11T11:28:12+00:00",
+   "newest_input": "2026-10-11T10:19:04+00:00",
+   "newest_input_file": "histora-instrument/scripts/rc0_independent_audit.py",
+   "stale": false,
+   "envelope_mtime": "2026-10-11T11:28:12+00:00",
+   "stale_vs_measured_at": false,
+   "note": ""
+  }
+ ],
+ "problems": [],
+ "extra_guards": {
+  "USER_GLOBAL_STATE_MUTATIONS": 0,
+  "CLEAN_MACHINE": "NOT_MEASURED",
+  "test_suite": {
+   "verdict": "PASS",
+   "counts": {
+    "passed": 778,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "xfailed": 0,
+    "xpassed": 0
+   }
+  },
+  "rc0_blockers": [],
+  "api_contract": {
+   "failures": 0,
+   "cases": 73,
+   "warnings": 5,
+   "warning_kind": "响应里多出的键（additive，不是缺键）"
+  },
+  "browser_real_failed": 0,
+  "browser_empty_failed": 0,
+  "independent_audit": {
+   "verdict": "PASS",
+   "attacks": 17,
+   "detected": 17,
+   "not_detected": []
+  },
+  "release_manifest": "PASS",
+  "conditions": {
+   "contract_zero_fail": true,
+   "browsers_zero_fail": true,
+   "independent_audit_pass": true,
+   "release_manifest_pass": true
+  }
+ },
+ "seal_window": {
+  "pre": {
+   "files": 455,
+   "digest": "c56f9d79fea7be649e5cec7a"
+  },
+  "post": {
+   "files": 455,
+   "digest": "c56f9d79fea7be649e5cec7a"
+  },
+  "mutated_during_seal": false
+ },
+ "legacy_seal_is_history_only": true,
+ "legacy_note": "hcis/scripts/final_seal.py 的 14 项是 Phase E 前的封板形状（Tauri/nsis），只作历史；RC0 的最终封板是这一份 18 项。",
+ "status": "PASS"
+}

@@ -1,0 +1,340 @@
+{
+ "measured_at": "2026-10-11T11:05:42+00:00",
+ "origin": "http://127.0.0.1:18993",
+ "route_count": 159,
+ "transport_failures": [],
+ "facts": {
+  "GAP-E4": {
+   "gap_id": "GAP-E4",
+   "probes": [
+    {
+     "probe": "last_recalculated_at 为 null",
+     "observed": {
+      "fact_id": "2330de84-cb24-5393-a249-729d47447271",
+      "list_http": 200,
+      "list_rows": 5,
+      "detail_http": 200,
+      "emitted_last_recalculated_at": null,
+      "db_created_at": "2026-10-06 03:08:01.742964",
+      "equals_db_created_at": false,
+      "table_has_updated_at_column": false,
+      "ui_prints_recalculated_on": true
+     },
+     "verdict": "MEASURED_OK",
+     "reads_as": "诚实缺值"
+    }
+   ]
+  },
+  "GAP-E11": {
+   "gap_id": "GAP-E11",
+   "probes": [
+    {
+     "probe": "假说有无**集合路径**的 GET 列表端点（按路由清单量，不按猜测）",
+     "observed": {
+      "hypothesis_routes": {
+       "/api/research/hypotheses": [
+        "POST"
+       ],
+       "/api/research/hypotheses/{hypothesis_id}": [
+        "PATCH"
+       ],
+       "/api/research/hypotheses/{hypothesis_id}/evidence": [
+        "GET"
+       ]
+      },
+      "collection_path": "/api/research/hypotheses",
+      "collection_get_present": false
+     },
+     "verdict": "MEASURED_BAD",
+     "reads_as": "假说只能从 RQ 详情内嵌取（集合路径只有 POST；单条 evidence 有 GET 但不是列表）"
+    }
+   ]
+  },
+  "GAP-E12": {
+   "gap_id": "GAP-E12",
+   "probes": [
+    {
+     "probe": "Run 差异有无 GET 变体 + 条目级给了什么",
+     "observed": {
+      "diff_get_routes": [],
+      "detail_get_routes": [
+       "/api/research/runs/{run_id}"
+      ],
+      "runs_listed": 2,
+      "run_id": "3062f5d9-4d6c-452d-962a-cbf6f3c7513b",
+      "detail_http": 200,
+      "entry_keys": [],
+      "has_diff_payload": false
+     },
+     "verdict": "MEASURED_BAD",
+     "reads_as": "差异只有 POST；条目级只给哈希不给可比对内容"
+    }
+   ]
+  },
+  "GAP-E13": {
+   "gap_id": "GAP-E13",
+   "probes": [
+    {
+     "probe": "Golden 单次运行明细能否按 run 取回",
+     "observed": {
+      "golden_runs_get_routes": [
+       "/api/golden/runs"
+      ],
+      "http": 200,
+      "runs_returned": 2,
+      "run_record_keys": [
+       "component",
+       "decision",
+       "failed",
+       "from",
+       "hallucinated",
+       "id",
+       "pass_rate",
+       "passed",
+       "run_at",
+       "to"
+      ],
+      "query_params": [
+       "component"
+      ]
+     },
+     "verdict": "MEASURED_BAD",
+     "reads_as": "列表给得出每次运行，但逐条 case 结果不在载荷里"
+    }
+   ]
+  },
+  "GAP-E19": {
+   "gap_id": "GAP-E19",
+   "probes": [
+    {
+     "probe": "observations 的 place 过滤（样本为空 ⇒ 不下结论）",
+     "observed": {
+      "template": "/api/datasets/{source_version_id}/observations",
+      "accepted_query_params": [
+       "observation_type",
+       "page",
+       "size",
+       "source_version_id",
+       "variable"
+      ],
+      "http": [
+       200,
+       200
+      ],
+      "rows_a": 0,
+      "rows_b": 0
+     },
+     "verdict": "NOT_MEASURED",
+     "reads_as": "这一格没有可比对的真实行（空列表相等是假信号，不能用）"
+    }
+   ]
+  },
+  "GAP-E21": {
+   "gap_id": "GAP-E21",
+   "probes": [
+    {
+     "probe": "不存在的 variant group 的状态码（缺陷方向 + 有无生产调用者）",
+     "observed": {
+      "variants_list_http": 200,
+      "groups_returned": 76,
+      "known_group": "aba4d8a6-c32e-58f4-a13b-d78c85a80d50",
+      "known_http": 200,
+      "unknown_http": 200,
+      "unknown_body_keys": [
+       "distinct_types",
+       "group_id",
+       "normalized_locus",
+       "readings"
+      ],
+      "ui_caller_files": []
+     },
+     "verdict": "MEASURED_BAD",
+     "reads_as": "缺陷确在（应 404），且 RC0 UI 无生产调用者 ⇒ 不在用户路径上"
+    }
+   ]
+  },
+  "GAP-E7": {
+   "gap_id": "GAP-E7",
+   "probes": [
+    {
+     "probe": "reader 的 layers[] 是否带 created_at（用真实 SourceVersion id 量）",
+     "observed": {
+      "source_version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+      "http": 200,
+      "layers": 425,
+      "layer_keys": [
+       "confidence",
+       "content",
+       "generated_by",
+       "id",
+       "language",
+       "location_id",
+       "model_version",
+       "parent_layer_id",
+       "script",
+       "type"
+      ],
+      "has_created_at": false
+     },
+     "verdict": "MEASURED_BAD",
+     "reads_as": "层存在但缺 created_at（列已在，Level B 可补）"
+    }
+   ]
+  },
+  "GAP-E26": {
+   "gap_id": "GAP-E26",
+   "probes": [
+    {
+     "probe": "全局图快照体积与服务端 limit",
+     "observed": {
+      "http": 200,
+      "response_bytes": 47602659,
+      "nodes": 28777,
+      "edges": 64225,
+      "graph_query_params": [
+       "hops",
+       "node",
+       "research_question_id",
+       "scope"
+      ]
+     },
+     "verdict": "MEASURED_BAD",
+     "reads_as": "47602659 字节、无服务端 limit/分页参数（['hops', 'node', 'research_question_id', 'scope']）"
+    }
+   ]
+  },
+  "GAP-E15": {
+   "gap_id": "GAP-E15",
+   "probes": [
+    {
+     "probe": "地名几何缺在哪一层（先量词汇表，再下结论）",
+     "observed": {
+      "geometries_endpoint_http": 404,
+      "place_like_routes": [],
+      "entities_sampled": 200,
+      "entity_type_distribution": {
+       "PERSON": 200
+      },
+      "place_entities_by_real_vocabulary": 0,
+      "places_with_any_geometry": 0
+     },
+     "verdict": "NOT_MEASURED",
+     "reads_as": "按现有词汇表没找到地点类实体样本 ⇒ 这条不能由本次探针判定"
+    }
+   ]
+  },
+  "F-2": {
+   "gap_id": "F-2",
+   "probes": [
+    {
+     "probe": "philology 在清单里但模块不存在 ⇒ 现在真实状态与承载端点",
+     "observed": {
+      "health_routes": [
+       "/api/acquisition/health",
+       "/api/models/providers/{provider_id}/health",
+       "/api/system/modules",
+       "/health",
+       "/models/providers/{provider_id}/health"
+      ],
+      "carriers": {
+       "/api/acquisition/health": {
+        "http": 405,
+        "has_optional_routers": false,
+        "keys": [
+         "detail"
+        ]
+       },
+       "/api/models/providers/{provider_id}/health": {
+        "http": 400,
+        "has_optional_routers": false,
+        "keys": [
+         "detail"
+        ]
+       },
+       "/api/system/modules": {
+        "http": 200,
+        "has_optional_routers": true,
+        "keys": [
+         "adapters",
+         "optional_routers",
+         "pipeline_stages",
+         "storage"
+        ],
+        "optional_routers": {
+         "model_control": {
+          "mounted": true
+         },
+         "acquisition": {
+          "mounted": true
+         },
+         "philology": {
+          "mounted": false,
+          "reason": "ModuleNotFoundError: No module named 'hcis.api.routes.philology'"
+         },
+         "models": {
+          "mounted": true,
+          "aliases": [
+           "/api/models"
+          ]
+         },
+         "external": {
+          "mounted": true
+         },
+         "gates": {
+          "mounted": true
+         }
+        }
+       },
+       "/health": {
+        "http": 200,
+        "has_optional_routers": false,
+        "keys": [
+         "app_version",
+         "schema_version",
+         "status"
+        ]
+       },
+       "/models/providers/{provider_id}/health": {
+        "http": 400,
+        "has_optional_routers": false,
+        "keys": [
+         "detail"
+        ]
+       }
+      },
+      "optional_routers": {
+       "model_control": {
+        "mounted": true
+       },
+       "acquisition": {
+        "mounted": true
+       },
+       "philology": {
+        "mounted": false,
+        "reason": "ModuleNotFoundError: No module named 'hcis.api.routes.philology'"
+       },
+       "models": {
+        "mounted": true,
+        "aliases": [
+         "/api/models"
+        ]
+       },
+       "external": {
+        "mounted": true
+       },
+       "gates": {
+        "mounted": true
+       }
+      },
+      "philology_present_in_payload": {
+       "mounted": false,
+       "reason": "ModuleNotFoundError: No module named 'hcis.api.routes.philology'"
+      }
+     },
+     "verdict": "MEASURED_BAD",
+     "reads_as": "永久 DEGRADED 但**没有被吞掉**（清单里逐名报未挂载）"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "dataset": "taboo_characters_ming",
+    "purpose": "docs/34 避讳（TABOO_CHARACTER）候选规则。规范化的产出永远是 TextNormalizationCandidate，原文不动。",
+    "rule_version": "taboo_characters_ming/1",
+    "honesty_note": "本表分两层：(1) pre_ming_general —— 通行避讳常识例（钱大昕、陈垣《史讳举例》一类所讨论的通例方向），作為引擎與評審的『類型示例』；(2) ming_specific —— 明代國讳的具体条目。明代国讳条目本构建未能对《明实录》《明会典》等原始史料逐条核校，因此一律 status=CANDIDATE、confidence≤0.35、requires_expert_review=true、并且引擎必须拒绝自动接受。不得把这些条目当成已核校的学术结论。",
+    "taboo_types": ["GUO_HUI 国讳（君讳）", "JIA_HUI 家讳（私讳）", "SHENG_HUI 圣讳（孔子/始祖）"],
+    "methods": ["改字（换成同义/音近字）", "空字（缺写、留白）", "缺笔（末笔不书）", "易音（改读）", "改地名/官名以避"],
+    "direction_note": "避讳有两条方向：(a) 当时书写者避上讳而改字——今见文本已含讳改，规范化须还原为通行字并标 TABOO_CHARACTER；(b) 后人在刻书/抄写中避前代讳——同属 (a) 的机制但断代不同。引擎不预设哪种为真，二者都出候选。",
+    "verification_status": "UNVERIFIED_CANDIDATE"
+  },
+  "pre_ming_general": [
+    {"id": "TAB-QIN-ZHENG", "taboo_char": "政", "avoider": "秦始皇（嬴政）", "substitution": "端", "example": "正月 → 端月", "dynasty": "秦", "type": "GUO_HUI", "method": "改字", "source": "《史记》秦纪相关各卷所记『端』之通说；陈垣《史讳举例》论秦讳方向", "verification_status": "SECONDARY_UNCOLLATED", "confidence": 0.6, "status": "CANDIDATE"},
+    {"id": "TAB-HAN-BANG", "taboo_char": "邦", "avoider": "汉高祖（刘邦）", "substitution": "国", "example": "『邦』改『国』一类（如『万邦』作『万国』）", "dynasty": "汉", "type": "GUO_HUI", "method": "改字", "source": "两汉讳例通说（《史讳举例·汉讳》方向）", "verification_status": "SECONDARY_UNCOLLATED", "confidence": 0.55, "status": "CANDIDATE"},
+    {"id": "TAB-HAN-HENG", "taboo_char": "恒", "avoider": "汉文帝（刘恒）", "substitution": "常", "example": "恒山 → 常山；姮娥 → 嫦娥", "dynasty": "汉", "type": "GUO_HUI", "method": "改字", "source": "常山郡命名与『嫦娥』词源之通行避讳解释", "verification_status": "SECONDARY_UNCOLLATED", "confidence": 0.55, "status": "CANDIDATE"},
+    {"id": "TAB-TANG-MIN", "taboo_char": "民", "avoider": "唐太宗（李世民）", "substitution": "人", "example": "『民』作『人』（如『世民』连讳之刻本缺笔）", "dynasty": "唐", "type": "GUO_HUI", "method": "改字", "source": "唐讳通说（贞观时『民』不恒避，高宗以后渐严，须存争议）", "verification_status": "DISPUTED", "confidence": 0.45, "status": "CANDIDATE"},
+    {"id": "TAB-TANG-SHI", "taboo_char": "世", "avoider": "唐太宗（李世民）", "substitution": "代", "example": "世 → 代（如『世人』作『代人』一类）", "dynasty": "唐", "type": "GUO_HUI", "method": "改字", "source": "唐讳通说", "verification_status": "SECONDARY_UNCOLLATED", "confidence": 0.5, "status": "CANDIDATE"},
+    {"id": "TAB-SONG-XUAN", "taboo_char": "玄", "avoider": "宋圣祖（赵玄朗）", "substitution": "元／真／缺笔", "example": "玄 → 元（或作『真』、或缺笔）", "dynasty": "宋", "type": "GUO_HUI", "method": "改字/缺笔", "source": "宋讳（圣祖讳）通说", "verification_status": "SECONDARY_UNCOLLATED", "confidence": 0.5, "status": "CANDIDATE"},
+    {"id": "TAB-QING-XUAN", "taboo_char": "玄", "avoider": "清圣祖（玄烨）", "substitution": "元／形近缺笔", "example": "玄武门 → 神武门（北京故宫北门改名之通行解释）", "dynasty": "清", "type": "GUO_HUI", "method": "改字", "source": "清讳通说；本构建未核校改名上谕原文", "verification_status": "SECONDARY_UNCOLLATED", "confidence": 0.5, "status": "CANDIDATE"},
+    {"id": "TAB-KONG-QIU", "taboo_char": "丘", "avoider": "孔子（孔丘）·圣讳", "substitution": "缺笔（『丘』少末笔）／改『邱』", "example": "清代丘／邱通用之来源", "dynasty": "历代圣讳", "type": "SHENG_HUI", "method": "缺笔/改字", "source": "圣讳通说", "verification_status": "SECONDARY_UNCOLLATED", "confidence": 0.45, "status": "CANDIDATE"}
+  ],
+  "ming_specific": [
+    {"id": "TAB-MING-TAIZU-ZHANG", "taboo_char": "璋", "avoider": "明太祖（朱元璋）", "substitution": null, "example": "『璋』字回避之例（记载分散，改法不一）", "dynasty": "明", "type": "GUO_HUI", "method": "UNKNOWN", "source": "明初国讳条目：本构建未对《明实录》/《明会典》核校", "verification_status": "UNVERIFIED_CANDIDATE", "confidence": 0.2, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-MING-YUAN", "taboo_char": "元", "avoider": "明太祖（朱元璋）", "substitution": "原？", "example": "疑为以『原』代『元』之例（多数场合并不避，须存疑）", "dynasty": "明", "type": "GUO_HUI", "method": "UNKNOWN", "source": "明讳较疏之通说；本条为待核校候选", "verification_status": "UNVERIFIED_CANDIDATE", "confidence": 0.15, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-MING-XIZONG-XIAO", "taboo_char": "校", "avoider": "明熹宗（朱由校，天启）", "substitution": "缺笔／改字", "example": "天启朝文书避『校』", "dynasty": "明", "type": "GUO_HUI", "method": "缺笔", "reference_era": true, "source": "Reference Era（天启/崇祯）讳例候选；未核校", "verification_status": "UNVERIFIED_CANDIDATE", "confidence": 0.2, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-MING-SIZONG-JIAN", "taboo_char": "检", "avoider": "明思宗（朱由检，崇祯）", "substitution": "缺笔／改字", "example": "崇祯朝文书避『检』（如『检点』作缺笔）", "dynasty": "明", "type": "GUO_HUI", "method": "缺笔", "reference_era": true, "source": "Reference Era 讳例候选；本构建未对《崇祯长编》/档册核校", "verification_status": "UNVERIFIED_CANDIDATE", "confidence": 0.2, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-MING-SIZONG-YOU", "taboo_char": "由", "avoider": "明思宗（朱由检）／明熹宗（朱由校）", "substitution": null, "example": "『由』字避讳与否记载不一", "dynasty": "明", "type": "GUO_HUI", "method": "UNKNOWN", "reference_era": true, "source": "未核校候选", "verification_status": "UNVERIFIED_CANDIDATE", "confidence": 0.12, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-MING-GUANGZONG-LUO", "taboo_char": "洛", "avoider": "明光宗（朱常洛，泰昌）", "substitution": "雒？", "example": "疑有以『雒』代『洛』之例（另一说与明代无关）", "dynasty": "明", "type": "GUO_HUI", "method": "改字", "source": "未核校候选，诸说冲突", "verification_status": "DISPUTED", "confidence": 0.15, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-MING-GUANGZONG-CHANG", "taboo_char": "常", "avoider": "明光宗（朱常洛）", "substitution": null, "example": "『常』字是否回避记载不一", "dynasty": "明", "type": "GUO_HUI", "method": "UNKNOWN", "source": "未核校候选", "verification_status": "UNVERIFIED_CANDIDATE", "confidence": 0.12, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-MING-RENZONG-CHI", "taboo_char": "炽", "avoider": "明仁宗（朱高炽，洪熙）", "substitution": null, "example": "无稳定改字记载", "dynasty": "明", "type": "GUO_HUI", "method": "UNKNOWN", "source": "未核校候选", "verification_status": "UNVERIFIED_CANDIDATE", "confidence": 0.1, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-MING-XUANZONG-JI", "taboo_char": "基", "avoider": "明宣宗（朱瞻基，宣德）", "substitution": null, "example": "无稳定改字记载", "dynasty": "明", "type": "GUO_HUI", "method": "UNKNOWN", "source": "未核校候选", "verification_status": "UNVERIFIED_CANDIDATE", "confidence": 0.1, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true},
+    {"id": "TAB-HONGWU-JIAYU", "taboo_char": "（音讳示例）", "avoider": "明初忌讳词（见文字狱条目）", "substitution": null, "example": "『光』『秃』『僧』等触忌讳之说多出后人笔记，非制度化讳例", "dynasty": "明", "type": "GUO_HUI", "method": "UNKNOWN", "source": "笔记类记载，学界有争议；本条只用于提示引擎不要把传说当讳例", "verification_status": "DISPUTED", "confidence": 0.1, "status": "CANDIDATE", "requires_expert_review": true, "no_auto_accept": true}
+  ],
+  "auto_accept_policy": "NO_TABOO_ENTRY_MAY_BE_AUTO_ACCEPTED_IN_RC0；凡 requires_expert_review 者，引擎输出的 status 必须是 CANDIDATE 且 confidence < 0.5。"
+}

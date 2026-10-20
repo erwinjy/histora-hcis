@@ -1,0 +1,410 @@
+{
+ "generated_at": "2026-10-09T12:47:41+00:00",
+ "origin": "http://127.0.0.1:8765",
+ "status_vocabulary": [
+  "BLOCKED_CONTRACT",
+  "BLOCKED_EXTERNAL",
+  "DEFERRED_RC1",
+  "FIXED",
+  "NOT_IMPLEMENTED",
+  "PARTIALLY_FIXED"
+ ],
+ "probes": {
+  "questions": {
+   "http_status": 200,
+   "elapsed_sec": 0.019,
+   "top_keys": [
+    "questions"
+   ],
+   "sample": "{\"questions\": [{\"id\": \"7638daea-435e-561a-919c-012686b3b80d\", \"question\": \"崇禎二年京師戒嚴期間，後金／農民軍兵力數字在不同來源間为何不一致？\", \"status\": \"OPEN\", \"scope\": {\"time\": \"崇禎二年\", \"place\": \"京師/開封\", \"entities\": [\"袁崇焕\", \"毛文龙\"]}}]}"
+  },
+  "rq_detail": {
+   "http_status": 200,
+   "elapsed_sec": 0.023,
+   "top_keys": [
+    "coverage_summary",
+    "hypotheses",
+    "open_gaps",
+    "question",
+    "research_run_ids",
+    "scope_json",
+    "status"
+   ],
+   "sample": "{\"question\": \"崇禎二年京師戒嚴期間，後金／農民軍兵力數字在不同來源間为何不一致？\", \"status\": \"OPEN\", \"scope_json\": {\"time\": \"崇禎二年\", \"place\": \"京師/開封\", \"entities\": [\"袁崇焕\", \"毛文龙\"]}, \"hypotheses\": [{\"id\": \"4269e6b9-e038-5cc9-9563-8b68b1b4118f\", \"statement\": \"來源誇大敵軍人數以彰顯戰事嚴重性\", \"status\": \"OPEN\", \"evidence\": {\"supporting\": [\"f7395bc9-91cc-5f39-95f2-8d2b91bd05cd\", \"5a641b4a-cfbe-59ed-beb4-7326fd7adba6\"], \"contradicting\": [], \"missing\": "
+  },
+  "graph_scoped": {
+   "http_status": 200,
+   "elapsed_sec": 1.16,
+   "top_keys": [
+    "alternative_hypothesis_refs",
+    "derived_at",
+    "derived_only",
+    "edge_count",
+    "edges",
+    "hops",
+    "hypotheses_in_scope",
+    "hypothesis_count",
+    "matched",
+    "node_count",
+    "nodes",
+    "note",
+    "projection_engine",
+    "rebuild_required"
+   ],
+   "sample": "{\"scope\": \"GLOBAL\", \"nodes\": [{\"node_id\": \"claim:f7395bc9-91cc-5f39-95f2-8d2b91bd05cd\", \"label\": \"CLAIM\", \"kind\": \"CLAIM\", \"ref_id\": \"f7395bc9-91cc-5f39-95f2-8d2b91bd05cd\", \"entity_type\": null, \"evidence_refs\": [], \"status\": null, \"attributes\": {\"subject_ref\": null, \"predicate\": \"UNCLASSIFIED\", \"epistemic_status\": \"ASSERTED\", \"location\": {\"page\": null, \"sheet\": null, \"row\": null, \"column\": null, \""
+  },
+  "graph_all": {
+   "http_status": 200,
+   "elapsed_sec": 3.158,
+   "top_keys": [],
+   "sample": "{\"scope\":\"GLOBAL\",\"nodes\":[{\"node_id\":\"entity:4c405c2b-1022-5a4f-be26-51662e79e9d7\",\"label\":\"黃衣稱\",\"kind\":\"ENTITY\",\"ref_id\":\"4c405c2b-1022-5a4f-be26-51662e79e9d7\",\"entity_type\":\"PERSON\",\"evidence_refs\""
+  },
+  "entities": {
+   "http_status": 200,
+   "elapsed_sec": 0.047,
+   "top_keys": [
+    "entities",
+    "total"
+   ],
+   "sample": "{\"entities\": [{\"entity_id\": \"4c405c2b-1022-5a4f-be26-51662e79e9d7\", \"id\": \"4c405c2b-1022-5a4f-be26-51662e79e9d7\", \"entity_type\": \"PERSON\", \"type\": \"PERSON\", \"canonical_label\": \"黃衣稱\", \"label\": \"黃衣稱\", \"status\": \"CANDIDATE\", \"confidence\": 0.55, \"canonical_entity_id\": null, \"mentions\": 1, \"source_count_raw\": 1, \"source_count_independent\": 1, \"claims\": 2}, {\"entity_id\": \"252c7b13-f483-5605-9e73-edbd1e6"
+  },
+  "entity": {
+   "http_status": 200,
+   "elapsed_sec": 0.036,
+   "top_keys": [
+    "aliases",
+    "claims",
+    "entity",
+    "events",
+    "evidence",
+    "independent_clusters",
+    "mentions",
+    "merge_split_audit",
+    "provenance",
+    "source_count_independent",
+    "source_count_raw",
+    "timeline",
+    "unresolved_candidates"
+   ],
+   "sample": "{\"entity\": {\"id\": \"4c405c2b-1022-5a4f-be26-51662e79e9d7\", \"entity_id\": \"4c405c2b-1022-5a4f-be26-51662e79e9d7\", \"type\": \"PERSON\", \"entity_type\": \"PERSON\", \"label\": \"黃衣稱\", \"canonical_label\": \"黃衣稱\", \"status\": \"CANDIDATE\", \"confidence\": 0.55, \"valid_time_start\": null, \"valid_time_end\": null, \"canonical_entity_id\": null}, \"aliases\": [{\"alias_id\": \"6282bdd8-5b1b-5f8a-98c1-c74794989181\", \"id\": \"6282bdd8-"
+  },
+  "facts": {
+   "http_status": 200,
+   "elapsed_sec": 0.023,
+   "top_keys": [
+    "facts"
+   ],
+   "sample": "{\"facts\": [{\"id\": \"2330de84-cb24-5393-a249-729d47447271\", \"subject\": \"unassigned\", \"predicate\": \"UNCLASSIFIED\", \"status\": \"DISPUTED\", \"confidence\": 0.375, \"method_version\": \"facts-rc0-1\", \"raw_source_count\": 433, \"independent_cluster_count\": 1, \"hearsay_only\": false}, {\"id\": \"e4548a87-4d75-5668-9ab5-725a63465031\", \"subject\": \"黃衣稱\", \"predicate\": \"UNCLASSIFIED\", \"status\": \"DISPUTED\", \"confidence\": 0"
+  },
+  "fact": {
+   "http_status": 200,
+   "elapsed_sec": 0.364,
+   "top_keys": [
+    "alternative_explanations",
+    "banner",
+    "claims",
+    "confidence",
+    "conflict_groups",
+    "contradicting_evidence",
+    "counterevidence_refs",
+    "fact",
+    "fact_candidate_id",
+    "falsification_notes",
+    "hearsay_only",
+    "id",
+    "independent_cluster_count",
+    "independent_clusters"
+   ],
+   "sample": "{\"fact_candidate_id\": \"2330de84-cb24-5393-a249-729d47447271\", \"id\": \"2330de84-cb24-5393-a249-729d47447271\", \"statement\": \"unassigned · UNCLASSIFIED（由记录字段拼装，非原文句子）\", \"status\": \"DISPUTED\", \"confidence\": 0.375, \"method_version\": \"facts-rc0-1\", \"last_recalculated_at\": \"2026-10-06T03:08:01.742964\", \"supporting_evidence\": [{\"evidence_id\": \"a66cfb61-b32d-55f1-bb60-9b984175d8fe\", \"source_id\": \"d00092fe-32"
+  },
+  "claims": {
+   "http_status": 200,
+   "elapsed_sec": 0.027,
+   "top_keys": [
+    "banner",
+    "claims"
+   ],
+   "sample": "{\"claims\": [{\"claim_id\": \"f7395bc9-91cc-5f39-95f2-8d2b91bd05cd\", \"id\": \"f7395bc9-91cc-5f39-95f2-8d2b91bd05cd\", \"subject\": null, \"predicate\": \"UNCLASSIFIED\", \"epistemic_status\": \"ASSERTED\", \"confidence\": 0.45, \"text\": \"|section=卷一\", \"object\": {\"value\": {\"original_value\": \"一\", \"parsed_value\": 1, \"original_unit\": null, \"quantity_type\": \"UNCLASSIFIED\", \"in_flattering_context\": false}, \"object_entities"
+  },
+  "claim": {
+   "http_status": 200,
+   "elapsed_sec": 0.079,
+   "top_keys": [
+    "banner",
+    "claim",
+    "claim_id",
+    "confidence",
+    "conflicts",
+    "contradicting",
+    "criticism",
+    "edition",
+    "epistemic_status",
+    "evidence",
+    "extraction_run_id",
+    "hearsay_guard",
+    "layer_provenance",
+    "location"
+   ],
+   "sample": "{\"claim_id\": \"f7395bc9-91cc-5f39-95f2-8d2b91bd05cd\", \"text\": \"|section=卷一\", \"epistemic_status\": \"ASSERTED\", \"subject_ref\": null, \"subject_label\": null, \"predicate\": \"UNCLASSIFIED\", \"object_json\": {\"value\": {\"original_value\": \"一\", \"parsed_value\": 1, \"original_unit\": null, \"quantity_type\": \"UNCLASSIFIED\", \"in_flattering_context\": false}, \"object_entities\": [], \"place\": null, \"time_expressions\": [], "
+  },
+  "sources": {
+   "http_status": 200,
+   "elapsed_sec": 0.039,
+   "top_keys": [
+    "count",
+    "sources"
+   ],
+   "sample": "{\"sources\": [{\"source_id\": \"790ef975-c9d0-4f1d-ad51-8290daa9a9fd\", \"source_version_id\": \"e6545c5b-255e-4665-ad69-bfbd21740574\", \"title\": \"File:Harvard drs 12666360 大明英宗睿皇帝實錄 卷九十一.pdf\", \"source_type\": \"SCANNED_BOOK\", \"language\": \"lzh\", \"filename\": \"Harvard_drs_12666360_大明英宗睿皇帝實錄_卷九十一_pdf.pdf\", \"sha256\": \"23b828d46426f175cedac90fcaaca4efe7897efcd45cdfc91c6a4667ec90000a\", \"privacy_class\": \"LOCAL_PREF"
+  },
+  "reader": {
+   "http_status": 200,
+   "elapsed_sec": 0.037,
+   "top_keys": [
+    "claims",
+    "criticism",
+    "dates",
+    "genealogy",
+    "layer_types_available",
+    "layers",
+    "locations",
+    "page_image",
+    "quantities",
+    "segments",
+    "variants",
+    "version"
+   ],
+   "sample": "{\"version\": {\"id\": \"e6545c5b-255e-4665-ad69-bfbd21740574\", \"sha256\": \"23b828d46426f175cedac90fcaaca4efe7897efcd45cdfc91c6a4667ec90000a\", \"filename\": \"Harvard_drs_12666360_大明英宗睿皇帝實錄_卷九十一_pdf.pdf\", \"edition\": null, \"privacy_class\": \"LOCAL_PREFERRED\", \"license\": \"Public domain\", \"metadata\": {\"original_path\": \"D:\\\\Project\\\\历史知识库\\\\hcis\\\\corpus\\\\downloaded\\\\commons\\\\Harvard_drs_12666360_大明英宗睿皇帝實錄_卷九十一_p"
+  },
+  "evidence_missing": {
+   "http_status": 404,
+   "elapsed_sec": 0.013,
+   "top_keys": [
+    "detail"
+   ],
+   "sample": "{\"detail\": {\"code\": \"EVIDENCE_NOT_FOUND\"}}"
+  },
+  "gates": {
+   "http_status": 200,
+   "elapsed_sec": 0.118,
+   "top_keys": [
+    "counts",
+    "groups",
+    "measured_at",
+    "no_inheritance",
+    "scopes",
+    "semantics",
+    "vocabulary",
+    "workspace_id"
+   ],
+   "sample": "{\"workspace_id\": \"cdb97444-3c53-401b-9934-4585e04db843\", \"measured_at\": \"2026-10-09T12:47:40+00:00\", \"vocabulary\": [\"BLOCKED_EXTERNAL\", \"DEGRADED\", \"FAILED\", \"NOT_MEASURED\", \"SUCCEEDED\"], \"scopes\": [\"current_workspace\", \"delivery_build\"], \"groups\": {\"runtime\": [{\"gate\": \"storage_ready\", \"status\": \"SUCCEEDED\", \"group\": \"runtime\", \"source\": \"storage.runtime\", \"scope\": \"current_workspace\", \"measured_"
+  },
+  "identity": {
+   "http_status": 200,
+   "elapsed_sec": 0.406,
+   "top_keys": [
+    "consistent",
+    "distinct_values",
+    "expected",
+    "independence_note",
+    "may_claim_agreement",
+    "measured",
+    "measured_at",
+    "missing",
+    "runtime_resolution",
+    "sources",
+    "storage_state",
+    "ui_label",
+    "verdict"
+   ],
+   "sample": "{\"measured\": 2, \"expected\": 3, \"consistent\": null, \"verdict\": \"PARTIALLY_MEASURED\", \"missing\": [\"config_pointer\"], \"distinct_values\": [\"cdb97444-3c53-401b-9934-4585e04db843\"], \"sources\": [{\"key\": \"config_pointer\", \"label\": \"配置指针 app.json\", \"status\": \"NOT_MEASURED\", \"value\": null, \"display\": \"未记录\", \"reason\": \"指针文件不存在（D:\\\\Project\\\\历史知识库\\\\hcis\\\\.runtime\\\\e2_config\\\\app.json），且工作区根来自 HCIS_WORKSPACE_RO"
+  },
+  "coverage": {
+   "http_status": 200,
+   "elapsed_sec": 0.034,
+   "top_keys": [
+    "cells",
+    "rule",
+    "total"
+   ],
+   "sample": "{\"cells\": [{\"id\": \"20808aaa-f850-5d47-aac4-987ca7925db5\", \"dimensions\": {\"dimension\": \"claim\", \"bucket\": \"UNRESOLVED_TIME|UNRESOLVED_PLACE\", \"scope_key\": \"GLOBAL\", \"source_types\": [\"NARRATIVE_TEXT\"], \"evidence_families\": [\"NARRATIVE\"]}, \"source_count_raw\": 8, \"source_count_independent\": 1, \"claim_count\": 2318, \"observation_count\": 0, \"coverage_level\": \"VERY_LOW\"}, {\"id\": \"522f7f61-2410-58fe-a4f7-7"
+  },
+  "coverage_scoped_nomatch": {
+   "http_status": 200,
+   "elapsed_sec": 0.037,
+   "top_keys": [
+    "cells",
+    "rule",
+    "total"
+   ],
+   "sample": "{\"cells\": [{\"id\": \"20808aaa-f850-5d47-aac4-987ca7925db5\", \"dimensions\": {\"dimension\": \"claim\", \"bucket\": \"UNRESOLVED_TIME|UNRESOLVED_PLACE\", \"scope_key\": \"GLOBAL\", \"source_types\": [\"NARRATIVE_TEXT\"], \"evidence_families\": [\"NARRATIVE\"]}, \"source_count_raw\": 8, \"source_count_independent\": 1, \"claim_count\": 2318, \"observation_count\": 0, \"coverage_level\": \"VERY_LOW\"}, {\"id\": \"522f7f61-2410-58fe-a4f7-7"
+  },
+  "runs": {
+   "http_status": 200,
+   "elapsed_sec": 0.027,
+   "top_keys": [
+    "runs"
+   ],
+   "sample": "{\"runs\": [{\"id\": \"3062f5d9-4d6c-452d-962a-cbf6f3c7513b\", \"query\": \"崇禎二年京師戒嚴的兵力記載\", \"question_id\": \"7638daea-435e-561a-919c-012686b3b80d\", \"evidence_set_hash\": \"07cb564aec3ec017c9763695fdf2f51d1af89f385f97a3a1be673a1c57a6c753\", \"routing_policy_version\": \"NO_POLICY\", \"created_at\": \"2026-10-06T03:12:10.321731\"}, {\"id\": \"2da186d2-16fb-4ef4-bee1-fccfc18bf8b2\", \"query\": \"崇禎二年京師戒嚴的兵力記載\", \"question_id\": \""
+  },
+  "golden_runs": {
+   "http_status": 200,
+   "elapsed_sec": 0.017,
+   "top_keys": [
+    "runs"
+   ],
+   "sample": "{\"runs\": [{\"id\": \"1c996554-4c8c-51e5-9d96-61233f389405\", \"component\": \"hcis-core-rules\", \"from\": \"rules-rc0-1\", \"to\": \"rules-rc0-1-adversarial\", \"pass_rate\": 1.0, \"decision\": \"CANDIDATE_APPROVED\", \"failed\": 0, \"passed\": 7, \"hallucinated\": 0, \"run_at\": \"2026-10-06T03:12:10.356948\"}, {\"id\": \"8fd6655c-15ca-51aa-99ff-88cb63823d8d\", \"component\": \"hcis-core-rules\", \"from\": null, \"to\": \"rules-rc0-1\", \"pa"
+  },
+  "golden_cases": {
+   "http_status": 200,
+   "elapsed_sec": 0.014,
+   "top_keys": [
+    "cases",
+    "task_classes"
+   ],
+   "sample": "{\"cases\": [{\"id\": \"66f65d6e-d271-5089-9d6d-2e7a91e0bd0b\", \"task_class\": \"HEARSAY_CLASSIFICATION\", \"input\": {\"text\": \"闻贼众十万\"}, \"expected\": {\"epistemic_status\": \"REPORTED\", \"must_not_be_fact\": true, \"tolerance\": {}, \"provenance\": \"claim_epistemic_cases.json[0]\", \"adjudicated_by\": \"BUNDLE\"}, \"version\": \"1\"}, {\"id\": \"e07f0137-9f06-51c0-8bc7-c23f633d4590\", \"task_class\": \"HEARSAY_CLASSIFICATION\", \"input"
+  },
+  "acq_evidence_missing": {
+   "http_status": 404,
+   "elapsed_sec": 0.015,
+   "top_keys": [
+    "detail"
+   ],
+   "sample": "{\"detail\": {\"code\": \"JOB_NOT_FOUND\"}}"
+  },
+  "variants_missing": {
+   "http_status": 200,
+   "elapsed_sec": 0.015,
+   "top_keys": [
+    "distinct_types",
+    "group_id",
+    "normalized_locus",
+    "readings"
+   ],
+   "sample": "{\"group_id\": \"no-such-group\", \"normalized_locus\": null, \"readings\": [], \"distinct_types\": []}"
+  },
+  "coverage_calc": {
+   "http_status": 404,
+   "elapsed_sec": 0.015,
+   "top_keys": [
+    "detail"
+   ],
+   "sample": "{\"detail\": \"Not Found\"}"
+  },
+  "observations": {
+   "http_status": 200,
+   "elapsed_sec": 0.021,
+   "top_keys": [
+    "observations",
+    "page",
+    "size",
+    "total"
+   ],
+   "sample": "{\"total\": 0, \"page\": 1, \"size\": 50, \"observations\": []}"
+  },
+  "hypotheses_list": {
+   "http_status": 405,
+   "elapsed_sec": 0.026,
+   "top_keys": [
+    "detail"
+   ],
+   "sample": "{\"detail\": \"Method Not Allowed\"}"
+  },
+  "modules": {
+   "http_status": 200,
+   "elapsed_sec": 0.009,
+   "top_keys": [
+    "adapters",
+    "optional_routers",
+    "pipeline_stages",
+    "storage"
+   ],
+   "sample": "{\"optional_routers\": {\"model_control\": {\"mounted\": true}, \"acquisition\": {\"mounted\": true}, \"philology\": {\"mounted\": false, \"reason\": \"ModuleNotFoundError: No module named 'hcis.api.routes.philology'\"}, \"models\": {\"mounted\": true, \"aliases\": [\"/api/models\"]}, \"external\": {\"mounted\": true}, \"gates\": {\"mounted\": true}}, \"adapters\": {\"status\": \"UNAVAILABLE\", \"reason\": \"cannot import name 'health_all'"
+  },
+  "jobs": {
+   "http_status": 200,
+   "elapsed_sec": 0.003,
+   "top_keys": [
+    "jobs"
+   ],
+   "sample": "{\"jobs\": [{\"job_id\": \"5ad3ec3b-9916-4e86-a5ef-1ddb64adf9cb\", \"kind\": \"NARRATIVE_PIPELINE\", \"status\": \"SUCCEEDED\", \"source_version_id\": \"e6545c5b-255e-4665-ad69-bfbd21740574\", \"stage\": null, \"stages\": {}, \"progress\": 0.0, \"progress_basis\": \"0/1 stages settled\", \"created_at\": \"2026-10-08T10:37:09.976161\", \"started_at\": null, \"finished_at\": null, \"started_at_note\": \"the locked Job table records no st"
+  },
+  "audit": {
+   "http_status": 200,
+   "elapsed_sec": 0.023,
+   "top_keys": [
+    "events"
+   ],
+   "sample": "{\"events\": [{\"entry_id\": \"886ebe26-84c6-5492-a3e4-6611337d53eb\", \"at\": \"2026-10-06T03:11:54.577905\", \"actor\": \"SYSTEM\", \"action\": \"SOURCE_GENEALOGY_CANDIDATE\", \"object_ref\": \"4e56443f-e93d-5d0d-b004-296140f85949\", \"object_label\": \"4e56443f-e93d-5d0d-b004-296140f85949\", \"before\": null, \"after\": null, \"reason\": null, \"evidence_refs\": [], \"evidence_ref_ids\": [], \"details\": {\"overlap\": 0.0, \"relation_"
+  },
+  "versions": {
+   "http_status": 200,
+   "elapsed_sec": 0.028,
+   "top_keys": [
+    "app_version",
+    "schema_version",
+    "status"
+   ],
+   "sample": "{\"status\": \"ok\", \"app_version\": \"0.2.0\", \"schema_version\": \"0002\"}"
+  },
+  "content_legacy": {
+   "http_status": 404,
+   "elapsed_sec": 0.014,
+   "top_keys": [
+    "detail"
+   ],
+   "sample": "{\"detail\": \"Not Found\"}"
+  }
+ },
+ "code_facts": {
+  "level_a_locked_count": 15,
+  "level_a_paths": [
+   "backend/hcis/core/enums.py",
+   "backend/hcis/domain/models.py",
+   "backend/hcis/domain/contracts.py",
+   "backend/hcis/adapters/contracts.py",
+   "backend/hcis/model_control/contracts.py",
+   "backend/hcis/acquisition/contracts.py",
+   "backend/hcis/storage/contracts.py",
+   "backend/hcis/api/contracts.py",
+   "backend/hcis/repositories/contracts.py",
+   "backend/hcis/workers/job_state.py",
+   "backend/tests/acceptance/test_claim_fact_separation.py",
+   "backend/tests/acceptance/test_model_privacy.py",
+   "backend/tests/acceptance/test_source_genealogy_schema.py",
+   "backend/tests/acceptance/test_structured_observation.py",
+   "backend/tests/acceptance/test_architecture_freeze_objects.py"
+  ],
+  "job_class_located": [
+   true,
+   "hcis/domain/models.py:335 :: class Job(Base, TimestampMixin):"
+  ],
+  "job_has_started_at_column": [
+   false,
+   "hcis/domain/models.py 里没有 /started_at/"
+  ],
+  "hypothesis_has_type_column": [
+   false,
+   "hcis/domain/models.py 里没有 /hypothesis_type/"
+  ],
+  "static_files_mounted": [
+   false,
+   "hcis/main.py 里没有 /StaticFiles|mount\\(/"
+  ],
+  "graph_has_limit_param": [
+   true,
+   "hcis/api/routes/search.py:18 :: def search(q: str, limit: int = 50, source_version_id: str | None = None,"
+  ],
+  "coverage_uses_scope_key": [
+   true,
+   "hcis/services/coverage.py:40 :: def compute(self, *, scope_key: str = \"GLOBAL\", bucket_years: int = 20) -> dict:"
+  ]
+ },
+ "ids_used": {
+  "question": "7638daea-435e-561a-919c-012686b3b80d",
+  "entity": "4c405c2b-1022-5a4f-be26-51662e79e9d7",
+  "fact": "2330de84-cb24-5393-a249-729d47447271",
+  "claim": "f7395bc9-91cc-5f39-95f2-8d2b91bd05cd",
+  "version": "e6545c5b-255e-4665-ad69-bfbd21740574",
+  "run": "3062f5d9-4d6c-452d-962a-cbf6f3c7513b"
+ }
+}

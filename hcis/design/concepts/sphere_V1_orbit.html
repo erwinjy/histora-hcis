@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>HISTORA · V1 ORBIT 壳层轨道</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --void:#080a0d;--canvas:#0e1116;--base:#12161c;--panel:#171c24;--raised:#1d232c;--overlay:#232a34;
+  --t1:#e6eaf0;--t2:#aeb8c6;--t3:#828d9c;--t4:#66707e;
+  --support:#4fa981;--oppose:#d2685a;--disputed:#c39133;--observe:#5a93c9;--inferred:#8e86c0;--unknown:#8894a3;--gap:#c07c5b;
+  --accent:#7fb4e0;--line:#2a323d;--line2:#3a4451;--edge:#43536a;--edgeweak:#2e3a4a;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --serif:'Noto Serif CJK SC','Source Han Serif SC',SimSun,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--canvas);color:var(--t1);
+  font:13px/1.5 Inter,'Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;overflow:hidden;
+  font-variant-numeric:tabular-nums}
+.top{position:fixed;inset:0 0 auto 0;height:40px;display:flex;align-items:center;gap:10px;
+  padding:0 12px;background:linear-gradient(180deg,rgba(8,10,13,.92),rgba(8,10,13,.55));
+  border-bottom:1px solid var(--line);z-index:40;backdrop-filter:blur(6px)}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--accent)}
+.rq{color:var(--t1);font-size:12.5px;max-width:32ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:6px;height:24px;padding:0 9px;border:1px solid var(--line2);
+  border-radius:999px;font-family:var(--mono);font-size:11px;color:var(--t2);cursor:pointer;background:rgba(29,35,44,.6)}
+.pill:hover{border-color:var(--accent);color:var(--t1)}
+.pill b{color:var(--accent);font-weight:500}
+.spacer{flex:1}
+.mock{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:3px;background:#3a2e1b;color:#f0ce84}
+.dot{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--t3)}
+.dot i{width:6px;height:6px;border-radius:50%;background:var(--support);display:inline-block}
+.dot.warn i{background:var(--disputed)}
+#stage{position:fixed;inset:40px 0 26px 0;cursor:grab}
+canvas{display:block;width:100%;height:100%}
+.tools{position:fixed;left:12px;bottom:38px;display:flex;flex-direction:column;gap:6px;z-index:35}
+.tool{position:relative;width:30px;height:30px;border:1px solid var(--line2);background:rgba(23,28,36,.85);color:var(--t2);
+  border-radius:4px;font-family:var(--mono);font-size:12px;cursor:pointer;display:grid;place-items:center}
+.tool:hover{border-color:var(--accent);color:var(--t1)}
+.tool[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(36,64,94,.5)}
+.tool .tip{position:absolute;left:38px;top:6px;white-space:nowrap;font-size:11px;background:var(--raised);
+  border:1px solid var(--line2);padding:3px 7px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .12s}
+.tool:hover .tip{opacity:1}
+.legend{position:fixed;right:12px;bottom:38px;max-width:250px;font-size:11px;color:var(--t3);z-index:30;
+  background:rgba(18,22,28,.74);border:1px solid var(--line);border-radius:4px;padding:8px 10px;line-height:1.75}
+.legend b{color:var(--t2);font-weight:500;font-family:var(--mono);font-size:10px;letter-spacing:.08em;display:block;margin-bottom:3px}
+.legend s{text-decoration:none;font-family:var(--mono);color:var(--t1)}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.insp{position:fixed;top:40px;right:0;bottom:26px;width:330px;transform:translateX(100%);
+  transition:transform .28s cubic-bezier(.16,1,.3,1);background:rgba(18,22,28,.95);
+  border-left:1px solid var(--line2);z-index:38;display:flex;flex-direction:column;backdrop-filter:blur(8px)}
+.insp.on{transform:none}
+.ihead{padding:12px 14px;border-bottom:1px solid var(--line)}
+.ihead .k{font-family:var(--mono);font-size:10px;color:var(--t3);letter-spacing:.1em}
+.ihead h3{margin:3px 0 7px;font-size:15px;font-weight:500;line-height:1.4}
+.chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:3px}
+.chain{flex:1;overflow:auto;padding:2px 0}
+.step{padding:9px 14px;border-bottom:1px solid rgba(42,50,61,.55);cursor:pointer}
+.step:hover{background:rgba(35,42,52,.7)}
+.step .n{font-family:var(--mono);font-size:9.5px;color:var(--t4);margin-right:6px}
+.step .lab{font-size:10.5px;color:var(--t3)}
+.step .val{font-size:12.5px;color:var(--t1);margin-top:2px}
+.step .val em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--observe)}
+.step .val u{text-decoration:none;font-family:var(--mono);font-size:10.5px;color:var(--gap)}
+.ibar{padding:10px 14px;border-top:1px solid var(--line2);display:flex;gap:8px}
+.btn{flex:1;height:30px;border:1px solid var(--accent);background:rgba(36,64,94,.35);color:var(--accent);
+  font-family:var(--mono);font-size:11px;border-radius:3px;cursor:pointer}
+.btn:hover{background:rgba(36,64,94,.7);color:var(--t1)}
+.btn.g{border-color:var(--line2);color:var(--t3);background:none;flex:0 0 78px}
+.doc{position:fixed;inset:40px 0 26px 0;background:rgba(8,10,13,.95);z-index:36;display:none;
+  align-items:center;justify-content:center;gap:28px;padding:0 40px}
+.doc.on{display:flex}
+.doc .col{display:flex;flex-direction:column;gap:10px}
+.doc .lay{font-family:var(--mono);font-size:10px;color:var(--t3);border:1px solid var(--line2);padding:3px 7px;border-radius:2px;text-align:center}
+.doc .lay[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.doc .txt{font-family:var(--serif);font-size:22px;line-height:2.05;writing-mode:vertical-rl;
+  height:min(60vh,500px);letter-spacing:.04em;color:var(--t1)}
+.doc .txt mark{background:rgba(127,180,224,.18);color:var(--accent);padding:0 2px;border-radius:2px}
+.doc .meta{max-width:320px;font-size:11.5px;color:var(--t2);line-height:1.85}
+.doc .meta code{font-family:var(--mono);font-size:10.5px;color:var(--t3)}
+.doc .x{position:absolute;top:12px;right:16px;font-family:var(--mono);font-size:11px;color:var(--t3);cursor:pointer}
+.tp{position:fixed;top:44px;left:50%;transform:translateX(-50%);width:360px;background:var(--panel);
+  border:1px solid var(--line2);border-radius:5px;padding:11px 13px;z-index:45;display:none;
+  box-shadow:0 12px 32px rgba(0,0,0,.6)}
+.tp.on{display:block}
+.tp h4{margin:0 0 8px;font-family:var(--mono);font-size:10px;color:var(--t3);letter-spacing:.1em;font-weight:400}
+.tp .pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tp .pre button{font-family:var(--mono);font-size:11px;padding:4px 9px;border:1px solid var(--line2);
+  background:var(--raised);color:var(--t2);border-radius:3px;cursor:pointer}
+.tp .pre button:hover,.tp .pre button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.tp .note{font-size:11px;color:var(--t3);line-height:1.7;margin-top:6px}
+.foot{position:fixed;inset:auto 0 0 0;height:26px;display:flex;align-items:center;gap:12px;padding:0 12px;
+  border-top:1px solid var(--line);background:var(--void);font-family:var(--mono);font-size:10px;color:var(--t3);z-index:40}
+.foot .ok{color:var(--support)}
+.foot .w{color:var(--disputed)}
+.foot .r{margin-left:auto;color:#f0ce84}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="brand">HISTORA</span>
+  <span class="rq">为什么 1630 年代陕西农民起义迅速扩大？</span>
+  <span class="pill" id="tpill">纪年 <b id="tyear">崇祯 1628–1644</b> ▾</span>
+  <span class="pill" id="spill">壳层 <b id="tshell">全部</b> ▾</span>
+  <span class="spacer"></span>
+  <span class="dot"><i></i>后端就绪</span>
+  <span class="dot warn"><i></i>Gate I BLOCKED_EXTERNAL</span>
+  <span class="mock" title="设计占位，非 Histora 真实研究结果">MOCK 数据</span>
+</div>
+
+<div id="stage"><canvas id="cv"></canvas></div>
+
+<div class="tools">
+  <button class="tool" id="tReset">⟲<span class="tip">复位视角 · R</span></button>
+  <button class="tool" id="tDim" aria-pressed="false">◍<span class="tip">按 12 维度重排（位置语义改为维度聚类，会显式提示）</span></button>
+  <button class="tool" id="tOnly" aria-pressed="false">◉<span class="tip">隐藏空壳层，只看有证据的 4 层</span></button>
+</div>
+
+<div class="legend">
+  <b>这颗球怎么读</b>
+  <div><s>半径</s> = 认识论壳层（内→外 史料·观测·客观·社会·认知·机制·反事实）</div>
+  <div><s>大小</s> = 证据条数(log)　<s>颜色</s> = 状态　<s>形状</s> = 类别</div>
+  <div><span class="sw" style="background:var(--support)"></span>支持
+    <span class="sw" style="background:var(--disputed)"></span>争议
+    <span class="sw" style="background:var(--oppose)"></span>反证
+    <span class="sw" style="background:var(--observe)"></span>观测
+    <span class="sw" style="background:var(--inferred)"></span>推断
+    <span class="sw" style="background:var(--unknown)"></span>未计算</div>
+  <div style="margin-top:4px;color:var(--t4)">实线=已观测 · 双线=有支持 · 长划=假说 · 点线=推测<br>
+    灰虚线环 = 后端无写入者，<b style="color:var(--gap)">空着不是渲染失败</b></div>
+</div>
+
+<aside class="insp" id="insp">
+  <div class="ihead">
+    <div class="k" id="ik">NODE</div>
+    <h3 id="it">—</h3>
+    <span class="chip" id="ic">—</span>
+  </div>
+  <div class="chain" id="ichain"></div>
+  <div class="ibar">
+    <button class="btn" id="toDoc">打开底稿（1 击）</button>
+    <button class="btn g" id="closeI">收起 Esc</button>
+  </div>
+</aside>
+
+<div class="doc" id="doc">
+  <span class="x" id="docX">← 返回球体（Esc）</span>
+  <div class="col" id="docLays"></div>
+  <div class="txt" id="docTxt"></div>
+  <div class="col">
+    <div class="meta" id="docMeta"></div>
+    <div class="meta" style="color:var(--t2);border:1px dashed var(--edge);padding:8px 10px">
+      <b style="font-family:var(--mono);font-size:10px;color:var(--gap)">G-R1 · 影印层无图像出口</b><br>
+      /reader 的 page_image 返回服务器本地绝对路径，全仓无 StaticFiles 挂载 ⇒ 浏览器拿不到底稿像素。
+      这里只渲染文本层与 locator，不用假图填充。
+    </div>
+  </div>
+</div>
+
+<div class="tp" id="tp">
+  <h4>纪年范围 —— 时间改变 = 整球重算，不是只筛某一层</h4>
+  <div class="pre" id="pres"></div>
+  <div class="note">当前 <b id="tnow" style="font-family:var(--mono);color:var(--t1)">1628 — 1644</b>。
+  后端 timeline 取年正则只覆盖 10–12xx/16xx/17xx，<b style="color:var(--gap)">13–15 世纪条目整体丢弃</b>（G-T1）：
+  本球内 <b id="drop" style="font-family:var(--mono);color:var(--t1)">3</b> 条被标 unresolved_dropped，空档不等于「无事发生」。</div>
+</div>
+
+<div class="foot">
+  <span class="ok">● STORAGE READY</span>
+  <span>workspace 83223f7d…</span>
+  <span>app 0.2.0 / schema 0002</span>
+  <span>derived gen=3</span>
+  <span class="w">● Gate I BLOCKED_EXTERNAL</span>
+  <span>RC0 CONDITIONAL PASS</span>
+  <span class="r">MOCK 概念稿 · 非 Histora 真实研究结果</span>
+</div>
+
+<script>
+/* ===================== 数据：全部设计占位，仅 REAL 计数可核对 ===================== */
+const REAL={claims:2742,facts:1132,evidence:4108,linked:1366,verified:0,locations:5239,entities:3051};
+const SHELLS=[
+ {n:'源层 SOURCE',ok:true,note:'Raw 不可变 · SHA 锁定'},
+ {n:'观测层 OBSERVATION',ok:true,note:'数据而非解释'},
+ {n:'客观层 OBJECTIVE',ok:true,note:'FactCandidate 判定档'},
+ {n:'社会层 SOCIAL',ok:true,note:'关系 / 组织 / 制度'},
+ {n:'认知层 COGNITION',ok:false,note:'G-S1 · Belief/Decision/InformationSet 无写入者与端点'},
+ {n:'机制层 MECHANISM',ok:false,note:'G-C1 · CausalRelation/FeedbackLoop/Shock 无写入者与端点'},
+ {n:'反事实层',ok:false,note:'G-C1 · Scenario/AlternativeExplanation 无生产者'}];
+/* [label, shell, kind, status, mentions, clusters, year, dim] */
+const RAW=[
+ ['崇禎二年十一月己巳 虜兵入牆子嶺',0,'source','ASSERTED',38,3,1629,'时间'],
+ ['戶部奏陝西大旱 人相食',0,'source','ASSERTED',44,2,1629,'生态'],
+ ['聞賊衆十萬 號稱百萬',0,'source','RUMORED',41,1,1633,'冲突'],
+ ['或云其已死 未可知也',0,'source','UNCERTAIN',12,1,1636,'主体'],
+ ['命陝西管粮官勘實',0,'source','ASSERTED',17,2,1629,'经济'],
+ ['明季北略 卷13',0,'org','REPORTED',26,1,1644,'制度'],
+ ['崇禎長編 卷033',0,'org','REPORTED',22,2,1630,'制度'],
+ ['1638 陝西粮价上涨',1,'observation','PROBABLE',128,3,1638,'经济'],
+ ['陕西户口序列 1629–1643',1,'observation','UNKNOWN',96,2,1632,'社会'],
+ ['加派辽饷 征收额',1,'observation','ASSERTED',74,2,1630,'制度'],
+ ['驿站裁撤记录',1,'observation','PROBABLE',33,1,1629,'制度'],
+ ['1630 大疫 死亡记载',1,'observation','DISPUTED',52,2,1630,'生态'],
+ ['关中人银比价',1,'observation','UNKNOWN',18,1,1637,'经济'],
+ ['军屯粮额册',1,'observation','PROBABLE',29,1,1634,'经济'],
+ ['1637 潼关南原大战',2,'fact','DISPUTED',61,2,1637,'冲突'],
+ ['荥阳大会十三家七十二营',2,'fact','DISPUTED',48,1,1635,'冲突'],
+ ['李自成袭破潼关',2,'fact','PROBABLE',57,3,1643,'冲突'],
+ ['明廷欠饷累计',2,'fact','POSSIBLE',36,2,1639,'制度'],
+ ['三饷加派总额',2,'fact','DISPUTED',44,2,1631,'制度'],
+ ['陕西饥民从军名册',2,'fact','UNSUPPORTED',9,0,1636,'主体'],
+ ['高迎祥部活动范围',2,'fact','POSSIBLE',27,1,1635,'空间'],
+ ['流民网络 同乡/亲族',3,'social','INFERRED',35,2,1633,'社会'],
+ ['地方士绅团练',3,'social','PROBABLE',31,2,1636,'社会'],
+ ['裁驿后失业驿卒',3,'social','INFERRED',24,1,1629,'主体'],
+ ['卫所军户逃亡',3,'social','DISPUTED',28,1,1634,'制度'],
+ ['米商与粮道控制',3,'social','POSSIBLE',19,1,1638,'经济'],
+ ['县城防御工事',3,'social','PROBABLE',21,2,1640,'技术'],
+ ['巡抚人事更替',3,'social','ASSERTED',30,2,1633,'制度'],
+ ['农民军号令与旗号',3,'social','RUMORED',15,1,1635,'心智'],
+ ['黄河改道与耕地损失',1,'observation','PROBABLE',40,2,1641,'生态'],
+ ['西安府仓储实存',1,'observation','UNKNOWN',13,1,1642,'制度'],
+ ['汉南流民入川路线',3,'social','POSSIBLE',17,1,1640,'空间']];
+const NODES=RAW.map((r,i)=>({id:'N'+i,label:r[0],shell:r[1],kind:r[2],status:r[3],
+  mentions:r[4],clusters:r[5],year:r[6],dim:r[7],drop:false}));
+/* 取年失败条目（G-T1）：13–15 世纪，被后端整体丢弃 */
+[[ '1340 关中地震记载（取年失败）',1,'observation','UNKNOWN',6,0,1340,'生态'],
+ ['1430 延绥屯田册（取年失败）',0,'source','REPORTED',4,0,1430,'制度'],
+ ['1485 河套寇边条（取年失败）',2,'fact','UNKNOWN',5,0,1485,'冲突']]
+ .forEach((r,i)=>NODES.push({id:'D'+i,label:r[0],shell:r[1],kind:r[2],status:r[3],mentions:r[4],clusters:r[5],year:r[6],dim:r[7],drop:true}));
+/* 补足密度：州县 × 灾害/军务条目。全部为设计占位，不主张真实。 */
+const DIMS=['主体','客体','价值','时间','空间','制度','技术','经济','社会关系','心态','生态','冲突'];
+const CNT='蒲城 白水 澄城 郃陽 同州 華州 商州 延安 綏德 米脂 寧夏 固原 平涼 慶陽 鞏昌 臨洮 鳳翔 漢中 興安 階州'.split(' ');
+const ACT='饑 蝗 大疫 兵變 土寇 欠餉 逃戶 團練 撫剿 糧貴 雨暘 霜災 河決 雹災 大風 雪災 地震 旱'.split(' ');
+for(let i=0;i<38;i++){
+  const h1=hash('X'+i),h2=hash('Y'+i),h3=hash('Z'+i),yr=1628+Math.floor(h3*17);
+  const kind=h1<.18?'source':h1<.54?'observation':h1<.8?'fact':'social';
+  NODES.push({id:'X'+i,
+    label:CNT[Math.floor(h1*CNT.length)]+' '+ACT[Math.floor(h2*ACT.length)]+' '+yr,
+    shell:kind==='source'?0:kind==='observation'?1:kind==='fact'?2:3,
+    kind,status:['ASSERTED','PROBABLE','DISPUTED','RUMORED','UNKNOWN','INFERRED','POSSIBLE','UNSUPPORTED'][Math.floor(h2*7.9)],
+    mentions:3+Math.floor(h3*92),clusters:Math.floor(h2*3),year:yr,
+    dim:DIMS[Math.floor(h1*DIMS.length)],drop:false});}
+const E=(f,t,tier,w)=>({f:'N'+f,t:'N'+t,tier,w});
+const LINKS=[
+ E(0,7,'observed',3),E(1,7,'supported',2),E(1,10,'observed',2),E(2,14,'hypothesized',1),
+ E(3,19,'speculative',1),E(4,9,'observed',2),E(5,17,'observed',1),E(6,18,'supported',2),
+ E(7,12,'observed',3),E(7,20,'hypothesized',2),E(8,15,'supported',1),E(9,22,'observed',2),
+ E(10,23,'hypothesized',1),E(11,21,'speculative',1),E(12,25,'observed',1),E(13,26,'supported',2),
+ E(14,27,'observed',2),E(15,28,'hypothesized',1),E(16,24,'observed',3),E(17,19,'speculative',1),
+ E(18,20,'observed',2),E(21,22,'supported',1),E(23,26,'hypothesized',1),E(24,29,'observed',1),
+ E(25,27,'speculative',1),E(28,30,'observed',2),E(29,31,'supported',1),E(30,16,'observed',2)];
+NODES.filter(n=>n.id[0]==='X').forEach(n=>{const t=NODES[Math.floor(hash(n.id+'t')*32)];
+  LINKS.push({f:n.id,t:t.id,tier:hash(n.id+'k')<.5?'hypothesized':'observed',weight:Math.round(hash(n.id+'w')*2)});});
+
+/* ===================== 3D 球体渲染 ===================== */
+const cv=document.getElementById('cv'),stage=document.getElementById('stage');
+const ctx=cv.getContext('2d');
+const R0=112,RSTEP=44,FOCAL=620;
+const V={yaw:.72,pitch:.52,dist:900,vy:0,vp:0,drift:true};
+let DPR=1,W=0,H=0;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=stage.clientHeight;
+  cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';}
+addEventListener('resize',resize);resize();
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0)/4294967295;}
+function fib(i,n,seed){const k=i+seed*0.37;const phi=Math.acos(Math.max(-1,Math.min(1,1-2*(k+.5)/n)));
+  const th=Math.PI*(1+Math.sqrt(5))*(k+seed);
+  return [Math.sin(phi)*Math.cos(th),Math.cos(phi),Math.sin(phi)*Math.sin(th)];}
+/* 位置：壳层半径 × 球面均匀分布；按维度重排时改为"维度分区球面" */
+let byDim=false;
+function layout(){
+  const m=new Map();
+  if(!byDim){
+    const g={};NODES.forEach(n=>{(g[n.shell]=g[n.shell]||[]).push(n)});
+    for(const s in g)g[s].forEach((n,i)=>m.set(n.id,fib(i,g[s].length,hash(n.id)).map(v=>v*(R0+s*RSTEP))));
+  }else{
+    const dims=[...new Set(NODES.map(n=>n.dim))];const g={};
+    NODES.forEach(n=>{(g[n.dim]=g[n.dim]||[]).push(n)});
+    dims.forEach((d,di)=>{const c=fib(di,dims.length,.5);
+      const R=R0+2.6*RSTEP;const cx=c[0]*R,cy=c[1]*R,cz=c[2]*R;
+      g[d].forEach((n,i)=>{const o=fib(i,g[d].length,hash(n.id));
+        m.set(n.id,[cx+o[0]*46,cy+o[1]*46,cz+o[2]*46]);});});
+  }
+  NODES.forEach(n=>n.p=m.get(n.id)||[0,0,0]);
+}
+layout();
+function proj(p){const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);
+  const x=p[0]*cy+p[2]*sy,z0=-p[0]*sy+p[2]*cy,y=p[1]*cp-z0*sp,z=p[1]*sp+z0*cp;
+  const s=FOCAL/(V.dist-z);return {x:W/2+x*s,y:H/2+6+y*s,z,s};}
+const BAND={a:1628,b:1644};
+let FOCUS=null,HOVER=null,SHELL=null,HIDE_EMPTY=false;
+const COL={support:'#4fa981',oppose:'#d2685a',disputed:'#c39133',observe:'#5a93c9',
+  inferred:'#8e86c0',unknown:'#8894a3',accent:'#7fb4e0',line:'#2a323d',line2:'#3a4451',
+  edge:'#43536a',edgeweak:'#2e3a4a',t1:'#e6eaf0',t3:'#828d9c',gap:'#c07c5b'};
+function colOf(n){if(n.drop)return COL.gap;
+  return n.status==='ASSERTED'||n.status==='REPORTED'?COL.observe
+    :n.status==='VERIFIED'||n.status==='PROBABLE'?COL.support
+    :n.status==='DISPUTED'||n.status==='RUMORED'||n.status==='POSSIBLE'||n.status==='UNCERTAIN'?COL.disputed
+    :n.status==='UNSUPPORTED'||n.status==='DENIED'?COL.oppose
+    :n.status==='INFERRED'?COL.inferred:COL.unknown;}
+function draw(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const bg=ctx.createRadialGradient(W/2,H/2,40,W/2,H/2,Math.max(W,H)*.72);
+  bg.addColorStop(0,'#12161c');bg.addColorStop(1,'#080a0d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2+6,flat=Math.max(.12,Math.abs(Math.sin(V.pitch))*.92);
+  /* 壳层环 */
+  for(let s=0;s<7;s++){
+    if(HIDE_EMPTY&&!SHELLS[s].ok)continue;
+    const r=R0+s*RSTEP;
+    const g=ctx.createRadialGradient(cx,cy-r*.22,r*.18,cx,cy,r*1.28);
+    g.addColorStop(0,'rgba(127,180,224,.05)');g.addColorStop(1,'rgba(127,180,224,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*1.24,0,6.284);ctx.fill();
+    ctx.strokeStyle=SHELLS[s].ok?(SHELL===s?COL.accent:COL.line2):COL.edgeweak;
+    ctx.setLineDash(SHELLS[s].ok?[]:[3,5]);ctx.lineWidth=SHELL===s?1.4:1;
+    ctx.beginPath();ctx.ellipse(cx,cy,r,r*flat,0,0,6.284);ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,r,0,6.284);ctx.globalAlpha=.32;ctx.stroke();ctx.globalAlpha=1;
+    ctx.setLineDash([]);
+    if(!SHELLS[s].ok){
+      ctx.fillStyle=COL.gap;ctx.font='10px ui-monospace,Consolas,monospace';
+      ctx.fillText(SHELLS[s].n+' 未计算',cx+r*.62,cy-r*.72);
+    }
+  }
+  /* 时间环（赤道外圈） */
+  const rr=R0+7*RSTEP-8;
+  ctx.strokeStyle=COL.line;ctx.lineWidth=1;
+  ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*flat,0,0,6.284);ctx.stroke();
+  for(let y=1628;y<=1644;y+=1){
+    const a=((y-1628)/17)*6.283-Math.PI/2+V.yaw*.3;
+    const on=y>=BAND.a&&y<=BAND.b;
+    const ex=cx+Math.cos(a)*rr,ey=cy+Math.sin(a)*rr*flat;
+    ctx.strokeStyle=on?COL.accent:COL.edgeweak;ctx.lineWidth=on?2:1;
+    ctx.beginPath();ctx.moveTo(ex,ey);
+    ctx.lineTo(cx+Math.cos(a)*(rr+(on?11:6)),cy+Math.sin(a)*(rr+(on?11:6))*flat);ctx.stroke();
+    if(on&&y%4===0&&flat>.3){ctx.fillStyle=COL.t3;ctx.font='9.5px ui-monospace,Consolas,monospace';
+      ctx.fillText(String(y),ex+3,ey+12);}
+  }
+  /* 边：3D 弧采样 */
+  const byId=new Map(NODES.map(n=>[n.id,n]));
+  const DASH={observed:[],supported:[],hypothesized:[7,4],speculative:[2,3]};
+  for(const l of LINKS){
+    const A=byId.get(l.f),B=byId.get(l.t);if(!A||!B)continue;
+    const act=!FOCUS||FOCUS===l.f||FOCUS===l.t;
+    const inb=A.year>=BAND.a&&A.year<=BAND.b&&B.year>=BAND.a&&B.year<=BAND.b;
+    ctx.strokeStyle=l.tier==='observed'||l.tier==='supported'?'#2c5679':COL.edge;
+    ctx.globalAlpha=(act?.8:.09)*(inb?1:.22);
+    ctx.setLineDash(DASH[l.tier]);ctx.lineWidth=l.tier==='supported'?2:1+Math.min(1.6,l.w*.5);
+    ctx.beginPath();
+    for(let i=0;i<=16;i++){const t=i/16;
+      const p=[A.p[0]+(B.p[0]-A.p[0])*t,A.p[1]+(B.p[1]-A.p[1])*t,A.p[2]+(B.p[2]-A.p[2])*t];
+      const k=Math.sin(t*Math.PI)*.13;const pp=[p[0]*(1+k),p[1]*(1+k),p[2]*(1+k)];
+      const q=proj(pp);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}
+    ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.globalAlpha=1;ctx.lineWidth=1;
+  /* 节点：深度排序 */
+  const painted=NODES.map(n=>({n,q:proj(n.p)})).sort((a,b)=>a.q.z-b.q.z);
+  for(const it of painted){
+    const n=it.n,q=it.q;
+    const inb=n.year>=BAND.a&&n.year<=BAND.b;
+    const shk=SHELL===null||SHELL===n.shell;
+    const linked=!FOCUS||FOCUS===n.id||LINKS.some(l=>(l.f===FOCUS&&l.t===n.id)||(l.t===FOCUS&&l.f===n.id));
+    const hid=HIDE_EMPTY&&!SHELLS[n.shell].ok;
+    const dim=!inb||!shk||!linked||hid||n.drop;
+    const depth=.3+.7*((q.z+330)/660);
+    ctx.globalAlpha=dim?.1:depth;
+    const r=Math.max(2.4,(3+Math.log10(1+n.mentions)*4.4)*q.s*1.1);
+    const c=colOf(n);
+    if(n.kind==='observation'){ctx.fillStyle=c;ctx.fillRect(q.x-r*.85,q.y-r*.85,r*1.7,r*1.7);}
+    else if(n.kind==='source'){ctx.strokeStyle=c;ctx.lineWidth=1.3;
+      ctx.beginPath();ctx.moveTo(q.x,q.y-r*1.25);ctx.lineTo(q.x+r,q.y);ctx.lineTo(q.x,q.y+r*1.25);ctx.lineTo(q.x-r,q.y);ctx.closePath();ctx.stroke();}
+    else if(n.kind==='fact'){ctx.strokeStyle=c;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(q.x,q.y,r,0,6.284);ctx.stroke();
+      ctx.fillStyle=c;ctx.globalAlpha=(dim?.1:depth)*.42;ctx.beginPath();ctx.arc(q.x,q.y,r,0,6.284);ctx.fill();}
+    else if(n.kind==='org'){ctx.strokeStyle=c;ctx.lineWidth=1.2;ctx.beginPath();
+      for(let i=0;i<6;i++){const a=i*Math.PI/3;const px=q.x+Math.cos(a)*r,py=q.y+Math.sin(a)*r;
+        i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.stroke();}
+    else{ctx.strokeStyle=c;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(q.x,q.y,r,0,6.284);ctx.stroke();}
+    ctx.lineWidth=1;
+    if(FOCUS===n.id||HOVER===n.id){
+      ctx.globalAlpha=1;ctx.strokeStyle=COL.accent;ctx.lineWidth=FOCUS===n.id?1.6:1;
+      ctx.beginPath();ctx.arc(q.x,q.y,r+6,0,6.284);ctx.stroke();ctx.lineWidth=1;
+      if(FOCUS===n.id){ctx.strokeStyle='rgba(127,180,224,.35)';ctx.setLineDash([2,3]);
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([]);}
+    }
+    const front=q.z>140;
+    if(!dim&&(FOCUS===n.id||HOVER===n.id||(front&&n.mentions>90))){
+      ctx.globalAlpha=FOCUS===n.id||HOVER===n.id?1:.6;
+      ctx.font=(FOCUS===n.id||HOVER===n.id?'12px ':'11px ')+'Inter,"Noto Sans SC",system-ui,sans-serif';
+      ctx.fillStyle=FOCUS===n.id||HOVER===n.id?COL.t1:COL.t3;
+      ctx.fillText(n.label.slice(0,18),q.x+r+8,q.y+4);}
+    ctx.globalAlpha=1;
+  }
+}
+function step(){if(V.drift&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!FOCUS)V.yaw+=.0016;
+  V.yaw+=V.vy;V.pitch+=V.vp;V.vy*=.925;V.vp*=.925;V.pitch=Math.max(-1.3,Math.min(1.3,V.pitch));
+  draw();requestAnimationFrame(step);}
+requestAnimationFrame(step);
+function pick(mx,my){let best=null;
+  for(const n of NODES){const q=proj(n.p);const d=Math.hypot(q.x-mx,q.y-my);
+    const r=Math.max(10,(3+Math.log10(1+n.mentions)*4.4)*q.s*1.1+5);
+    if(d<r&&(!best||d<best.d))best={id:n.id,d};}
+  return best?best.id:null;}
+let drag=null;
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:0};V.drift=false;stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+    drag.m+=Math.abs(dx)+Math.abs(dy);V.vy=dx*.0055;V.vp=dy*.0042;return;}
+  const r=stage.getBoundingClientRect();const id=pick(e.clientX-r.left,e.clientY-r.top);
+  HOVER=id;stage.style.cursor=id?'pointer':'grab';});
+stage.addEventListener('pointerup',e=>{const m=drag?drag.m:0;drag=null;if(m>6)return;
+  const r=stage.getBoundingClientRect();select(pick(e.clientX-r.left,e.clientY-r.top));});
+stage.addEventListener('wheel',e=>{e.preventDefault();V.dist=Math.max(520,Math.min(1500,V.dist+e.deltaY*.7));},{passive:false});
+addEventListener('keydown',e=>{
+  if(e.key==='r'||e.key==='R'){V.yaw=.72;V.pitch=.52;V.dist=900;}
+  if(e.key==='Escape'){if(document.getElementById('doc').classList.contains('on'))closeDoc();else select(null);}
+  if(e.key==='['||e.key===']'){const cur=SHELL===null?0:SHELL;
+    SHELL=Math.max(0,Math.min(6,cur+(e.key===']'?1:-1)));syncShell();}});
+/* ===================== Inspector / 底稿 / 时间 ===================== */
+const CHAIN=[
+ {lab:'FactCandidate',val:()=>'F0-'+(1+Math.floor(hash(FOCUS||'x')*999))+' 条之一（共 '+REAL.facts+'）',src:'GET /api/fact_candidates/{id}'},
+ {lab:'Claim / Observation',val:()=>REAL.claims+' 条主张 · 66 条观测',src:'GET /api/claims'},
+ {lab:'Evidence',val:()=>REAL.evidence+' 条 · 其中 '+REAL.linked+' 条挂到 FactCandidate',src:'reader → evidence[]'},
+ {lab:'独立性簇',val:()=>(n=>n.clusters>0?('簇 '+n.clusters+'（独立来源 '+n.clusters+'）'):'未聚类（G-EV1）')(NODES.find(x=>x.id===FOCUS)),src:'GET /api/independence/clusters'},
+ {lab:'SourceLocation',val:()=>'p.'+(1+Math.floor(hash(FOCUS||'y')*90))+' · block 4 · char 0–24（共 '+REAL.locations+' 个定位）',src:'reader → locations'},
+ {lab:'TextualVariant',val:()=>'異文 2 组 · 分类依据=层 provenance',src:'reader → variants（组数占位）'}];
+function select(id){
+  FOCUS=id;const ins=document.getElementById('insp');
+  if(!id){ins.classList.remove('on');return;}
+  const n=NODES.find(x=>x.id===id);if(!n){ins.classList.remove('on');return;}
+  ins.classList.add('on');
+  document.getElementById('ik').textContent=SHELLS[n.shell].n+' · '+n.dim+' · '+n.kind.toUpperCase();
+  document.getElementById('it').textContent=n.label;
+  const c=document.getElementById('ic');
+  const fill=n.status==='PROBABLE'||n.status==='ASSERTED'||n.status==='REPORTED'?'#235043':
+    n.status==='INFERRED'?'#322e4a':n.status==='UNKNOWN'?'#2b333e':
+    n.status==='UNSUPPORTED'?'#562620':'#4e3a12';
+  const txt=n.status==='PROBABLE'||n.status==='ASSERTED'||n.status==='REPORTED'?'#a8e0c8':
+    n.status==='INFERRED'?'#c4bcea':n.status==='UNKNOWN'?'#c6d0dc':
+    n.status==='UNSUPPORTED'?'#f0b4a8':'#f0ce84';
+  c.style.background=fill;c.style.color=txt;
+  c.textContent=n.status+' · 证据 '+n.mentions+' 条 · 独立来源 '+n.clusters;
+  document.getElementById('ichain').innerHTML=CHAIN.map((s,i)=>
+    '<div class="step" data-i="'+i+'"><div class="lab"><span class="n">'+(i+1)+'/6</span>'+s.lab+'</div>'+
+    '<div class="val">'+s.val()+' <em>['+s.src+']</em></div></div>').join('')
+    +'<div class="step"><div class="lab"><span class="n">7/6</span>因果 / 反事实读数</div>'+
+    '<div class="val"><u>未计算 · G-C1 无写入者与端点</u> ⇒ 线型只能是推测，不画实线因果链</div></div>';
+}
+document.getElementById('ichain').addEventListener('click',e=>{
+  const s=e.target.closest('.step');if(!s)return;
+  if(+s.dataset.i>=3)openDoc();});
+document.getElementById('closeI').onclick=()=>select(null);
+const LAYS=['ORIGINAL_IMAGE','OCR','TRANSCRIPTION','NORMALIZED_TEXT','MODERN'];
+function openDoc(){
+  const n=NODES.find(x=>x.id===FOCUS);if(!n)return;
+  document.getElementById('doc').classList.add('on');
+  document.getElementById('docLays').innerHTML=LAYS.map((l,i)=>
+    '<div class="lay" aria-pressed="'+(i===2)+'">'+l+'</div>').join('');
+  document.getElementById('docTxt').innerHTML=
+    n.label.slice(0,12)+'<mark>'+n.label.slice(12,20)+'</mark>'+n.label.slice(20);
+  document.getElementById('docMeta').innerHTML=
+    '<code>sha256 23b828d4…6426</code><br>版本：明季北略 卷13 · edition —<br>'+
+    '<b style="color:var(--t1)">真伪 NOT_ASSESSED</b> · 独立簇 POSSIBLY_DEPENDS_ON<br>'+
+    '已知偏向：官修实录胜败书法受政治约束；缺原始奏折仅存删定本<br>'+
+    'OCR conf 0.9868 · 模型 ollama/qwen3:8b · parser PyMuPDF 1.28<br>'+
+    '<span style="color:var(--gap)">作业耗时 未记录（G-J1：started_at/finished_at 恒 null）</span>';
+}
+function closeDoc(){document.getElementById('doc').classList.remove('on');}
+document.getElementById('toDoc').onclick=openDoc;
+document.getElementById('docX').onclick=closeDoc;
+const PRES=[['万历',1573,1620],['泰昌—天启',1620,1628],['崇祯',1628,1644],['崇祯三—十年',1630,1638]];
+document.getElementById('pres').innerHTML=PRES.map((p,i)=>
+  '<button data-i="'+i+'" aria-pressed="'+(i===2)+'">'+p[0]+' '+p[1]+'–'+p[2]+'</button>').join('');
+document.getElementById('pres').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const p=PRES[+b.dataset.i];BAND.a=p[1];BAND.b=p[2];
+  document.getElementById('tyear').textContent=p[0]+' '+p[1]+'–'+p[2];
+  document.getElementById('tnow').textContent=p[1]+' — '+p[2];
+  document.querySelectorAll('#pres button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('tp').classList.remove('on');});
+document.getElementById('tpill').onclick=()=>document.getElementById('tp').classList.toggle('on');
+function syncShell(){document.getElementById('tshell').textContent=SHELL===null?'全部':SHELL+' '+SHELLS[SHELL].n;}
+document.getElementById('spill').onclick=()=>{SHELL=SHELL===null?0:SHELL>=6?null:SHELL+1;syncShell();};
+document.getElementById('tReset').onclick=()=>{V.yaw=.72;V.pitch=.52;V.dist=900;V.drift=true;};
+document.getElementById('tDim').onclick=e=>{byDim=!byDim;e.currentTarget.setAttribute('aria-pressed',byDim);layout();};
+document.getElementById('tOnly').onclick=e=>{HIDE_EMPTY=!HIDE_EMPTY;e.currentTarget.setAttribute('aria-pressed',HIDE_EMPTY);};
+document.getElementById('drop').textContent=NODES.filter(n=>n.drop).length;
+syncShell();
+</script>
+</body>
+</html>

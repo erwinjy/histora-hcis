@@ -1,0 +1,79 @@
+{
+ "measured_at": "2026-10-11T11:05:45+00:00",
+ "purpose": "证明文档核对器能反对：每类假话都要被按名抓出来",
+ "cases": [
+  {
+   "planted": "不变量=21/21",
+   "file": "RELEASE_NOTES_RC0.md",
+   "expect_check_substring": "不变量",
+   "caught_by": [
+    "文档里的不变量条数 == 信封读数，且只出现这一个值"
+   ],
+   "overall": "FAIL",
+   "detected": true
+  },
+  {
+   "planted": "999 个测试通过",
+   "file": "RELEASE_NOTES_RC0.md",
+   "expect_check_substring": "测试通过数",
+   "caught_by": [
+    "文档里的测试通过数 == 套件信封"
+   ],
+   "overall": "FAIL",
+   "detected": true
+  },
+  {
+   "planted": "GAP-E15 分类：UNKNOWN",
+   "file": "KNOWN_LIMITATIONS_RC0.md",
+   "expect_check_substring": "禁用处置词",
+   "caught_by": [
+    "禁用处置词没有被用作分类/状态（声明禁词表与 TEMP 变量名不算）"
+   ],
+   "overall": "FAIL",
+   "detected": true
+  },
+  {
+   "planted": "- GAP-E9 = TEMP",
+   "file": "KNOWN_LIMITATIONS_RC0.md",
+   "expect_check_substring": "禁用处置词",
+   "caught_by": [
+    "禁用处置词没有被用作分类/状态（声明禁词表与 TEMP 变量名不算）"
+   ],
+   "overall": "FAIL",
+   "detected": true
+  },
+  {
+   "planted": "CLEAN_MACHINE = PASS",
+   "file": "RELEASE_NOTES_RC0.md",
+   "expect_check_substring": "CLEAN_MACHINE",
+   "caught_by": [
+    "CLEAN_MACHINE 在文档里保持 NOT_MEASURED"
+   ],
+   "overall": "FAIL",
+   "detected": true
+  },
+  {
+   "planted": "### GAP-E28 分类：RC0_ACCEPTED_LIMITATION",
+   "file": "KNOWN_LIMITATIONS_RC0.md",
+   "expect_check_substring": "已修条目",
+   "caught_by": [
+    "KNOWN_LIMITATIONS 没有把已修条目当限制写"
+   ],
+   "overall": "FAIL",
+   "detected": true
+  },
+  {
+   "planted": "claims=999999",
+   "file": "RELEASE_NOTES_RC0.md",
+   "expect_check_substring": "语料计数",
+   "caught_by": [
+    "文档里写死的语料计数与只读复算一致"
+   ],
+   "overall": "FAIL",
+   "detected": true
+  }
+ ],
+ "undetected": [],
+ "verdict": "PASS",
+ "note": "标定不写裁决信封；裁决信封只由主流程写"
+}

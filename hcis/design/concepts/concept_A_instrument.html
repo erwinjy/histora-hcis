@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Histora · 方向 A INSTRUMENT（概念稿 · MOCK）</title>
+<style>
+/* ============ 方向 A：暗场精密仪器 ============ */
+:root{
+  --void:#080A0D; --canvas:#0E1116; --base:#12161C; --panel:#171C24; --raised:#1D232C;
+  --overlay:#232A34; --sunken:#0B0E13;
+  --t1:#E6EAF0; --t2:#AEB8C6; --t3:#828D9C; --t4:#66707E;
+  --sup:#4FA981; --opp:#D2685A; --dis:#C39133; --obs:#5A93C9; --inf:#8E86C0; --unk:#8894A3; --gap:#C07C5B;
+  --accent:#7FB4E0; --line:#2A323D; --line2:#3A4451; --sel:#24405E; --edge:#43536A;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ui:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--t1);font:13px/1.45 var(--ui);letter-spacing:.01em}
+.top{height:56px;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--base);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{font-weight:600;letter-spacing:.06em}
+.brand span{color:var(--t3);font-weight:400;font-size:11px;margin-left:6px}
+.mock{background:#3A2E1B;color:#F0CE84;padding:2px 7px;border-radius:2px;font:600 10px var(--ui);
+  border:1px solid #5b4726}
+.tabs{display:flex;gap:2px;margin-left:8px}
+.tabs button{background:transparent;border:1px solid transparent;color:var(--t2);padding:6px 12px;
+  cursor:pointer;font:12px var(--ui);border-radius:2px}
+.tabs button[aria-selected=true]{background:var(--raised);border-color:var(--line2);color:var(--t1)}
+.tabs button:hover{color:var(--t1)}
+.chips{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:11px;color:var(--t3)}
+.chip{padding:2px 8px;border:1px solid var(--line2);border-radius:2px;font-size:11px}
+.layerSw{display:flex;gap:4px}
+.layerSw b{font:400 10px/1 var(--ui);padding:3px 6px;border:1px solid var(--line2);border-radius:2px;color:var(--t3);cursor:pointer}
+.layerSw b.on{color:var(--t1);border-color:var(--accent);background:rgba(127,180,224,.09)}
+main{display:grid;grid-template-columns:1fr 420px;min-height:calc(100vh - 56px - 28px)}
+section.vp{padding:12px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.03)}
+.panel>header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.panel>header h3{margin:0;font:500 12px var(--ui);color:var(--t2);border-left:2px solid var(--accent);padding-left:8px}
+.panel>header .cnt{font:12px var(--mono);color:var(--t1)}
+.panel>header .sub{font:11px var(--ui);color:var(--t4)}
+.rq{padding:14px 16px;background:linear-gradient(180deg,var(--panel),var(--base))}
+.rq h2{margin:0 0 6px;font:600 20px/1.3 var(--ui)}
+.rq .meta{font-size:11px;color:var(--t3);display:flex;gap:12px;flex-wrap:wrap}
+.rq .meta u{text-decoration:none;font-family:var(--mono);color:var(--t2)}
+.hyp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px}
+.hc{background:var(--raised);border:1px solid var(--line2);border-radius:3px;padding:9px 10px;cursor:pointer;position:relative}
+.hc[data-sel=1]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.hc h4{margin:0 0 2px;font:600 12px var(--ui)}
+.hc .id{font:10px var(--mono);color:var(--t4)}
+.hc .rows{margin-top:7px;display:grid;gap:2px;font:11px var(--ui)}
+.hc .rows i{font-style:normal;display:flex;justify-content:space-between;color:var(--t3)}
+.hc .rows i b{font-family:var(--mono);font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums}
+.hc .fals{margin-top:6px;font:10.5px/1.4 var(--ui);color:var(--gap);border-top:1px dashed var(--line2);padding-top:5px}
+.split{display:grid;grid-template-columns:1.32fr 1fr;gap:12px;min-height:0}
+canvas.sph{display:block;width:100%;height:520px;background:var(--void);border-radius:0 0 3px 3px}
+.legend{padding:8px 12px;font:10.5px/1.7 var(--ui);color:var(--t3);border-top:1px solid var(--line)}
+.legend code{font-family:var(--mono);color:var(--t2)}
+.ledger{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.ledger>div{padding:10px;border-right:1px solid var(--line);min-height:170px}
+.ledger>div:last-child{border-right:0}
+.ledger h5{margin:0 0 8px;font:600 11px var(--ui);color:var(--t2);display:flex;gap:6px;align-items:center}
+.ledger h5 em{font-style:normal;font-family:var(--mono);color:var(--t4);font-weight:400}
+.ev{border:1px solid var(--line2);border-left-width:2px;background:var(--raised);padding:7px 8px;margin-bottom:6px;border-radius:2px}
+.ev .q{font:13px/1.5 var(--serif);color:var(--t1)}
+.ev .m{font:10px var(--mono);color:var(--t3);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+.ev[data-rel=SUPPORTS]{border-left-color:var(--sup)}
+.ev[data-rel=CONTRADICTS]{border-left-color:var(--opp)}
+.ev[data-rel=MISSING],.ev[data-rel=GAP]{border-left-color:var(--gap);border-style:dashed}
+.tag{font:10px var(--ui);padding:1px 6px;border-radius:2px;border:1px solid var(--line2);color:var(--t2)}
+.tag.sup{color:#A8E0C8;background:#235043;border-color:#2f6a58}
+.tag.opp{color:#F0B4A8;background:#562620;border-color:#7a362d}
+.tag.dis{color:#F0CE84;background:#4E3A12;border-color:#6d5119}
+.tag.unk{color:#C6D0DC;background:#2B333E}
+.tag.obs{color:#A8D2F0;background:#1E3A52}
+.tag.inf{color:#C4BCEA;background:#322E4A}
+.linked{font:10px var(--ui);color:var(--accent);margin-left:auto}
+.lv{display:flex;flex-direction:column;gap:6px}
+.lvt{display:flex;gap:2px;padding:8px 12px 0}
+.lvt button{background:none;border:1px solid transparent;color:var(--t3);font:11.5px var(--ui);padding:4px 9px;cursor:pointer;border-radius:2px}
+.lvt button[aria-selected=true]{color:var(--t1);border-color:var(--line2);background:var(--raised)}
+.lvb{padding:10px 12px}
+.tl{display:grid;gap:4px}
+.tl .row{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:8px;font-size:11px}
+.tl .yr{font-family:var(--mono);color:var(--t2)}
+.tl .bar{height:16px;background:var(--base);border:1px solid var(--line);position:relative;border-radius:2px}
+.tl .bar u{position:absolute;top:0;bottom:0;background:rgba(90,147,201,.35);border-left:1px solid var(--obs);border-right:1px solid var(--obs)}
+.tl .bar s{position:absolute;top:3px;width:8px;height:8px;border-radius:50%;background:var(--sup);text-decoration:none}
+.tl .bar s.opp{background:var(--opp)} .tl .bar s.dis{background:var(--dis)}
+.tl .lab{font-size:11px;color:var(--t3)}
+.geo{border:1px dashed var(--line2);padding:14px;background:var(--sunken);color:var(--t2);font-size:12px;border-radius:2px}
+.geo b{display:block;color:var(--gap);font-weight:600;margin-bottom:6px}
+.geo ul{margin:6px 0 0 18px;padding:0;color:var(--t3);font-size:11px}
+.cov{display:grid;grid-template-columns:96px repeat(9,1fr);gap:2px;padding:10px 12px}
+.cov span{font:10px var(--ui);color:var(--t3);display:flex;align-items:center}
+.cov i{height:15px;border-radius:1px;border:1px solid var(--line);display:block}
+.i-h{background:var(--sup)} .i-m{background:#2f6a58} .i-l{background:#4E3A12}
+.i-x{background:repeating-linear-gradient(45deg,#2A323D 0 3px,#171C24 3px 6px)}
+.i-n{background:repeating-linear-gradient(45deg,#3A2E3B 0 3px,#171C24 3px 6px)}
+.runbar{display:flex;align-items:center;gap:12px;padding:9px 12px;font:10.5px var(--mono);color:var(--t3)}
+.runbar b{color:var(--t2);font-weight:500}
+.btn{background:var(--raised);border:1px solid var(--line2);color:var(--t1);font:11px var(--ui);
+  padding:4px 10px;border-radius:2px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+/* inspector */
+aside.ins{background:var(--overlay);border-left:1px solid var(--line2);overflow:auto;position:sticky;top:56px;
+  max-height:calc(100vh - 84px)}
+aside.ins .hd{padding:10px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--overlay);z-index:2}
+aside.ins .hd .k{font:600 11px var(--ui);color:var(--t2);letter-spacing:.08em}
+aside.ins .hd .id{font:11px var(--mono);color:var(--t4)}
+.blk{padding:11px 14px;border-bottom:1px solid var(--line)}
+.blk h4{margin:0 0 7px;font:600 10.5px var(--ui);color:var(--t4);letter-spacing:.1em}
+.blk p{margin:0;font-size:12.5px;color:var(--t1);line-height:1.6}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:3px 8px;font-size:11.5px}
+.kv .k{color:var(--t3);font-family:var(--mono);font-size:10.5px}
+.kv .v{color:var(--t1);font-variant-numeric:tabular-nums}
+.chain{display:grid;gap:2px}
+.chain a{color:var(--accent);text-decoration:none;font:11px var(--mono);padding:3px 6px;border:1px solid var(--line);
+  border-radius:2px;background:var(--raised);cursor:pointer;display:flex;justify-content:space-between}
+.chain a:hover{border-color:var(--accent)}
+.chain a i{font-style:normal;color:var(--t4)}
+.orig{background:var(--sunken);border:1px solid var(--line);padding:10px;font:15px/1.85 var(--serif);color:var(--t1);
+  border-radius:2px}
+.orig mark{background:rgba(127,180,224,.18);color:#DCEEFF;border-bottom:1px solid var(--accent);padding:0 1px}
+.stale{color:var(--dis)}
+foot{display:block;padding:10px 14px;font-size:11px;color:var(--t4)}
+.status{height:28px;display:flex;align-items:center;gap:16px;padding:0 14px;background:var(--base);
+  border-top:1px solid var(--line);font:10.5px var(--mono);color:var(--t3);position:sticky;bottom:0;z-index:10}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--sup);display:inline-block;margin-right:5px}
+.dot.warn{background:var(--dis)}.dot.off{background:var(--unk)}
+[data-screen]{display:none}[data-screen].on{display:block}
+.prov{font-size:11px;color:var(--t3);padding:10px 12px;background:var(--sunken);border:1px solid var(--line)}
+.prov table{width:100%;border-collapse:collapse;font-size:11px}
+.prov td{padding:2px 6px;border-bottom:1px dotted var(--line)}
+.prov td:first-child{color:var(--t2);width:38%}
+.prov .real{color:var(--sup)} .provs .no{color:var(--gap)} .prov .no{color:var(--gap)}
+.note{font-size:11px;color:var(--t4);padding:6px 12px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">HISTORA<span>HCIS · 方向 A INSTRUMENT · 概念稿</span></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-go="ws">Research Workspace</button>
+    <button role="tab" aria-selected="false" data-go="sp">Knowledge Sphere</button>
+    <button role="tab" aria-selected="false" data-go="rd">古籍阅读器</button>
+  </div>
+  <div class="chips">
+    <span class="chip" style="color:var(--dis);border-color:#6d5119">RC0 CONDITIONAL PASS</span>
+    <span class="chip"><span class="dot"></span>后端就绪</span>
+    <div class="layerSw" id="layers">
+      <b data-l="source" class="on">源</b><b data-l="observation" class="on">观测</b>
+      <b data-l="reconstruction" class="on">重建</b><b data-l="cognition">认知·未计算</b>
+      <b data-l="relation">关系</b><b data-l="mechanism">机制·未计算</b><b data-l="counterfactual">反事实·未计算</b>
+    </div>
+    <span class="mock">MOCK 数据</span>
+  </div>
+</div>
+
+<main>
+<section class="vp">
+  <!-- ============ 屏 1 · Workspace ============ -->
+  <div data-screen="ws" class="on" style="display:flex;flex-direction:column;gap:12px">
+    <div class="panel"><div class="rq">
+      <h2>为什么 1630 年代陕西农民起义迅速扩大？ <span class="mock">问题文本 MOCK</span></h2>
+      <div class="meta">
+        <span>状态 <u>OPEN</u></span><span>时 <u>1627 — 1644</u></span>
+        <span>地 <u>陝西（区域·低置信）</u></span><span>假说 <u>5</u></span>
+        <span>上次 Run <u>2026-10-06 13:07Z</u></span>
+        <span>数据源 <u>GET /api/research/questions/{id}</u></span>
+      </div>
+    </div></div>
+
+    <div class="panel">
+      <header><h3>竞争假说 · 并置不裁判</h3><span class="sub">5 条 · 后端仅能在问题详情里取回（无假说列表端点 G-H1）</span>
+        <span class="linked" id="hypHint"></span></header>
+      <div class="hyp" id="hyp"></div>
+    </div>
+
+    <div class="split">
+      <div class="panel">
+        <header><h3>Knowledge Sphere · 全局导航器</h3><span class="sub">拖拽旋转 · 滚轮缩放 · 点击拾取 · <code>[ ]</code> 切层</span></header>
+        <canvas class="sph" id="sphere" width="880" height="520"></canvas>
+        <div class="legend">
+          深度 = 离证据的远近（壳层固定）· 方位 = 12 维度扇区 · 俯仰 = 时间（南早→北晚）<br>
+          <b>亮度 = 独立见证簇数</b>（非证据条数：互相抄录的书不会更亮）· 半径 = mention 数（log） · 缺维度/缺时间 → <code>未定位带</code>
+        </div>
+      </div>
+
+      <div class="panel">
+        <header><h3>证据账本</h3><span class="sub">缺失列不可折叠</span></header>
+        <div class="ledger" id="ledger"></div>
+      </div>
+    </div>
+
+    <div class="panel lv">
+      <div class="lvt" role="tablist">
+        <button aria-selected="true" data-v="time">时间</button>
+        <button aria-selected="false" data-v="geo">空间</button>
+        <button aria-selected="false" data-v="event">事件</button>
+        <button aria-selected="false" data-v="ent">实体</button>
+        <span class="note" style="margin-left:auto">跟随筛选：<b style="color:var(--sup)">关</b>（开启后账本会被筛，并常驻赭标 — 防自我证实）</span>
+      </div>
+      <div class="lvb" id="lvb"></div>
+    </div>
+
+    <div class="panel">
+      <header><h3>Coverage · 12 维度 × 时间带</h3><span class="sub">当前后端只落 claim/observation 两类维度（G-CV1）→ 矩阵为设计目标示意</span></header>
+      <div class="cov" id="cov"></div>
+    </div>
+
+    <div class="panel runbar">
+      <b>ResearchRun 出口</b>
+      <span>快照 10 版本 · 证据 4,108 · 主张 2,742 · 观测 66 · 模型 ollama/qwen3:8b · 规则 rules-rc0-1 · schema 0002</span>
+      <button class="btn">冻结为 Run</button><button class="btn">与上次比较（POST /api/research/runs/diff）</button>
+      <span style="color:var(--t4)">diff 目前只到哈希级（G-RR2）</span>
+    </div>
+
+    <div class="panel prov">
+      <b style="color:var(--t2)">这一屏的数据出处（诚实带）</b>
+      <table>
+        <tr><td>问题 / 假说 6 读数</td><td class="no">MOCK 占位；容器为 <code>GET /api/research/questions/{id}</code>（假说证据为裸字符串 ref，解析不到会静默空）</td></tr>
+        <tr><td>Sphere 节点与边</td><td class="real">类型取自 <code>/api/entities · /api/events · /api/claims · /api/fact_candidates · /api/datasets/{sv}/observations</code>；<span class="no">数值 MOCK</span>；视图自推的边以点线标「非记录」</td></tr>
+        <tr><td>时间带</td><td class="real"><code>GET /api/timeline?date_from&amp;date_to&amp;place</code>；<span class="no">数值 MOCK</span>；取年正则当前覆盖 10–12/16/17 世纪，13–15 世纪条目被丢弃并计入 <code>unresolved_dropped</code></td></tr>
+        <tr><td>空间面板</td><td class="no">后端无地名几何出口（place_aliases.json 31 条无经纬度，philology router 缺失；内部 gazetteer records=4 为 DEMO_SEED）→ 降级为说明，不画点（G-M1..M3）</td></tr>
+        <tr><td>Coverage 矩阵</td><td class="no">12 维度未落为 cell；<code>GET /api/coverage</code> 无匹配时回落返回全部，故不能当筛选结果用（G-CV1/CV2）</td></tr>
+        <tr><td>机制 / 认知 / 反事实层</td><td class="no">9 张预留表无写入者无读取端点 → 图层置灰，因果线型只能点线（G-C1/S1/K1）</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ 屏 2 · Sphere 全屏 ============ -->
+  <div data-screen="sp" style="flex-direction:column;gap:12px">
+    <div class="panel">
+      <header><h3>Knowledge Sphere · 全屏（拾取即广播焦点向量）</h3>
+        <span class="sub">URL：<code id="urlOut" style="font-family:var(--mono)">/ws/…?layers=source,observation,reconstruction&amp;sel=…</code></span></header>
+      <canvas class="sph" id="sphere2" width="1440" height="640" style="height:640px"></canvas>
+      <div class="legend">
+        壳层 r1=假说 r2=事件/人/地/机构/数据集/主张/观测 r3=证据/来源 · 前半球=源+观测，后半球=重建（可剥层转到前面）
+        · 环断口 = 该时间片无记录（不是"没画"）· 空壳层保留虚线轮廓
+      </div>
+    </div>
+    <div class="panel" style="padding:12px;font-size:12px;color:var(--t2)">
+      等价列表通道（WebGL/Canvas 不可用时自动切换，任何只存在于 3D 里的信息视为未实现）：
+      <div class="chain" id="sphereList" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <!-- ============ 屏 3 · Reader ============ -->
+  <div data-screen="rd" style="flex-direction:column;gap:12px">
+    <div class="panel" style="display:grid;grid-template-columns:42% 34% 24%;min-height:600px">
+      <!-- 影印 -->
+      <div style="border-right:1px solid var(--line);padding:12px;background:var(--sunken)">
+        <div style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--t3);margin-bottom:8px">
+          <span class="tag" style="color:#A8D2F0;background:#1E3A52">ORIGINAL_IMAGE</span>
+          影印（不可变）· SHA <code style="font-family:var(--mono)">23b828d4 6426</code>
+          <label style="margin-left:auto"><input type="checkbox" id="showBbox" checked> 行框</label>
+        </div>
+        <div id="facsimile" style="position:relative;height:520px;background:
+             repeating-linear-gradient(0deg,#141a22 0 26px,#12161d 26px 52px);
+             border:1px solid var(--line2);border-radius:2px"></div>
+        <div style="font-size:11px;color:var(--t4);margin-top:6px">
+          行框仅在<b>真有</b> bbox 时绘制；无版面坐标的行显示「无版面坐标」，绝不估算补齐。</div>
+      </div>
+      <!-- 校勘文本 -->
+      <div style="border-right:1px solid var(--line);padding:12px">
+        <div style="display:flex;gap:6px;font-size:11px;color:var(--t3);margin-bottom:10px;flex-wrap:wrap">
+          <span class="tag">主层</span>
+          <select id="mainLayer" style="background:var(--raised);color:var(--t1);border:1px solid var(--line2);font-size:11px;padding:2px 4px">
+            <option value="TRANSCRIPTION">TRANSCRIPTION 转录</option>
+            <option value="OCR">OCR 识别</option>
+          </select>
+          <span class="tag">叠层</span>
+          <label style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-o="NORMALIZED_TEXT" checked>规范</label>
+          <label style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-o="MODERN">今译</label>
+        </div>
+        <div id="textCol" style="font:17px/2 var(--serif);height:500px;overflow:auto"></div>
+      </div>
+      <!-- 侧注 -->
+      <div style="padding:12px">
+        <div style="font:600 10.5px var(--ui);color:var(--t4);letter-spacing:.1em;margin-bottom:8px">侧注 · 句上命中</div>
+        <div id="sideNotes"></div>
+      </div>
+    </div>
+    <div class="panel" style="padding:12px;font-size:12px;color:var(--t2)">
+      层身份永远分行显示，不合并：<span class="tag obs">OCR 层</span>=识别结果（置信 0.9868）·
+      <span class="tag unk">TRANSCRIPTION</span>=人工转录 · <span class="tag inf">NORMALIZED_TEXT</span>=规范派生（<b>不可作证据引用</b>）·
+      <span class="tag inf">MODERN</span>=今译（派生）。异文类别由<b>层 provenance</b> 判定，形近字只降置信度不改类别。
+    </div>
+  </div>
+</section>
+
+  <!-- ============ Inspector（常驻右栏，A 方向的证据链机制） ============ -->
+  <aside class="ins" id="inspector"></aside>
+</main>
+
+<div class="status">
+  <span><span class="dot"></span>STORAGE READY</span>
+  <span>workspace_id 83223f7d…</span><span>app 0.2.0 / schema 0002</span>
+  <span>作业 0 running</span><span>derived gen=3</span>
+  <span style="color:var(--dis)"><span class="dot warn"></span>Gate I BLOCKED_EXTERNAL</span>
+  <span style="margin-left:auto;color:var(--gap)">MOCK 概念稿 · 非 Histora 真实研究结果</span>
+</div>
+
+<script>
+/* ---------------- MOCK 数据（全部占位） ---------------- */
+const HYPS=[
+ {id:'H1',t:'气候冲击说',sup:7,opp:2,miss:3,ind:2,cov:'LOW',fals:'若 1637–38 关中粮价序列与邻省同期无异动，则本说不成立',rows:[['支持证据',7],['反证',2],['缺失',3],['独立来源',2],['覆盖','LOW']]},
+ {id:'H2',t:'财政危机说',sup:5,opp:1,miss:5,ind:1,cov:'VERY_LOW',fals:'若加派银与起义速率在府级面板上无关联',rows:[['支持证据',5],['反证',1],['缺失',5],['独立来源',1],['覆盖','V.LOW']]},
+ {id:'H3',t:'白银流动说',sup:2,opp:0,miss:9,ind:1,cov:'UNKNOWN',fals:'若东南米银比价与西北缺饷记录不同步',rows:[['支持证据',2],['反证',0],['缺失',9],['独立来源',1],['覆盖','未计算']]},
+ {id:'H4',t:'军事压力说',sup:6,opp:3,miss:2,ind:3,cov:'MEDIUM',fals:'若兵备调遣记录与乱起时点无先后关系',rows:[['支持证据',6],['反证',3],['缺失',2],['独立来源',3],['覆盖','MED']]},
+ {id:'H5',t:'地方治理衰退说',sup:4,opp:4,miss:4,ind:2,cov:'LOW',fals:'若州县缺官/盗案记录与服役人口不相关',rows:[['支持证据',4],['反证',4],['缺失',4],['独立来源',2],['覆盖','LOW']]},
+];
+const KIND={event:'#C39133',claim:'#8E86C0',observation:'#5A93C9',evidence:'#4FA981',person:'#AEB8C6',place:'#AEB8C6',dataset:'#5A93C9',source:'#828D9C',hypothesis:'#E6EAF0'};
+const NODES=[
+ {id:'RQ',label:'RQ-01 起义扩大',shell:0,dim:0,year:1630,kind:'hypothesis',cl:0,men:0},
+ ...HYPS.map((h,i)=>({id:h.id,label:h.t,shell:1,dim:[3,5,6,10,8][i],year:1630+i,kind:'hypothesis',cl:i%3+1,men:i+2})),
+ {id:'EV-1638-Grain',label:'1638 陕西粮价上涨',shell:2,dim:6,year:1638,kind:'event',cl:2,men:9},
+ {id:'EV-Drought',label:'連年大旱（崇禎末年）',shell:2,dim:2,year:1636,kind:'event',cl:3,men:14},
+ {id:'EV-Walls',label:'牆子嶺失守 · 京師戒嚴',shell:2,dim:10,year:1629,kind:'event',cl:2,men:6},
+ {id:'EV-Famine',label:'人相食',shell:2,dim:1,year:1637,kind:'event',cl:1,men:5},
+ {id:'EN-Mao',label:'毛文龍',shell:2,dim:10,year:1629,kind:'person',cl:2,men:4},
+ {id:'EN-Yuan',label:'袁崇焕',shell:2,dim:10,year:1630,kind:'person',cl:2,men:7},
+ {id:'PL-Shaanxi',label:'陝西',shell:2,dim:4,year:0,kind:'place',cl:1,men:11},
+ {id:'CL-10w',label:'「聞賊衆十萬」',shell:2,dim:11,year:1633,kind:'claim',cl:1,men:3},
+ {id:'CL-Shou',label:'「殺一饑民充兵額」',shell:2,dim:8,year:1635,kind:'claim',cl:2,men:2},
+ {id:'OB-Price',label:'米價銀二兩/斗',shell:2,dim:6,year:1635,kind:'observation',cl:1,men:2},
+ {id:'OB-Pop',label:'WDI 戶口序列（占位）',shell:2,dim:1,year:1636,kind:'dataset',cl:1,men:3},
+ {id:'FD-1',label:'FactCandidate 起義速率',shell:2,dim:11,year:1634,kind:'claim',cl:3,men:8},
+ {id:'EV-w1',label:'崇禎長編 卷033',shell:3,dim:6,year:1638,kind:'source',cl:2,men:4},
+ {id:'EV-w2',label:'明季北略 卷13',shell:3,dim:6,year:1638,kind:'source',cl:1,men:3},
+ {id:'EV-w3',label:'國榷 卷104',shell:3,dim:6,year:1638,kind:'source',cl:1,men:3},
+ {id:'EV-w4',label:'明史 四庫本 卷077',shell:3,dim:1,year:1636,kind:'source',cl:1,men:2},
+ {id:'EV-csv',label:'明代倉糧田土表 行2',shell:3,dim:6,year:1635,kind:'evidence',cl:1,men:1},
+ {id:'EV-rec',label:'明英宗實錄 扫描 p.3',shell:3,dim:0,year:1630,kind:'source',cl:1,men:1},
+];
+const EDGES=[
+ ['H1','EV-1638-Grain','supports','solid'],['H1','EV-Drought','supports','solid'],['H4','EV-Walls','supports','double'],
+ ['H2','CL-Shou','supports','solid'],['H5','CL-Shou','contradicts','dash'],['H1','CL-10w','mentions','dot'],
+ ['EV-1638-Grain','OB-Price','observes','solid'],['EV-1638-Grain','PL-Shaanxi','located_in','dash'],
+ ['EV-w2','EV-w3','depends_on','dot'],['EV-Drought','EV-Famine','causes','dot'],['FD-1','EV-w1','evidence','solid'],
+];
+const EV={SUPPORTS:[
+ {q:'崇禎二年十一月己巳，虜騎抵京畿，戒嚴。',src:'崇禎長編 卷001',ed:'四庫本',loc:'p.1 · block 3 · char 0–21',layer:'TRANSCRIPTION',rel:'SUPPORTS',cl:'簇 A',conf:0.62},
+ {q:'崇禎二年十一月己巳，虜兵入牆子嶺，京師戒嚴。',src:'明季北略 卷01',ed:'—',loc:'p.2 · block 1 · char 12–40',layer:'TRANSCRIPTION',rel:'SUPPORTS',cl:'簇 B',conf:0.58},
+ {q:'戶部奏陝西大旱，人相食，斗米銀二兩。',src:'明季北略 卷13',ed:'—',loc:'p.7 · block 4 · char 0–24',layer:'OCR 0.9868',rel:'SUPPORTS',cl:'簇 A',conf:0.71}],
+ CONTRADICTS:[
+ {q:'賊衆三萬，實則不足二萬，圍開封。',src:'崇禎長編 卷033',ed:'—',loc:'p.4 · block 2 · char 33–51',layer:'TRANSCRIPTION',rel:'CONTRADICTS',cl:'簇 C',conf:0.44}],
+ MISSING:[
+ {q:'〔无观测〕1637–1638 关中米银序列缺 2 年',src:'—',loc:'—',layer:'—',rel:'MISSING',cl:'—',conf:0},
+ {q:'〔无独立见证〕H3 白银流动仅 1 簇，且为转述',src:'—',loc:'—',layer:'—',rel:'GAP',cl:'—',conf:0}]};
+
+/* ---------------- 渲染：假说带 ---------------- */
+const state={sel:'EV-1638-Grain',layers:new Set(['source','observation','reconstruction']),view:'time',hyp:null};
+function tagFor(v){const m={LOW:'dis',VERY_LOW:'dis',UNKNOWN:'unk',MED:'sup',HIGH:'sup'};return m[v]||'unk'}
+function renderHyp(){
+  document.getElementById('hyp').innerHTML=HYPS.map(h=>`
+   <div class="hc" data-h="${h.id}" data-sel="${state.hyp===h.id?1:0}">
+     <h4>${h.t}</h4><div class="id">${h.id} · MOCK</div>
+     <div class="rows">${h.rows.map(r=>`<i><span>${r[0]}</span><b>${r[1]}</b></i>`).join('')}</div>
+     <div class="fals">证伪条件：${h.fals}</div></div>`).join('');
+  document.querySelectorAll('.hc').forEach(el=>el.onclick=()=>{state.hyp=state.hyp===el.dataset.h?null:el.dataset.h;renderHyp();
+    document.getElementById('hypHint').textContent=state.hyp?`已选中 ${state.hyp}（账本未被筛 · 跟随筛选默认关）`:'';
+    const e=document.querySelector(`.hc[data-h="${state.hyp}"]`); if(e)e.scrollIntoView({block:'nearest'})});
+}
+/* ---------------- 渲染：账本 ---------------- */
+function renderLedger(){
+  const c=(k)=>EV[k].map(e=>`<div class="ev" data-rel="${e.rel}">
+     <div class="q">${e.q}</div><div class="m"><span>${e.src}</span><span>${e.loc}</span>
+     <span>${e.layer}</span><span class="tag ${e.rel==='SUPPORTS'?'sup':e.rel==='CONTRADICTS'?'opp':'unk'}">${e.cl}</span>
+     <span>${e.conf?('conf '+e.conf.toFixed(2)):''}</span></div></div>`).join('')||'<div class="tag unk">无记录</div>';
+  document.getElementById('ledger').innerHTML=
+   `<div><h5>支持 <em>${EV.SUPPORTS.length}</em></h5>${c('SUPPORTS')}</div>
+    <div><h5>反证 <em>${EV.CONTRADICTS.length}</em></h5>${c('CONTRADICTS')}</div>
+    <div><h5>缺失 <em>${EV.MISSING.length}</em></h5>${c('MISSING')}</div>`;
+}
+/* ---------------- 渲染：联动视图带 ---------------- */
+const TL=[{y:1627,t:'崇祯即位',k:'dis'},{y:1629,t:'牆子嶺 · 京師戒嚴',k:'sup'},{y:1630,t:'',k:''},
+ {y:1633,t:'「聞賊衆十萬」出现于记载',k:'dis'},{y:1635,t:'斗米銀二兩（观测）',k:'sup'},{y:1636,t:'大旱连年',k:'sup'},
+ {y:1637,t:'人相食',k:'opp'},{y:1638,t:'粮价上涨 · 当前焦点',k:'sup'},{y:1641,t:'',k:''},{y:1644,t:'明亡（区间终点）',k:'dis'}];
+function renderLV(){
+  const box=document.getElementById('lvb');
+  if(state.view==='time'){
+    box.innerHTML='<div class="tl">'+TL.map(r=>`<div class="row"><span class="yr">${r.y}</span>
+      <span class="bar">${r.t?`<s class="${r.k}" title="${r.t}"></s>`:''}<span class="lab" style="position:absolute;left:14px;top:1px">${r.t||''}</span></span></div>`).join('')
+      +'<div class="note">被丢弃：unresolved_dropped = <b style="color:var(--gap)">3</b> 条（取年正则当前覆盖 10–12/16/17 世纪，13–15 世纪取不出）· 空档 ≠ 无事发生</div></div>';
+  } else if(state.view==='geo'){
+    box.innerHTML=`<div class="geo"><b>空间视图降级：后端无地名几何 HTTP 出口（G-M1 / G-M2 / G-M3）</b>
+      陝西在当前史料里只是<b>文字表述</b>（「陝西」「關中」「陝西大旱」），没有可用的 geometry_source / valid_from / valid_to / confidence。
+      <ul><li>place_aliases.json：31 条别名，<b>无经纬度字段</b>，且唯一消费者 philology router 文件不存在 → 无 HTTP 出口</li>
+      <li>内部 gazetteer 实测 records=4 / DEMO_SEED_ONLY（无出处演示行）</li>
+      <li>WHG / CHGIS / T-Res：RESOURCES_MISSING（上游源码未克隆、TLS 不通）</li></ul>
+      因此本视图<b>不画任何点位</b>；替代视图：<button class="btn">按「地名词 + 时间带」列表</button>（文字志模式）</div>`;
+  } else if(state.view==='event'){
+    box.innerHTML='<div class="chain">'+NODES.filter(n=>n.kind==='event').map(n=>`<a data-j="${n.id}">${n.label}<i>${n.cl} 簇 · ${n.men} 提及 · MOCK</i></a>`).join('')+'</div>';
+  } else {
+    box.innerHTML='<div class="chain">'+NODES.filter(n=>['person','place','dataset'].includes(n.kind)).map(n=>`<a data-j="${n.id}">${n.label}<i>${n.kind} · ${n.men} mentions · MOCK</i></a>`).join('')+'</div>';
+  }
+  box.querySelectorAll('a[data-j]').forEach(a=>a.onclick=()=>{select(a.dataset.j)});
+}
+document.querySelectorAll('.lvt button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.lvt button').forEach(x=>x.setAttribute('aria-selected','false'));
+  b.setAttribute('aria-selected','true'); state.view=b.dataset.v; renderLV();});
+/* ---------------- 渲染：Coverage ---------------- */
+const DIMS=['人口','环境','资源','技术','设施','经济','分配','制度','组织','信息','文化正当性','军事'];
+function cellClass(i,j){const v=(i*3+j*7)%11;return v<2?'i-h':v<4?'i-m':v<6?'i-l':v<8?'i-x':'i-n'}
+function renderCov(){
+  const yrs=['1620','27','30','33','36','38','40','42','44'];
+  let html='<span></span>'+yrs.map(y=>`<span style="justify-content:center;font-family:var(--mono)">${y}</span>`).join('');
+  DIMS.forEach((d,i)=>{html+=`<span>${d}</span>`+yrs.map((_,j)=>`<i class="${cellClass(i,j)}" title="${d} · ${yrs[j]} · 点击→CoverageCell / 生成 SourceGap"></i>`).join('')});
+  html+='<span style="grid-column:1/-1;margin-top:6px;color:var(--t4)">实心=≥2 独立簇 · 深=1 簇（单源，不可称多源支持） · 赭=并存异说 · 斜纹(深)=确无记录 · 斜纹(紫)=未计算 ≠ 无记录</span>';
+  document.getElementById('cov').innerHTML=html;
+}
+/* ---------------- Inspector ---------------- */
+function inspectorFor(id){
+  const n=NODES.find(x=>x.id===id)||NODES[0];
+  const ev=EV.SUPPORTS[0];
+  return `<div class="hd"><div class="k">${n.kind.toUpperCase()} · 证据检查器</div>
+    <div class="id">${n.id} · <span style="color:var(--gap)">MOCK</span></div></div>
+   <div class="blk"><h4>① 身份与状态</h4><div class="kv"><span class="k">label</span><span class="v">${n.label}</span>
+     <span class="k">status</span><span class="v"><span class="tag dis">DISPUTED</span></span>
+     <span class="k">confidence</span><span class="v">0.52 <span style="color:var(--t4)">（系统评估，非历史真值概率）</span></span></div></div>
+   <div class="blk"><h4>② 陈述（由记录字段拼装，非原文句子）</h4><p>陝西 · 粮价上涨 · 斗米銀二兩
+     <span class="tag obs">OBSERVATION</span> <span class="tag inf">CONVERTED? 未换算</span></p></div>
+   <div class="blk"><h4>③ 证据链（≤2 击回原文）</h4><div class="chain">
+     <a data-hop="fact">FactCandidate FD-1<i>1,132 条 · evidence_linked_to_facts=1366</i></a>
+     <a data-hop="ev">Evidence ev:4108…<i>4,108 行</i></a>
+     <a data-hop="claim">Claim / Observation<i>2,742 / 66</i></a>
+     <a data-hop="loc">SourceLocation p.7·block4·char0–24<i>5,239 个定位</i></a>
+     <a data-hop="page">原始影印页 / 数据单元格<i>SHA 23b828d4…</i></a></div></div>
+   <div class="blk"><h4>④ 位置与原文</h4><div class="orig">戶部奏陝西大旱，<mark>人相食，斗米銀二兩</mark>。</div>
+     <div class="kv" style="margin-top:6px"><span class="k">layer_id</span><span class="v">LAY-TR-…0912</span>
+     <span class="k">locator</span><span class="v">p.7 · block 4 · char 0–24</span>
+     <span class="k">原文语言</span><span class="v">lzh（原字不改）</span></div>
+     <button class="btn" style="margin-top:8px">打开阅读器并高亮此区间 →</button></div>
+   <div class="blk"><h4>⑤ 来源批评与独立性</h4><div class="kv">
+     <span class="k">版本</span><span class="v">明季北略 卷13 ·  edition —</span>
+     <span class="k">真伪</span><span class="v"><span class="tag unk">UNKNOWN</span></span>
+     <span class="k">独立簇</span><span class="v">簇 A（与 國榷 疑同源：POSSIBLY_DEPENDS_ON）</span>
+     <span class="k">原始/独立</span><span class="v">原始来源 10 / <b style="color:var(--sup)">独立见证 2</b></span></div></div>
+   <div class="blk"><h4>⑥ 反证与缺口（永远可见）</h4><p style="color:var(--opp)">賊衆三萬，實則不足二萬（簇 C）— 与「十萬」并存</p>
+     <p class="stale">缺：1637–38 关中米银序列 2 年</p></div>
+   <div class="blk"><h4>⑦ 生成代次</h4><div class="kv"><span class="k">model</span><span class="v">ollama/qwen3:8b</span>
+     <span class="k">prompt</span><span class="v">claims@1.1</span><span class="k">rule</span><span class="v">rules-rc0-1</span>
+     <span class="k">parser</span><span class="v">PyMuPDF 1.28</span><span class="k">gen</span><span class="v">3 · 未失效</span></div>
+     <button class="btn" style="margin-top:8px">重建派生（POST /api/derived/reset）</button></div>`;
+}
+function renderInspector(){
+  const el=document.getElementById('inspector'); el.innerHTML=inspectorFor(state.sel);
+  el.querySelectorAll('a[data-hop]').forEach(a=>a.onclick=()=>{
+    if(a.dataset.hop==='page'){document.querySelector('[data-go=rd]').click()}});
+}
+/* ---------------- 选择广播 ---------------- */
+function select(id){state.sel=id;renderInspector();renderSphere();
+  document.getElementById('urlOut').textContent=`/ws/83223f7d/rq/RQ-01?layers=${[...state.layers].join(',')}&t=1627/1644&sel=${id}&inspector=open`;
+}
+/* ---------------- Sphere（正交投影，无光照） ---------------- */
+const SH=[0,160,300,460];
+function project(n,yaw,pitch,scale){
+  const az=(n.dim===0&&!n.year?0:n.dim)/12*2*Math.PI + (n.kind==='event'?0.25:0);
+  const t=n.year?Math.min(1,Math.max(0,(n.year-1620)/30)):0.5;
+  const el=Math.PI*(0.12+t*0.76);
+  const r=SH[n.shell]*scale;
+  let x=r*Math.cos(el)*Math.cos(az), y=r*Math.sin(el)*0.55, z=r*Math.cos(el)*Math.sin(az);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw); let x1=x*cy+z*sy, z1=-x*sy+z*cy;
+  const cp=Math.cos(pitch),sp=Math.sin(pitch); let y1=y*cp-z1*sp, z2=y*sp+z1*cp;
+  return {x:x1,y:-y1,z:z2,r};
+}
+function drawSphere(cv,opts={}){
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,cy=H/2;
+  const scale=opts.scale||0.8, yaw=opts.yaw||0.6, pitch=opts.pitch||0.35;
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--void');ctx.fillRect(0,0,W,H);
+  // 壳层虚线（空层不隐藏）
+  ctx.save();ctx.setLineDash([3,5]);ctx.strokeStyle='#2E3A4A';ctx.lineWidth=1;
+  SH.slice(1).forEach((r,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,r*scale,r*scale*0.55,0,0,7);ctx.stroke();
+    ctx.fillStyle='#3E4A5A';ctx.font='10px JetBrains Mono';ctx.fillText(['','r1 假说','r2 对象','r3 证据/来源'][i+1],cx+r*scale-56,cy-6);});
+  ctx.restore();
+  const P=NODES.map(n=>({...n,...project(n,yaw,pitch,scale)}));
+  const order=P.sort((a,b)=>a.z-b.z);
+  const show=new Set(['reconstruction']);
+  EDGES.forEach(([a,b,rel,type])=>{
+    const A=P.find(p=>p.id===a),B=P.find(p=>p.id===b); if(!A||!B)return;
+    ctx.save();ctx.globalAlpha=A.z>-40&&B.z>-40?.55:.18;
+    ctx.strokeStyle=rel==='contradicts'?'#D2685A':rel==='depends_on'||rel==='causes'?'#8E86C0':'#43536A';
+    ctx.lineWidth=(state.sel===a||state.sel===b)?2:1;
+    ctx.setLineDash(type==='dash'?[7,4]:type==='dot'?[2,4]:type==='double'?[8,3,8,3]:[]);
+    ctx.beginPath();ctx.moveTo(cx+A.x,cy+A.y);ctx.lineTo(cx+B.x,cy+B.y);ctx.stroke();ctx.restore();});
+  order.forEach(n=>{
+    if(!opts.all&&n.shell===3&&!state.layers.has('source'))return;
+    const dim=(n.z<0?0.34:1);
+    const size=4+2*Math.log2(1+(n.men||0));
+    const alpha=0.4+0.6*Math.min(1,(n.cl||0)/3);
+    ctx.save();ctx.globalAlpha=dim;
+    ctx.fillStyle=KIND[n.kind]||'#AEB8C6';
+    ctx.beginPath();
+    if(n.kind==='place'){ctx.moveTo(cx+n.x,cy+n.y-size);ctx.lineTo(cx+n.x+size,cy+n.y);ctx.lineTo(cx+n.x,cy+n.y+size);ctx.lineTo(cx+n.x-size,cy+n.y);ctx.closePath()}
+    else if(n.kind==='observation'||n.kind==='dataset'){ctx.rect(cx+n.x-size*.8,cy+n.y-size*.8,size*1.6,size*1.6)}
+    else ctx.arc(cx+n.x,cy+n.y,size,0,7);
+    if(n.kind==='claim'){ctx.globalAlpha=dim*alpha;ctx.fill('evenodd');ctx.strokeStyle=KIND.claim;ctx.lineWidth=1.4;ctx.stroke()}
+    else{ctx.globalAlpha=dim*alpha;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.stroke()}
+    if(n.id===state.sel){ctx.globalAlpha=1;ctx.strokeStyle='#7FB4E0';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(cx+n.x,cy+n.y,size+6,0,7);ctx.stroke()}
+    ctx.restore();
+    const labelWant=(n.id===state.sel)||opts.labels||(Math.hypot(n.x,n.y)<40);
+    if(labelWant){ctx.save();ctx.globalAlpha=n.z<0?.4:1;ctx.fillStyle='#AEB8C6';ctx.font='10.5px Inter';
+      ctx.fillText(n.label,cx+n.x+size+5,cy+n.y+3);ctx.restore()}
+  });
+  if(!opts.noHint){ctx.fillStyle='#5A6472';ctx.font='10px JetBrains Mono';
+    ctx.fillText('亮度=独立簇数 · 深度=离证据远近 · 俯仰=时间 · 断口/空层=无记录（非未画）',12,H-12);}
+  cv._P=P;
+}
+let sv={yaw:.6,pitch:.35,scale:.8,labels:false};
+function renderSphere(){
+  drawSphere(document.getElementById('sphere'),sv);
+  drawSphere(document.getElementById('sphere2'),{...sv,labels:true,all:true});
+  document.getElementById('sphereList').innerHTML=NODES.filter(n=>n.shell>0)
+    .map(n=>`<a data-j="${n.id}" style="cursor:pointer">${n.label}<i>shell ${n.shell} · ${n.cl} 簇 · ${n.year||'未定时'} · MOCK</i></a>`).join('');
+  document.querySelectorAll('#sphereList a').forEach(a=>a.onclick=()=>select(a.dataset.j));
+}
+function hookSphere(cv){
+  let drag=null;
+  cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY}};
+  cv.onpointermove=e=>{ if(drag){sv.yaw+=(e.clientX-drag.x)/220;sv.pitch+=(e.clientY-drag.y)/340;
+    sv.pitch=Math.max(-.5,Math.min(.9,sv.pitch));drag={x:e.clientX,y:e.clientY};renderSphere();} };
+  window.addEventListener('pointerup',e=>{
+    if(drag&&Math.abs(e.clientX-drag.x)<3&&Math.abs(e.clientY-drag.y)<3){
+      const r=cv.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;
+      const px=e.clientX-r.left-cx,py=e.clientY-r.top-cy;let best=null,bd=1e9;
+      (cv._P||[]).forEach(n=>{const d=Math.hypot(n.x-px,n.y-py);if(d<bd&&d<14){bd=d;best=n}});
+      if(best)select(best.id); }
+    drag=null;});
+  cv.onwheel=e=>{e.preventDefault();sv.scale=Math.max(.4,Math.min(1.5,sv.scale*(e.deltaY<0?1.08:0.93)));renderSphere()};
+}
+/* ---------------- Reader ---------------- */
+const LINES=[
+ {n:1,orig:'大明英宗睿皇帝實錄卷之九十一',tr:'大明英宗睿皇帝實錄卷之九十一',ocr:'大明英宗睿皇帝實錄卷之九十一',conf:0.9996,bbox:[8,4,12,44],hits:[]},
+ {n:7,orig:'崇禎二年十一月己巳虜兵入牆子嶺京師戒嚴',tr:'崇禎二年十一月己巳，虜兵入牆子嶺，京師戒嚴。',ocr:'崇禎二年十一月己巳，虜兵入牆子嶺，京師戒嚴。',conf:0.9868,bbox:[140,26,86,58],hits:['date','place','claim']},
+ {n:8,orig:'聞賊衆十萬號稱百萬圍開封城',tr:'聞賊衆十萬，號稱百萬，圍開封城。',ocr:'聞賊衆十萬，敵稱百萬，圍開封城',conf:0.9712,bbox:[190,26,86,58],hits:['claim:RUMORED','entity']},
+ {n:9,orig:'或云其已死未可知也',tr:'或云其已死，未可知也。',ocr:'或云其已死，未可知也。',conf:0.9811,bbox:[240,26,86,58],hits:['claim:RUMORED']},
+ {n:12,orig:'太廟遣中官祭司竈之神命陝西管粮官勘實',tr:'太廟遣中官祭司竈之神，命陝西管粮官勘實。',ocr:'太廟遣中官祭司竈之神，命陕西管糧官勘實',conf:0.9447,bbox:[4,26,86,58],hits:['place']},
+];
+function renderReader(){
+  const f=document.getElementById('facsimile');
+  f.innerHTML=LINES.map(l=>`<div data-box="${l.n}" style="position:absolute;left:${l.bbox[0]}px;top:${l.bbox[1]}px;width:${l.bbox[2]}px;height:${l.bbox[3]}px;
+     border:1px solid rgba(127,180,224,.5);border-radius:1px;transition:.12s"></div>
+     <div style="writing-mode:vertical-rl;height:180px;position:absolute;left:${l.bbox[0]+2}px;top:${l.bbox[1]+2}px;
+       font:13px/1.6 var(--serif);color:rgba(230,234,240,.35);pointer-events:none">${l.orig.slice(0,9)}</div>`).join('')
+     +`<div style="position:absolute;right:8px;top:8px;font:10px var(--mono);color:#5A6472">版心（示意）· MOCK</div>`;
+  const showB=document.getElementById('showBbox').checked;
+  f.querySelectorAll('[data-box]').forEach(b=>b.style.opacity=showB?1:0);
+  const main=document.getElementById('mainLayer').value;
+  const key=main==='OCR'?'ocr':'tr';
+  document.getElementById('textCol').innerHTML=LINES.map(l=>`
+    <p data-line="${l.n}" style="margin:0 0 14px;cursor:pointer">
+      <span style="font:10px var(--mono);color:var(--t4)">${String(l.n).padStart(2,'0')}</span>
+      <span style="color:${main==='OCR'&&l.conf<0.975?'#F0CE84':'var(--t1)'}">${l[key]}</span>
+      ${main==='OCR'?`<span class="tag obs" style="font-size:9.5px">OCR ${l.conf.toFixed(4)}</span>`:''}
+      ${l.n===8?`<br><span style="font-size:12px;color:#C4BCEA">规范派生（不可作证据引用）：闻说贼众十万，号称百万，围开封城。</span>`:''}
+      ${l.n===7?`<br><span style="font-size:12px;color:#C4BCEA">今译（派生）：崇祯二年十一月初，敌兵进入墙子岭，京师戒严。</span>`:''}
+    </p>`).join('');
+  document.getElementById('textCol').querySelectorAll('[data-line]').forEach(p=>p.onclick=()=>{
+    const l=LINES.find(x=>x.n==p.dataset.line);
+    document.getElementById('showBbox').checked=true;
+    f.querySelectorAll('[data-box]').forEach(b=>{
+      const on=+b.dataset.box===l.n; b.style.borderColor=on?'#7FB4E0':'rgba(127,180,224,.5)';
+      b.style.borderWidth=on?'2px':'1px';b.style.boxShadow=on?'0 0 0 3px rgba(127,180,224,.15)':'none';b.style.opacity=1;});
+    document.getElementById('sideNotes').innerHTML=`
+      <div class="kv" style="margin-bottom:8px"><span class="k">行</span><span class="v">${l.n} · char 0–${l.orig.length}</span>
+      <span class="k">层</span><span class="v">${main}</span><span class="k">置信</span><span class="v">${l.conf.toFixed(4)}</span></div>
+      ${l.hits.map(h=>`<div class="ev" data-rel="${h.startsWith('claim:RUMORED')?'MISSING':'SUPPORTS'}">
+        <div class="q" style="font-size:12.5px">${h==='date'?'崇禎二年十一月己巳 → 1629-01-24 … 1630-02-11'
+          :h==='place'?'牆子嶺 / 陝西 → 地名几何未接入（G-M1）：仅记文字表述，不画点'
+          :h==='entity'?'「賊衆十萬」→ REPORTED（据称），不升为事实'
+          :h==='claim'?'' :h.startsWith('claim')?'认识论状态：'+h.split(':')[1]+'（传闻/未知，不作事实）':''}</div>
+        <div class="m">${h==='date'?'<span class="tag inf">INFERRED</span> 规则 reign-era-ming@v1.1 · 状态 CANDIDATE · ±1 日':''}
+        ${h==='place'?'<span class="tag unk">UNRESOLVED</span> confidence 未记录':''}</div></div>`).join('')
+        ||'<div class="tag unk">此行无命中对象</div>'}
+      <button class="btn" style="margin-top:8px" onclick="document.querySelector('[data-go=ws]').click()">送回 Workspace（广播焦点）</button>`;
+    if(!l.hits.length)document.getElementById('sideNotes').innerHTML='<div class="tag unk">此行无命中对象</div>';
+  });
+  document.getElementById('sideNotes').innerHTML='<div class="tag unk">点击中间列任一行 → 左页行框描出 + 侧注展开命中</div>';
+}
+document.getElementById('showBbox').onchange=renderReader;
+document.getElementById('mainLayer').onchange=renderReader;
+/* ---------------- 层开关 / 切屏 ---------------- */
+document.querySelectorAll('#layers b').forEach(b=>b.onclick=()=>{
+  const l=b.dataset.l;
+  if(['cognition','mechanism','counterfactual'].includes(l)){b.title='该层无写入者与读取端点（G-C1/S1/K1）';
+    b.style.color='var(--gap)';return;}
+  b.classList.toggle('on');state.layers.has(l)?state.layers.delete(l):state.layers.add(l);renderSphere();});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected','false'));
+  b.setAttribute('aria-selected','true');
+  document.querySelectorAll('[data-screen]').forEach(s=>{s.classList.remove('on');s.style.display='none';
+    if(s.dataset.screen===b.dataset.go){s.classList.add('on');s.style.display='flex'}});
+  if(b.dataset.go==='rd')renderReader(); if(b.dataset.go!=='ws')document.getElementById('inspector').style.display='';
+  window.scrollTo(0,0);});
+window.addEventListener('keydown',e=>{
+  if(e.key==='['||e.key===']'){sv.pitch=Math.max(-.5,Math.min(.9,sv.pitch+(e.key==='['?-.08:.08)));renderSphere()}
+  if(e.key>='1'&&e.key<='6'){const ids=NODES.filter(n=>n.shell>0).map(n=>n.id);select(ids[+e.key-1]||ids[0])}
+  if(e.key==="r"){sv={yaw:.6,pitch:.35,scale:.8,labels:false};renderSphere()}});
+renderHyp();renderLedger();renderLV();renderCov();renderInspector();renderSphere();renderReader();
+hookSphere(document.getElementById('sphere'));hookSphere(document.getElementById('sphere2'));
+document.querySelector('[data-screen=ws]').style.display='flex';
+</script>
+</body>
+</html>

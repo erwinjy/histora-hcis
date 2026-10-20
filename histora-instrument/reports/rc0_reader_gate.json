@@ -1,0 +1,396 @@
+{
+ "status": "PASS",
+ "measured_at": "2026-10-11T10:32:13+00:00",
+ "origin": "http://127.0.0.1:18993",
+ "chains_required": 4,
+ "chains_complete": 8,
+ "chains_attempted": 8,
+ "capabilities": {
+  "LOCATOR_REVERSE_TRACE": "PASS",
+  "locator_measured_at": "2026-10-11T10:05:22+00:00",
+  "locator_break_points": 0,
+  "locator_granularity_counts": {
+   "CHAR_RANGE": 12
+  },
+  "PIXEL_REGION_TRACE": "DATA_PRESENT_BUT_NOT_ON_ANY_CLAIM_LOCUS",
+  "pixel_census": {
+   "versions_scanned": 10,
+   "loci_scanned": 5239,
+   "loci_with_recorded_boxes": 3,
+   "chain_loci_scanned": 8,
+   "chain_loci_with_recorded_boxes": 0,
+   "examples_read_from_records": [
+    {
+     "location_id": "e6854477-4c31-5179-aff6-2102bce718e0",
+     "version_id": "e6545c5b-255e-4665-ad69-bfbd21740574",
+     "recorded_coordinates": {
+      "text": "(4)",
+      "bbox": [
+       1775,
+       385,
+       1996,
+       541
+      ],
+      "confidence": 0.99943
+     }
+    },
+    {
+     "location_id": "84702a77-2341-506d-afa6-e352d9b90459",
+     "version_id": "e6545c5b-255e-4665-ad69-bfbd21740574",
+     "recorded_coordinates": {
+      "text": "太廟遣中官祭司竈之神命陝西管粮官勘實",
+      "bbox": [
+       1381,
+       762,
+       1543,
+       3445
+      ],
+      "confidence": 0.969671
+     }
+    },
+    {
+     "location_id": "f859d956-8e1b-5496-8e87-7ca3d70a2846",
+     "version_id": "e6545c5b-255e-4665-ad69-bfbd21740574",
+     "recorded_coordinates": {
+      "text": "景陵宰牲亭勑鎮守松潘都指揮僉事王杲高廣",
+      "bbox": [
+       1195,
+       746,
+       1358,
+       3433
+      ],
+      "confidence": 0.986641
+     }
+    }
+   ]
+  },
+  "no_bbox_estimation": true
+ },
+ "security_failures": [],
+ "chains": [
+  {
+   "fact_candidate_id": "2330de84-cb24-5393-a249-729d47447271",
+   "evidence_id": "3e9bd4d9-0767-535c-97a5-9380245e25fe",
+   "claim_id": "0188fc83-93af-5024-b8a5-5f4262eb5074",
+   "source_location_id": "7351fca6-e759-5fc1-a8d1-2603b4136414",
+   "source_version_id": "95d9326a-41fa-47eb-b3dd-8dd6d6242c07",
+   "http_per_hop": {
+    "fact→evidence": 200,
+    "evidence→claim": 200,
+    "claim→locator": 200,
+    "locator→version": 200,
+    "version→bytes": 200
+   },
+   "bytes": 78320,
+   "content_type": "text/plain; charset=utf-8",
+   "etag_is_recorded_sha": true,
+   "served_sha_matches_record": true,
+   "locator_precision": null,
+   "complete": true
+  },
+  {
+   "fact_candidate_id": "e4548a87-4d75-5668-9ab5-725a63465031",
+   "evidence_id": "e413ca32-e98d-5658-9007-2df6e87a0b33",
+   "claim_id": "8fb8b055-2de9-5906-9baf-d48ea2ef3f4e",
+   "source_location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+   "source_version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "http_per_hop": {
+    "fact→evidence": 200,
+    "evidence→claim": 200,
+    "claim→locator": 200,
+    "locator→version": 200,
+    "version→bytes": 200
+   },
+   "bytes": 27838,
+   "content_type": "text/plain; charset=utf-8",
+   "etag_is_recorded_sha": true,
+   "served_sha_matches_record": true,
+   "locator_precision": null,
+   "complete": true
+  },
+  {
+   "fact_candidate_id": "ef9fe3b8-da5d-5aa8-9e7a-3500d229a6f4",
+   "evidence_id": "3ce09b2a-ec97-54c3-9fac-9ba87e3ae201",
+   "claim_id": "373f7bf8-b9db-5751-a437-498db67905f6",
+   "source_location_id": "e01da692-ecfc-57a1-b75e-e03e3b51ee99",
+   "source_version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "http_per_hop": {
+    "fact→evidence": 200,
+    "evidence→claim": 200,
+    "claim→locator": 200,
+    "locator→version": 200,
+    "version→bytes": 200
+   },
+   "bytes": 27838,
+   "content_type": "text/plain; charset=utf-8",
+   "etag_is_recorded_sha": true,
+   "served_sha_matches_record": true,
+   "locator_precision": null,
+   "complete": true
+  },
+  {
+   "fact_candidate_id": "9029cbd5-6143-5c63-9385-c290782de080",
+   "evidence_id": "bd4b4613-10ae-5a2c-b9ac-b8fdc1f59650",
+   "claim_id": "de01da69-07d7-56f5-978d-b7df34321af9",
+   "source_location_id": "577eb8ce-4b76-5ff4-a050-73b3a9d42724",
+   "source_version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "http_per_hop": {
+    "fact→evidence": 200,
+    "evidence→claim": 200,
+    "claim→locator": 200,
+    "locator→version": 200,
+    "version→bytes": 200
+   },
+   "bytes": 27838,
+   "content_type": "text/plain; charset=utf-8",
+   "etag_is_recorded_sha": true,
+   "served_sha_matches_record": true,
+   "locator_precision": null,
+   "complete": true
+  },
+  {
+   "fact_candidate_id": "89938ecb-4508-516d-8fbe-f3b3d7836755",
+   "evidence_id": "81fe8ffa-419d-5394-ad57-6f3bae71e76f",
+   "claim_id": "04116a1b-e919-5038-92bf-b8bae95797a7",
+   "source_location_id": "20ad37d9-0f0b-56a2-ad03-aa6d94536092",
+   "source_version_id": "95d9326a-41fa-47eb-b3dd-8dd6d6242c07",
+   "http_per_hop": {
+    "fact→evidence": 200,
+    "evidence→claim": 200,
+    "claim→locator": 200,
+    "locator→version": 200,
+    "version→bytes": 200
+   },
+   "bytes": 78320,
+   "content_type": "text/plain; charset=utf-8",
+   "etag_is_recorded_sha": true,
+   "served_sha_matches_record": true,
+   "locator_precision": null,
+   "complete": true
+  },
+  {
+   "fact_candidate_id": "64ad156f-5acb-53c9-8647-eb95ed5c3b05",
+   "evidence_id": "efe4d63e-115c-5111-8416-13eff664fa9c",
+   "claim_id": "fd61a374-0c0b-5cd3-b6c1-9ba8d207c1f4",
+   "source_location_id": "cdad513e-f1f4-5569-8ef0-af0b3b6a50eb",
+   "source_version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "http_per_hop": {
+    "fact→evidence": 200,
+    "evidence→claim": 200,
+    "claim→locator": 200,
+    "locator→version": 200,
+    "version→bytes": 200
+   },
+   "bytes": 27838,
+   "content_type": "text/plain; charset=utf-8",
+   "etag_is_recorded_sha": true,
+   "served_sha_matches_record": true,
+   "locator_precision": null,
+   "complete": true
+  },
+  {
+   "fact_candidate_id": "31495647-0599-5b62-a440-274b65dc15e6",
+   "evidence_id": "c4ea3461-bca2-5f9d-a3e4-87958e03d69e",
+   "claim_id": "26d51471-7a2c-5716-9316-b7c2820d6cae",
+   "source_location_id": "5506ecda-3413-5e82-bfc9-bf2a32a75b9b",
+   "source_version_id": "95d9326a-41fa-47eb-b3dd-8dd6d6242c07",
+   "http_per_hop": {
+    "fact→evidence": 200,
+    "evidence→claim": 200,
+    "claim→locator": 200,
+    "locator→version": 200,
+    "version→bytes": 200
+   },
+   "bytes": 78320,
+   "content_type": "text/plain; charset=utf-8",
+   "etag_is_recorded_sha": true,
+   "served_sha_matches_record": true,
+   "locator_precision": null,
+   "complete": true
+  },
+  {
+   "fact_candidate_id": "2ac3df39-3609-5eef-a87b-023b68a8dd1e",
+   "evidence_id": "f2cd543d-3bcc-57d8-a3d5-27e2fa24242b",
+   "claim_id": "55d2cf25-71ff-545d-b7ec-ccae79e16077",
+   "source_location_id": "866bb947-f7ee-5e5d-b322-0b0b2280ff45",
+   "source_version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+   "http_per_hop": {
+    "fact→evidence": 200,
+    "evidence→claim": 200,
+    "claim→locator": 200,
+    "locator→version": 200,
+    "version→bytes": 200
+   },
+   "bytes": 27838,
+   "content_type": "text/plain; charset=utf-8",
+   "etag_is_recorded_sha": true,
+   "served_sha_matches_record": true,
+   "locator_precision": null,
+   "complete": true
+  }
+ ],
+ "security": [
+  {
+   "case": "valid pdf",
+   "http": 200,
+   "expected": [
+    200
+   ],
+   "bytes": 78320,
+   "content_type": "text/plain; charset=utf-8",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "valid image（本工作区无图片版本 ⇒ 不编造）",
+   "status": "NOT_MEASURED",
+   "reason": "本工作区没有该形态的样本，不编造"
+  },
+  {
+   "case": "unknown version",
+   "http": 404,
+   "expected": [
+    404
+   ],
+   "bytes": 101,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "missing file（immutable_path 指向不存在的文件）",
+   "status": "NOT_MEASURED",
+   "reason": "本工作区没有该形态的样本，不编造"
+  },
+  {
+   "case": "traversal ../",
+   "http": 404,
+   "expected": [
+    400,
+    404,
+    422
+   ],
+   "bytes": 22,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "traversal ..\\",
+   "http": 404,
+   "expected": [
+    400,
+    404,
+    422
+   ],
+   "bytes": 96,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "encoded ../ (%2e%2e%2f)",
+   "http": 404,
+   "expected": [
+    400,
+    404,
+    422
+   ],
+   "bytes": 22,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "encoded ..\\ (%2e%2e%5c)",
+   "http": 404,
+   "expected": [
+    400,
+    404,
+    422
+   ],
+   "bytes": 93,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "double encoded (..%252f)",
+   "http": 404,
+   "expected": [
+    400,
+    404,
+    422
+   ],
+   "bytes": 22,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "absolute windows path",
+   "http": 404,
+   "expected": [
+    400,
+    404,
+    422
+   ],
+   "bytes": 89,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "UNC path",
+   "http": 404,
+   "expected": [
+    400,
+    404,
+    422
+   ],
+   "bytes": 93,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  },
+  {
+   "case": "file:// uri",
+   "http": 404,
+   "expected": [
+    400,
+    404,
+    422
+   ],
+   "bytes": 22,
+   "content_type": "application/json",
+   "foreign_bytes_leaked": false,
+   "absolute_path_in_body": false,
+   "status": "PASS"
+  }
+ ],
+ "content_contract": {
+  "version_id": "95d9326a-41fa-47eb-b3dd-8dd6d6242c07",
+  "http": 200,
+  "etag_present": true,
+  "etag_equals_recorded_sha": true,
+  "content_type": "text/plain; charset=utf-8",
+  "content_length_header": "78320",
+  "content_length_matches_body": true,
+  "accept_ranges_header": "bytes",
+  "range_supported_measured": true,
+  "range_206_bytes": 10,
+  "range_content_range_header": "bytes 0-9/78320",
+  "range_out_of_bounds_status": 206,
+  "range_out_of_bounds_is_416": false,
+  "claim": "支持 Range：206 与 Content-Range 当场量到"
+ }
+}

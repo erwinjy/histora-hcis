@@ -1,0 +1,72 @@
+{
+ "checks": 13,
+ "passed": 13,
+ "failed": 0,
+ "detail": [
+  {
+   "check": "抓 direct：last_recalculated_at ← created_at",
+   "ok": true,
+   "context": "['hcis/backend/hcis/planted.py::finished_at::via_local', 'hcis/backend/hcis/planted.py::last_recalculated_at::direct', 'hcis/backend/hcis/planted.py::updated_at::direct']"
+  },
+  {
+   "check": "抓 via_local：finished_at ← 变量（变量来自 created_at）",
+   "ok": true,
+   "context": "['hcis/backend/hcis/planted.py::finished_at::via_local', 'hcis/backend/hcis/planted.py::last_recalculated_at::direct', 'hcis/backend/hcis/planted.py::updated_at::direct']"
+  },
+  {
+   "check": "抓 or 回落：updated_at ← `... or created_at`",
+   "ok": true,
+   "context": "['hcis/backend/hcis/planted.py::finished_at::via_local', 'hcis/backend/hcis/planted.py::last_recalculated_at::direct', 'hcis/backend/hcis/planted.py::updated_at::direct']"
+  },
+  {
+   "check": "不冤枉：generated_at ← run.run_at（真实事件列）",
+   "ok": true,
+   "context": "['hcis/backend/hcis/planted.py::finished_at::via_local', 'hcis/backend/hcis/planted.py::last_recalculated_at::direct', 'hcis/backend/hcis/planted.py::updated_at::direct']"
+  },
+  {
+   "check": "不冤枉：created_at ← created_at（同语义字段）",
+   "ok": true,
+   "context": "['hcis/backend/hcis/planted.py::finished_at::via_local', 'hcis/backend/hcis/planted.py::last_recalculated_at::direct', 'hcis/backend/hcis/planted.py::updated_at::direct']"
+  },
+  {
+   "check": "抓 UI：重算于 {… ?? b.created_at}",
+   "ok": true,
+   "context": "['histora-instrument/src/Planted.tsx::(inline)']"
+  },
+  {
+   "check": "不冤枉 UI：完成于 {run.finished_at ?? '未记录'}",
+   "ok": true,
+   "context": "['histora-instrument/src/Planted.tsx::(inline)']"
+  },
+  {
+   "check": "未裁定候选 ⇒ main() 返回 1",
+   "ok": true,
+   "context": "rc=1"
+  },
+  {
+   "check": "未裁定候选被点名（不是只给个 FAIL）",
+   "ok": true,
+   "context": "['UNREVIEWED_CANDIDATE hcis/backend/hcis/planted.py:6 field=last_recalculated_at', 'UNREVIEWED_CANDIDATE hcis/backend/hcis/planted.py:12 field=finished_at', 'UNREVIEWED_CANDIDATE hcis/backend/hcis/pla"
+  },
+  {
+   "check": "裁定前状态标成最严（FORBIDDEN_SUBSTITUTION）",
+   "ok": true,
+   "context": "[('last_recalculated_at', 'FORBIDDEN_SUBSTITUTION'), ('finished_at', 'FORBIDDEN_SUBSTITUTION'), ('updated_at', 'FORBIDDEN_SUBSTITUTION'), ('(inline)', 'FORBIDDEN_SUBSTITUTION')]"
+  },
+  {
+   "check": "账本里的候选消失 ⇒ main() 返回 1（STALE）",
+   "ok": true,
+   "context": "rc=1"
+  },
+  {
+   "check": "过期条目按名报出",
+   "ok": true,
+   "context": "['STALE_ADJUDICATION hcis/backend/hcis/planted.py field=ghost_field（候选已消失，账本要一起清）']"
+  },
+  {
+   "check": "真树扫描退出码为 0（无候选、无未裁定、无过期条目）",
+   "ok": true,
+   "context": "candidate sites = 0 | problems = 0 | verdict=NO_CANDIDATE\n→ D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_timestamp_semantics_scan.json\n"
+  }
+ ]
+}

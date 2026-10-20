@@ -1,0 +1,476 @@
+{
+ "release": "HCIS RC0",
+ "measured_at": "2026-10-11T11:28:21+00:00",
+ "origin_probed": "http://127.0.0.1:18993",
+ "artifact": {
+  "exe_sha256": "4b21e8ddf5d9b681bda839b67530f508b9b731006b83a3014568a816d6b77e1b",
+  "bytes": 28182650,
+  "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\HCIS.exe"
+ },
+ "envelopes": {
+  "release_invariants": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_release_invariants.json",
+   "present": true,
+   "sha256": "26243d981d1cd33797000b277ed39e78a0c067a2fa810626a2dab3c816ac973e",
+   "status": "PASS",
+   "tally": {
+    "PASS": 20
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T10:44:24+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "workspace_safety": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_workspace_safety.json",
+   "present": true,
+   "sha256": "082b544e813382ac1c6b82002010a307d92bdf7ea4a71a96ed28af5abc155662",
+   "status": "PASS",
+   "tally": {
+    "PASS": 13
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T10:32:10+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "reader_gate": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_reader_gate.json",
+   "present": true,
+   "sha256": "ba716586770dff30edf9e734f3c4a281884c1782bf33ff71b7f1f8fc91923fbc",
+   "status": "PASS",
+   "tally": null,
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T10:32:13+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "privacy_gate": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_privacy_gate.json",
+   "present": true,
+   "sha256": "4f730990706524ef15714cf68b68589bfa2e44c868e1f7fd3e6c52604d7282fe",
+   "status": "PASS",
+   "tally": {
+    "PASS": 9,
+    "FAIL": 0
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": null,
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "anti_fabrication": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_anti_fabrication.json",
+   "present": true,
+   "sha256": "2740653c49389a70f86ec51749ed2c158e800fbce5ee550370ee1d584a1e6e40",
+   "status": "PASS",
+   "tally": {
+    "PASS": 5,
+    "FAIL": 0
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T10:32:15+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "browser_real": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_browser_real.json",
+   "present": true,
+   "sha256": "2cd982552907ea98d34910b79aa65de5c1e45d1a0c5912e07519694588d2674c",
+   "status": "PASS",
+   "tally": null,
+   "status_derived_from": null,
+   "failed_rows": 0,
+   "measured_at": "2026-10-11T10:43:30.924Z",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "browser_empty": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_browser_empty.json",
+   "present": true,
+   "sha256": "36bb34bda44eeecf0ff39fa039cbffaa33f5b82276ebd7b54a504c94e81cc4b2",
+   "status": "PASS",
+   "tally": null,
+   "status_derived_from": null,
+   "failed_rows": 0,
+   "measured_at": "2026-10-11T10:43:56.926Z",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "timestamp_scan": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_timestamp_semantics_scan.json",
+   "present": true,
+   "sha256": "4f139a30a8d2a816f939e4e54d784d011670c8a3b702ed0e64f6b85b8779c227",
+   "status": "NO_CANDIDATE",
+   "tally": null,
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T11:16:09+00:00",
+   "expected": [
+    "NO_CANDIDATE"
+   ],
+   "meets_expectation": true
+  },
+  "desktop_build_manifest": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\..\\desktop\\RC0_DESKTOP_BUILD_MANIFEST.json",
+   "present": true,
+   "sha256": "06ca0f041efaeffa5d9a6c34a67b37f95da1112af1cfdd464be89ca87b59eb84",
+   "status": "PASS",
+   "tally": null,
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T10:44:25+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "desktop_launch": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_desktop_launch.json",
+   "present": true,
+   "sha256": "f497c2458f0486fe5418668b8694a9e91abb63ae24d5ac33dbdd65aa93e2903e",
+   "status": "PASS",
+   "tally": {
+    "PASS": 19,
+    "FAIL": 0
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T10:45:05+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "ocr_honesty": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_ocr_honesty.json",
+   "present": true,
+   "sha256": "9c0f909b30198d57ada03f7c45e0e05bb4f645a5d04874bcb468e1edf1b58c0e",
+   "status": "PASS",
+   "tally": {
+    "PASS": 9,
+    "FAIL": 0,
+    "NOT_MEASURED": 0
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T11:05:07+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "external_geo": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_external_geo.json",
+   "present": true,
+   "sha256": "1547fb718315725f46478b62a9416780c55544315b5739b20010624fb85317d2",
+   "status": "PASS",
+   "tally": {
+    "PASS": 9,
+    "FAIL": 0,
+    "NOT_MEASURED": 0
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T11:05:23+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "clean_environment": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_clean_environment.json",
+   "present": true,
+   "sha256": "5f8a86b3673b3d85b38598a20782f612ba081ed55641b2801fa9296cf02e66b7",
+   "status": "PARTIAL",
+   "tally": {
+    "PASS": 10,
+    "FAIL": 0,
+    "NOT_MEASURED": 1
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T11:17:05+00:00",
+   "expected": [
+    "PARTIAL"
+   ],
+   "meets_expectation": true
+  },
+  "test_suite": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_test_suite.json",
+   "present": true,
+   "sha256": "b6441fa73a27eaf9e7edb271181effe6cf768ab1d483165002bf105136b0ceb7",
+   "status": "PASS",
+   "tally": {
+    "passed": 778,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "xfailed": 0,
+    "xpassed": 0
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T10:37:07+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "release_docs_check": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_release_docs_check.json",
+   "present": true,
+   "sha256": "8557435f85a0a0364a3378cbce3a1381f9d170b7af284ae7b7576c28db600f38",
+   "status": "PASS",
+   "tally": {
+    "PASS": 12,
+    "FAIL": 0,
+    "NOT_MEASURED": 0
+   },
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T11:28:21+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "release_docs_calibration": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_release_docs_calibration.json",
+   "present": true,
+   "sha256": "47f883ac0b52b9a00f2556572a1f11303bc94ee465572b8e8081267d8b7a891b",
+   "status": "PASS",
+   "tally": null,
+   "status_derived_from": null,
+   "failed_rows": null,
+   "measured_at": "2026-10-11T11:05:45+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "gap_register": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\CURRENT_GAP_STATUS.json",
+   "present": true,
+   "sha256": "9c8c9ab0db015bde21a2b7b68e3d407a53403627db88063153e9187e43e77fe1",
+   "status": "PASS",
+   "tally": null,
+   "status_derived_from": "台账：checks_failed 与 transport_failures 皆空",
+   "failed_rows": null,
+   "measured_at": "2026-10-11T11:05:37+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  },
+  "gap_disposition": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\PHASE_F_GAP_DISPOSITION.json",
+   "present": true,
+   "sha256": "47d1d3060660c1acc0060637e9187d12f0c3bfc0d1c94c8a6a65c8c4b6a53c14",
+   "status": "PASS",
+   "tally": null,
+   "status_derived_from": "处置表：rc0_blockers 为空",
+   "failed_rows": null,
+   "measured_at": "2026-10-11T11:05:42+00:00",
+   "expected": [
+    "PASS"
+   ],
+   "meets_expectation": true
+  }
+ },
+ "test_suite": {
+  "path": "D:\\Project\\历史知识库\\histora-instrument\\reports\\rc0_test_suite.json",
+  "present": true,
+  "sha256": "b6441fa73a27eaf9e7edb271181effe6cf768ab1d483165002bf105136b0ceb7",
+  "status": "PASS",
+  "tally": {
+   "passed": 778,
+   "failed": 0,
+   "errors": 0,
+   "skipped": 1,
+   "xfailed": 0,
+   "xpassed": 0
+  },
+  "status_derived_from": null,
+  "failed_rows": null,
+  "measured_at": "2026-10-11T10:37:07+00:00",
+  "expected": [
+   "PASS"
+  ],
+  "meets_expectation": true
+ },
+ "code_lock": {
+  "rc": 0,
+  "status": "PASS",
+  "locked_files": 0,
+  "errors": []
+ },
+ "corpus": {
+  "status": "MEASURED",
+  "database": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\資料庫\\hcis.db",
+  "database_bytes": 50262016,
+  "tables_total": 88,
+  "counts": {
+   "sources": 10,
+   "source_versions": 10,
+   "claims": 2742,
+   "evidence": 2742,
+   "fact_candidates": 1128,
+   "entities": 3051,
+   "observations": 66,
+   "text_layers": 5173,
+   "source_locations": 5239,
+   "research_questions": 1,
+   "hypotheses": 2,
+   "jobs": 9,
+   "immutable_objects": null
+  }
+ },
+ "gaps": {
+  "registered_total": 50,
+  "by_category": {
+   "BLOCKED_CONTRACT": [
+    "GAP-E22",
+    "GAP-E23",
+    "GAP-E3"
+   ],
+   "BLOCKED_EXTERNAL": [
+    "GAP-E15"
+   ],
+   "FIXED": [
+    "F-1",
+    "G-CV3",
+    "G-L1",
+    "GAP-E1",
+    "GAP-E10",
+    "GAP-E16",
+    "GAP-E2",
+    "GAP-E25",
+    "GAP-E27",
+    "GAP-E28",
+    "GAP-E29",
+    "GAP-E30",
+    "GAP-E31",
+    "GAP-E32",
+    "GAP-E4",
+    "GAP-E5",
+    "GAP-E8",
+    "GAP-E9"
+   ],
+   "RC0_ACCEPTED_LIMITATION": [
+    "F-2",
+    "G-A1",
+    "G-CV1",
+    "G-EV1",
+    "GAP-E14",
+    "GAP-E26"
+   ],
+   "RC1_DEFERRED": [
+    "G-C1",
+    "G-D1",
+    "G-E1",
+    "G-EXT1",
+    "G-G1",
+    "G-H4",
+    "G-K1",
+    "G-MEM1",
+    "G-S1",
+    "G-T1",
+    "G-V1",
+    "GAP-E11",
+    "GAP-E12",
+    "GAP-E13",
+    "GAP-E17",
+    "GAP-E18",
+    "GAP-E19",
+    "GAP-E20",
+    "GAP-E21",
+    "GAP-E24",
+    "GAP-E6",
+    "GAP-E7"
+   ]
+  },
+  "counts": {
+   "BLOCKED_CONTRACT": 3,
+   "BLOCKED_EXTERNAL": 1,
+   "FIXED": 18,
+   "RC0_ACCEPTED_LIMITATION": 6,
+   "RC1_DEFERRED": 22
+  },
+  "rc0_blocker": [],
+  "source": "D:\\Project\\历史知识库\\histora-instrument\\PHASE_F_GAP_DISPOSITION.json",
+  "source_sha256": "47d1d3060660c1acc0060637e9187d12f0c3bfc0d1c94c8a6a65c8c4b6a53c14"
+ },
+ "documents": {
+  "RELEASE_NOTES_RC0.md": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\RELEASE_NOTES_RC0.md",
+   "sha256": "c1dde92ad79dcc85b01746b91435976aa0f87188dfb9f7628eddb95ee48ec3a3",
+   "bytes": 7382
+  },
+  "KNOWN_LIMITATIONS_RC0.md": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\KNOWN_LIMITATIONS_RC0.md",
+   "sha256": "b9895b7926750e8575d5f8564709b2dadb7be677d0f8d8084ad32f4240bcb276",
+   "bytes": 7193
+  },
+  "RC1_BACKLOG.md": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\RC1_BACKLOG.md",
+   "sha256": "dc0933b2b16bdc717ebce37b082b287fef64698dd2f56cabef07ee94cc74e639",
+   "bytes": 6008
+  },
+  "FIXED_HISTORY.md": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\FIXED_HISTORY.md",
+   "sha256": "dcbc47231985ad72dfd2d953eb7e37a3ff45620c8c15bc78c0920f5e5b95ddd7",
+   "bytes": 9580
+  },
+  "RC0_RELEASE_DECISION.md": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\RC0_RELEASE_DECISION.md",
+   "sha256": "27788a7f1683d17d0bafaf2689c1de255f62a2c76d5b9e26e8067a316a83e8c4",
+   "bytes": 6046
+  },
+  "PHASE_F_RC0_CLOSURE_REPORT.md": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\PHASE_F_RC0_CLOSURE_REPORT.md",
+   "sha256": "7c9523fca52043be3a2df73a6d92557aeed486fe001e35d7f03866e0d18c33c2",
+   "bytes": 12020
+  },
+  "RC0_RELEASE_AUDIT.md": {
+   "path": "D:\\Project\\历史知识库\\histora-instrument\\RC0_RELEASE_AUDIT.md",
+   "sha256": "100032c1a1f327748a51d6beeeb6f5e1be88b1ac88290012752d598fa8a5e48a",
+   "bytes": 5731
+  }
+ },
+ "not_claimed": {
+  "CLEAN_MACHINE": "NOT_MEASURED — 本机是开发机，§F18.1 不许写成 PASS",
+  "desktop_ocr": "RESOURCES_MISSING — 桌面包有意排除 paddle/paddleocr/cv2",
+  "place_geometries": "无 HTTP 出口（BLOCKED_EXTERNAL：无 WHG/CHGIS 授权）",
+  "pixel_level_trace": "无 bbox 记录处一律 NOT_AVAILABLE，不画像素高亮",
+  "level_a_items": [
+   "GAP-E22",
+   "GAP-E23",
+   "GAP-E3"
+  ],
+  "recalculation_times": "last_recalculated_at 保持 null（没有真重算时间就不写）"
+ },
+ "self_reference_rule": "本清单不计算自己的哈希；封板信封才计算交付物哈希",
+ "overall": "PASS",
+ "unmet_envelopes": [],
+ "code_lock_meets": true
+}

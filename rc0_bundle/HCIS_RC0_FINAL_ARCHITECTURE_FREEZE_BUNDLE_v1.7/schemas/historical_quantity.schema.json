@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HistoricalQuantity v1",
+  "type": "object",
+  "required": [
+    "original_value",
+    "original_unit"
+  ],
+  "properties": {
+    "original_value": {},
+    "original_unit": {
+      "type": "string"
+    },
+    "quantity_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "normalized_value_min": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "normalized_value_expected": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "normalized_value_max": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "normalized_unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conversion_rule_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": true
+}

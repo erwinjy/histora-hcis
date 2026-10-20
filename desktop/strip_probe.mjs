@@ -1,0 +1,28 @@
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { existsSync } from "node:fs";
+const here = path.dirname(fileURLToPath(import.meta.url));
+function findRoot(start){let d=start;for(let i=0;i<6;i++){if(existsSync(path.join(d,"hcis","frontend","package.json"))&&existsSync(path.join(d,"histora-instrument","src","App.tsx")))return d;d=path.dirname(d);}throw new Error("ROOT_NOT_FOUND");}
+const ROOT=findRoot(here);
+const req = createRequire(path.join(ROOT,"hcis","frontend","package.json"));
+const { chromium } = req("playwright-core");
+const CHROME = "C:/Users/手艺人/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe";
+const base = process.argv[2];
+const out = process.argv[3];
+const b = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: 1500, height: 950 } });
+const errs = [], cons = [];
+p.on("pageerror", e => errs.push(String(e).slice(0, 140)));
+p.on("console", m => { if (m.type() === "error") cons.push(m.text().slice(0, 100)); });
+await p.goto(base + "/", { waitUntil: "networkidle", timeout: 30000 });
+await p.waitForTimeout(2000);
+const strip = await p.evaluate(() => { const f = [...document.querySelectorAll("footer")]; return f.length ? f[f.length-1].innerText.replace(/\s+/g," ") : "(无 footer)"; });
+console.log("BASE:", base);
+console.log("STATUSSTRIP:", strip.slice(0, 400));
+console.log("PAGEERRORS:", errs.length ? errs.join(" | ") : "none");
+console.log("CONSOLE_ERRORS:", cons.length ? cons.slice(0,3).join(" | ") : "none");
+const has = ["运行门禁","语料门禁","交付"]; 
+for (const t of has) console.log(`  chip "${t}" =`, strip.includes(t));
+await p.screenshot({ path: out });
+await b.close();

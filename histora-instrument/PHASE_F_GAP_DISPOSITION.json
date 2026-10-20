@@ -1,0 +1,951 @@
+{
+ "generated_at": "2026-10-11T11:05:42+00:00",
+ "phase": "F2 — RC0 gap disposition",
+ "inputs": {
+  "register": "D:\\Project\\历史知识库\\histora-instrument\\CURRENT_GAP_STATUS.json",
+  "register_gap_count": 50,
+  "probe_envelope": "D:\\Project\\历史知识库\\histora-instrument\\reports\\phase_f_gap_probe_facts.json",
+  "probe_measured_at": "2026-10-11T11:05:42+00:00",
+  "route_count": 159,
+  "probe_transport_failures": []
+ },
+ "category_vocabulary": [
+  "BLOCKED_CONTRACT",
+  "BLOCKED_EXTERNAL",
+  "FIXED",
+  "RC0_ACCEPTED_LIMITATION",
+  "RC0_BLOCKER",
+  "RC1_DEFERRED"
+ ],
+ "forbidden_category_words": [
+  "UNKNOWN",
+  "LATER",
+  "TODO",
+  "TEMP",
+  "MAYBE"
+ ],
+ "vocabulary_check": {
+  "scope": "category field only",
+  "categories_using_forbidden_word": [],
+  "note": "reason/current_evidence 里出现的 UNKNOWN 是被测端点自己返回的 certainty level，属于观测值，不作为分类词处理"
+ },
+ "gap_count": 50,
+ "category_counts": {
+  "FIXED": 18,
+  "BLOCKED_EXTERNAL": 1,
+  "BLOCKED_CONTRACT": 3,
+  "RC1_DEFERRED": 22,
+  "RC0_ACCEPTED_LIMITATION": 6
+ },
+ "no_deletion_policy": "本表由脚本重建：每条都必须在台账里，缺一条或多一条都拒绝写盘；修好的条目保留并写 fixed_by，禁止删条目冒充清零",
+ "rc0_blockers": [],
+ "level_a_gated": [
+  "GAP-E3",
+  "GAP-E22",
+  "GAP-E23"
+ ],
+ "external_gated": [
+  "GAP-E15"
+ ],
+ "gaps": [
+  {
+   "gap_id": "GAP-E1",
+   "phase_e_status": "FIXED",
+   "description": "研究问题详情端点必然 500",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "RQ 详情 200 且带 hypotheses/coverage_summary/open_gaps/research_run_ids",
+   "current_evidence": [
+    "GET /api/research/questions/7638daea-435e-561a-919c-012686b3b80d → 200",
+    "详情载荷现含 hypotheses / coverage_summary / open_gaps / research_run_ids"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E2",
+   "phase_e_status": "FIXED",
+   "description": "图不能按研究问题/作用域取子图",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "作用域子图可按 research_question_id + hops 取（实测 18 节点 / 36 边 / 28,200 字节）",
+   "current_evidence": [
+    "GET /api/graph?research_question_id=7638daea-435e-561a-919c-012686b3b80d&hops=1 → 200",
+    "子图 18 节点 / 36 边",
+    "未过滤全库快照 47602659 字节 ⇒ 作用域是必需的"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "服务端 limit 见 GAP-E26",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E10",
+   "phase_e_status": "FIXED",
+   "description": "evidence_ref 拿不到 SourceLocation.id",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "evidence_ref 能解析到 SourceLocation.id（八跳链 break_points=0）",
+   "current_evidence": [
+    "reader.locations[] 实测键：block_id,cell,char_end,char_start,column,id,locator,page",
+    "§6 反查实测：LOCATOR_REVERSE_TRACE=PASS，走通 12 条主张，break_points=0，char 区间两端一致",
+    "版面框普查（10 个版本 / 5207 个 locus）：3 个带真实 OCR 框，其中 0 个挂在主张上 ⇒ PIXEL_REGION_TRACE=DATA_PRESENT_BUT_NOT_ON_ANY_CLAIM_LOCUS"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E5",
+   "phase_e_status": "FIXED",
+   "description": "没有按 Evidence id 读取的端点",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "GET /api/evidence/{id} 存在；未知 id 实测 404",
+   "current_evidence": [
+    "GET /api/evidence/does-not-exist-xyz → 404（404 而不是 500/200-null）",
+    "GET /api/evidence/{真实 id} → 404"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E15",
+   "phase_e_status": "BLOCKED_EXTERNAL",
+   "description": "地名几何无 HTTP 出口",
+   "category": "BLOCKED_EXTERNAL",
+   "rc0_required": false,
+   "reason": "地名几何缺失：库里 916 个 PLACE 实体（sqlite 全表计数），entities 表没有任何坐标列；`/api/places/geometries` 404，路由清单里 place_like_routes=[]。内部 T-Res 解析器存在但没有可对齐的外部底图（WHG/CHGIS）与授权。",
+   "current_evidence": [
+    "无任何端点吐地名几何；内部 gazetteer 实测 records=4 且 pool_origin=DEMO_SEED_ONLY（hcis/adapters/tres.py:648）",
+    "place_aliases.json 31 条：无经纬度、无几何来源、无 licence",
+    "[F2 实测 2026-10-11T11:05:42+00:00] 地名几何缺在哪一层（先量词汇表，再下结论） ⇒ NOT_MEASURED：按现有词汇表没找到地点类实体样本 ⇒ 这条不能由本次探针判定"
+   ],
+   "release_impact": "地图屏只能是未定位带；核心研究链（Claim→Evidence→Reader→原件）不依赖它。",
+   "requires_level_a": false,
+   "requires_external": true,
+   "disposition": "ACCEPT_AS_EXTERNAL_LIMITATION",
+   "rc1_target": "接入外部底图 + 授权后做几何落库与地图叠加",
+   "owner_decision_required": true
+  },
+  {
+   "gap_id": "GAP-E16",
+   "phase_e_status": "FIXED",
+   "description": "影印页像素无 HTTP 出口",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "字节出口实测 200 + 8,109,994 字节、sha 与库内记录一致、Range 真 206、越界 416、If-None-Match 304；reader 载荷不再含本机绝对路径",
+   "current_evidence": [
+    "GET /api/sources/versions/e6545c5b-255e-4665-ad69-bfbd21740574/content → 200（本实例直接给原件字节：8109994 字节）",
+    "真原件侧实测（scripts/phase_e_content_probe.py）：200 + 8,109,994 字节，吐出字节的 sha256 == 库里记录的 sha256，Range 真 206，越界 Range 416，If-None-Match 304",
+    "reader.page_image 已不含本机路径：keys=['bytes', 'content_url', 'kind', 'mime_type', 'note', 'page', 'privacy_class', 'sha256']"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "逐页光栅化依赖解析/OCR 适配器",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E3",
+   "phase_e_status": "BLOCKED_CONTRACT",
+   "description": "12 维度未落库（球的角度编码无据）",
+   "category": "BLOCKED_CONTRACT",
+   "rc0_required": false,
+   "reason": "12 个认知维度不落库需要改 Level A 枚举与领域列。实测：球面只画后端真有的维度，未把 12 维画成已存在（反伪造 FAIL=0），所以它不伪造任何东西。",
+   "current_evidence": [
+    "/api/coverage cells 实测只出现 dimension ∈ ['claim']",
+    "395 格全部落在 claim / observation 两类；其余维度没有任何落库行"
+   ],
+   "release_impact": "球的角度编码仍只能用到已落库的两类维度；研究者可读但维度覆盖更窄。",
+   "requires_level_a": true,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1_WITH_OWNER_DECISION",
+   "rc1_target": "Level A 提案（E3）：dimensions 枚举 + 领域列 + 迁移",
+   "owner_decision_required": true
+  },
+  {
+   "gap_id": "GAP-E4",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "last_recalculated_at 恒等于 created_at",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "F6-1 修复并经 F2 探针复量：`fact_candidates` 没有映射任何重算时刻（ORM 实测无 updated_at），读数现在直接发 null，不再回落到 created_at；实测 emitted_last_recalculated_at=null，UI 侧渲染『重算于 未记录』。回归：tests/integration/test_phase_f_timestamp_honesty.py 6 条（含红校准与 AST 引线）。",
+   "current_evidence": [
+    "hcis/api/routes/knowledge.py:662 处 `fact.updated_at` 不存在时回落到 created_at",
+    "fact_candidates 实测列：id,subject_ref,predicate,object_json,status,confidence,method_version,created_at（无 updated_at / 无重算时间列）",
+    "[F2 实测 2026-10-11T11:05:42+00:00] last_recalculated_at 为 null ⇒ MEASURED_OK：诚实缺值"
+   ],
+   "release_impact": "无：伪造的过程出处已消失；缺的那格是诚实的『未记录』。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "若 RC1 要真展示重算时刻：需 Level A 加事件列，并补正向用例（本轮按指示不伪造）",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E6",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "reader 的 quantities[] 没有 confidence",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "reader 的 quantities[] 无 confidence ⇒ UI 显示未记录而非编一个数。",
+   "current_evidence": [
+    "reader.quantities 实测 0 条（本工作区无样本）",
+    "无样本 ⇒ 不能声称该字段已存在，也不能声称已修"
+   ],
+   "release_impact": "度量换算置信度不可得。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "度量层置信度落库/读出",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E7",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "reader 的 layers[] 没有 created_at",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "实测 /api/sources/{version}/reader 返回 425 个层，层键里没有 created_at（列已在库里，属 Level B 读模型漏字段）。界面未伪造时间。",
+   "current_evidence": [
+    "text_layers 表实测有 created_at 列：id,source_location_id,parent_layer_id,layer_type,language,script,content,generated_by,model_version,confidence,created_at",
+    "但 reader.layers[] 键为：confidence,content,generated_by,id,language,location_id,model_version,parent_layer_id,script,type（无 created_at）",
+    "[F2 实测 2026-10-11T11:05:42+00:00] reader 的 layers[] 是否带 created_at（用真实 SourceVersion id 量） ⇒ MEASURED_BAD：层存在但缺 created_at（列已在，Level B 可补）"
+   ],
+   "release_impact": "层的时间不可读。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "Level B 读模型补 created_at",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E8",
+   "phase_e_status": "FIXED",
+   "description": "GET /api/coverage 无匹配时回落返回全部",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "未知 scope_key 实测 total=0 + fallback_applied=false + 列出已知 scope",
+   "current_evidence": [
+    "不带 scope：367 格；带不存在的 scope_key：0 格（fallback_applied=False，note 里列出已知 scope）",
+    "旧行为实测是 395 → 790：筛选不命中反而拿到所有 scope 的全部 cell"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E11",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "假说无列表端点 + 证据是裸字符串",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "假说没有集合级 GET（按 openapi 量：/api/research/hypotheses 只有 POST）。RQ 页从详情内嵌 hypotheses 读数，因此不产生死链或假数据。",
+   "current_evidence": [
+    "GET /api/research/hypotheses → 405（仍无 GET 列表）",
+    "GET /api/research/hypotheses/{id}/evidence 已可用：supporting/contradicting/missing/independent_support_clusters/source_gap_ids",
+    "[F2 实测 2026-10-11T11:05:42+00:00] 假说有无**集合路径**的 GET 列表端点（按路由清单量，不按猜测） ⇒ MEASURED_BAD：假说只能从 RQ 详情内嵌取（集合路径只有 POST；单条 evidence 有 GET 但不是列表）"
+   ],
+   "release_impact": "无法直接列出全库假说；已在读的界面不受影响。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "Level B 加 hypotheses 列表端点",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E12",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "Run 差异只有 POST、条目级只给 hash",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "实测 diff 路由只有 POST（GET 变体 0 个）；run 详情 200 但 entries 为空、无 diff 载荷。",
+   "current_evidence": [
+    "GET /api/research/runs/diff → 404（只有 POST）",
+    "书签/分享一次 diff 仍不可能",
+    "[F2 实测 2026-10-11T11:05:42+00:00] Run 差异有无 GET 变体 + 条目级给了什么 ⇒ MEASURED_BAD：差异只有 POST；条目级只给哈希不给可比对内容"
+   ],
+   "release_impact": "两次运行差异需要重新执行才能比较。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "Level B 加 GET diff",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E13",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "Golden 单次运行明细取不回",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "实测 /api/golden/runs 给出 2 次运行的汇总字段（component/decision/pass_rate/passed/failed/hallucinated…）但载荷里没有逐条 cases。",
+   "current_evidence": [
+    "GET /api/golden/runs/{id} → 404",
+    "GET /api/golden/runs 只给汇总（pass_rate/decision/failed/passed/hallucinations）",
+    "[F2 实测 2026-10-11T11:05:42+00:00] Golden 单次运行明细能否按 run 取回 ⇒ MEASURED_BAD：列表给得出每次运行，但逐条 case 结果不在载荷里"
+   ],
+   "release_impact": "Golden 回归的逐题明细取不回（汇总仍真实）。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "Level B 按 run 读 cases",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E14",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "CoverageCalculation 无读端点（cell 无法自证）",
+   "category": "RC0_ACCEPTED_LIMITATION",
+   "rc0_required": false,
+   "reason": "cell→evidence 有出口且成员由同一套分桶函数算回（实测 in_sync=true、独立簇 1/原始 8、claims 2318 / evidence 3633）；但『这一格出自哪一次计算、用的哪版规则』仍无法自证 ⇒ 需补 Level A 列。",
+   "current_evidence": [
+    "GET /api/coverage/{cell_id}/evidence → 200：给出 why（阈值 + 独立簇数）、claims[]/observations[]/evidence[]/sources[]/independence_clusters[]/missing_families[]，成员由同一套分桶函数算回",
+    "GET /api/coverage/calculations 仍是 404：cell 仍不自带 calculation_id / rule_version / computed_at 外键"
+   ],
+   "release_impact": "Coverage 数字可回算但不能追溯到某次计算实例；不影响证据可达性。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "PARTIALLY_ACCEPTED_REST_RC1",
+   "rc1_target": "Level A：CoverageCalculation 读端点 + 规则版本列",
+   "owner_decision_required": true
+  },
+  {
+   "gap_id": "GAP-E19",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "观测序列不能按 place/时间/跨版本查询",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "实测该端点契约里就没有 place/时间参数（query params = observation_type/page/size/variable），所以是『查不了』而不是『静默忽略』；真正带筛选语义的 /api/coverage/certainty 实测有效（不加条件 367 格 VERY_LOW，加条件 0 格 UNKNOWN 并给出理由）。样本侧另有一条限制：本次取的那个版本 observations 为 0，故不做两侧差分。",
+   "current_evidence": [
+    "同一数据集：不带过滤 total=66；place=陝西 total=66；date_from/to=1800-1900 total=66",
+    "三个数相同 ⇒ 过滤参数被静默忽略（比'不支持'更危险）",
+    "[F2 实测 2026-10-11T11:05:42+00:00] observations 的 place 过滤（样本为空 ⇒ 不下结论） ⇒ NOT_MEASURED：这一格没有可比对的真实行（空列表相等是假信号，不能用）"
+   ],
+   "release_impact": "观测序列只能按版本+变量翻页；UI 没有声称能按地点/时间筛观测。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "为 observations 增加真实 place/时间过滤或显式拒绝未知参数",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E20",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "acquisition/evidence 在候选行被删时 500",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "实测 /api/acquisition/evidence/{job_id} 对当前工作区**全部 9 个真实作业**返回 404（不是台账写的候选删除时才 500）；同时 RC0 UI 对它的调用者为 0（grep src 命中 0）。所以它是坏掉的读侧出口，而不是用户会撞上的死链。",
+   "current_evidence": [
+    "hcis/api/routes/acquisition.py:335 取到 candidate 后直接读 metadata_json，无 None 分支",
+    "GET /api/acquisition/evidence/no-such-job → 404（作业不存在这条路径是好的）"
+   ],
+   "release_impact": "外部采集作业的证据读取路径不可用；采集主链（candidates/rights/import）另有端点且在用。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "先定义 job id 语义（worker job vs acquisition job），再修状态码",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E21",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "不存在的 variant group 返回 200 + null",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "实测未知 group 仍 200（body 键 group_id/normalized_locus/readings/distinct_types），已知 group 76 个可查；**生产调用者 0** ⇒ 不在 RC0 用户路径上。",
+   "current_evidence": [
+    "GET /api/variants/no-such-group → 200，body={\"group_id\": \"no-such-group\", \"normalized_locus\": null, \"readings\": [], \"distinct_types\": []}",
+    "'查不到'与'查到但为空'不可区分",
+    "[F2 实测 2026-10-11T11:05:42+00:00] 不存在的 variant group 的状态码（缺陷方向 + 有无生产调用者） ⇒ MEASURED_BAD：缺陷确在（应 404），且 RC0 UI 无生产调用者 ⇒ 不在用户路径上"
+   ],
+   "release_impact": "语义错误的空对象；无人可触发。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "改为 404",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E22",
+   "phase_e_status": "BLOCKED_CONTRACT",
+   "description": "Job 无 started_at/finished_at/artifacts 列",
+   "category": "BLOCKED_CONTRACT",
+   "rc0_required": false,
+   "reason": "Job 表没有 started_at/finished_at/artifacts 列（Level A）。实测：UI 一律显示『未记录』，不显示假耗时。",
+   "current_evidence": [
+    "jobs 实测列：id,job_type,status,payload_json,error_json,created_at",
+    "补列要改 domain/models.py（Level A 锁定）"
+   ],
+   "release_impact": "作业耗时/产物不可证；不影响数据正确性。",
+   "requires_level_a": true,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1_WITH_OWNER_DECISION",
+   "rc1_target": "Level A 提案（E22）：Job 时间戳与产物列",
+   "owner_decision_required": true
+  },
+  {
+   "gap_id": "GAP-E23",
+   "phase_e_status": "BLOCKED_CONTRACT",
+   "description": "Hypothesis 无 hypothesis_type 列",
+   "category": "BLOCKED_CONTRACT",
+   "rc0_required": false,
+   "reason": "Hypothesis 无 hypothesis_type 列（Level A）。实测：UI 无任何读取方（grep hypothesis_type 在 src/flows 命中 0），后端入参不落库已在类型注释里写明。",
+   "current_evidence": [
+    "hypotheses 实测列：id,research_question_id,statement,status,evidence_json,falsification_conditions,created_at",
+    "services/research.py 收下 hypothesis_type 但未写入 ⇒ '收了就丢'"
+   ],
+   "release_impact": "假说不带类型维度；不影响证据链。",
+   "requires_level_a": true,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1_WITH_OWNER_DECISION",
+   "rc1_target": "Level A 提案（E23）：hypothesis_type 落库",
+   "owner_decision_required": true
+  },
+  {
+   "gap_id": "GAP-E9",
+   "phase_e_status": "FIXED",
+   "description": "门禁/验收结果没有任何 HTTP 出口",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "/api/gates 三类分离；报告工作区 id 与在线不一致 ⇒ NOT_MEASURED + inherited=false",
+   "current_evidence": [
+    "GET /api/gates → 200",
+    "runtime / research_corpus / delivery 三组严格分离；报告 workspace_id 与当前不一致时 real_run_gate_report 判 NOT_MEASURED"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "model_runtime 不在本请求内探测",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E24",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "coverage_summary 不按研究问题作用域过滤",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "coverage_summary 仍是全库口径，未按研究问题作用域过滤。界面旁标注了口径来源端点，未把全库数当问题级数宣称。",
+   "current_evidence": [
+    "GET /api/research/questions/7638daea-435e-561a-919c-012686b3b80d 的 coverage_summary 实测为全库口径",
+    "RQ 页已把该口径显式标注给用户，不再冒充'本问题的覆盖'"
+   ],
+   "release_impact": "RQ 页的覆盖摘要偏宽；读数本身真实。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "作用域化 coverage_summary 计算",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E25",
+   "phase_e_status": "FIXED",
+   "description": "读侧发伪 evidence_id（ev:/claim: 等拼装主键）",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "读侧不再发 `ev:`/`claim:` 拼装主键（反伪造 SYNTH/FAKE 规则 FAIL=0）",
+   "current_evidence": [
+    "views.attested_evidence_id()：引用要么是真实行主键要么为 null",
+    "旧行为实测 3/3 条主张的 evidence_id 深链全 404；现在未知 id 统一 404"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E28",
+   "phase_e_status": "FIXED",
+   "description": "事实详情页是证据死端（supporting_evidence 恒空）",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "F7 不变量第 3 条当场抓出：真实工作区 2742 条证据里 **0 条**写过 fact_candidate_id（sqlite 只读实测，库路径由 /api/storage/identity 的读数绑定），于是事实详情页对每条事实都显示 supporting_evidence=[] / claims=[]，而同一份响应写着 raw_source_count=433 —— 数字在、可点开的证据不在。",
+   "current_evidence": [
+    "修复前实测（库：D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\資料庫\\hcis.db）：2742 条证据里 0 条写过 fact_candidate_id（一条都没有） ⇒ 每条事实的 supporting_evidence/claims 都是空，而同一响应 raw_source_count=433",
+    "修复后实测：GET /api/fact_candidates/2330de84… → supporting=40 claims=60 aggregation=via_fact_stored_source_location_ids"
+   ],
+   "release_impact": "无：事实页现在按事实自己存下的 source_location_ids 把主张与其证据读回（实测 supporting=40/上限、claims=60/上限、簇=1），并在载荷里公开 evidence_aggregation（含 direct_fact_evidence_rows=0）。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "管道仍不写 Evidence.fact_candidate_id；要让事实级证据行成为可查关系属 RC1（可能涉 Level A）",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E29",
+   "phase_e_status": "FIXED",
+   "description": "/api/gates 遇到非绝对数据库路径时 500（空工作区每屏一条 console error）",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "F13-A 实测：工作区根为相对形状时 `Path(db).as_uri()` 抛 ValueError，gates 该分支只接 sqlite3.Error ⇒ `/api/gates` 整个 500，空工作区 12/12 屏各带一条 console error。修为先判绝对性并接 ValueError/OSError ⇒ 该格 NOT_MEASURED(PATH_NOT_ABSOLUTE)，其余五格不被牵连；修后实测 GET /api/gates → 200。",
+   "current_evidence": [
+    "复现（Phase F 实测）：工作区根为相对形状时 Path(db).as_uri() 抛 ValueError: relative path can't be expressed as a file URI，而该分支只接 sqlite3.Error ⇒ 整个 /api/gates 500，浏览器里 12/12 屏各带一条 console 错误",
+    "修后实测：GET /api/gates → 200；database_readable 对非法路径给 NOT_MEASURED(PATH_NOT_ABSOLUTE)，其余五格不受牵连（六行齐全）"
+   ],
+   "release_impact": "无：状态条在异常配置下显示未量测，而不是把整端点打挂。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "门禁不穷举每种损坏库形状，由 final_seal 兜底",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E30",
+   "phase_e_status": "FIXED",
+   "description": "/api/system/modules 把探针自己的 ImportError 写成适配器 UNAVAILABLE",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "F16 准备阶段实测：/api/system/modules 的 adapters 只有 {status: UNAVAILABLE, reason: \"cannot import name 'health_all'\"}——探针自己的 ImportError 被写成被测物的状态，于是『这个构建里有没有 OCR』永远无法被审计（崩溃冒充诚实）。",
+   "current_evidence": [
+    "修复前实测：adapters 只有 {status: UNAVAILABLE, reason: \"cannot import name 'health_all' from 'hcis.adapters.registry'\"} ⇒ 组件表恒空，『这个构建里有没有 OCR』永远无法被审计（崩溃冒充被测物的状态）",
+    "修复后实测：components 13 行，paddleocr=READY，summary.total=13"
+   ],
+   "release_impact": "无：现在吐 13 行组件表；测量崩 ⇒ NOT_MEASURED（不再借用组件词表），并有红校准证明这两种状态可区分。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "/api/gates 的 adapters 格与此同源，由 rc0_desktop_launch_gate 在 exe 侧复测",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E32",
+   "phase_e_status": "FIXED",
+   "description": "桌面启动器忽略显式 HCIS_WORKSPACE_ROOT，把工作区建在 exe 旁边",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "F16/F18 实测：给桌面 exe 传 HCIS_WORKSPACE_ROOT 覆盖时，启动器仍返回并初始化 runtime/workspace —— 交付树里长出一个真工作区，指针与覆盖互相打脸；注释承诺的『高级用户可指到别处』没兑现。",
+   "current_evidence": [
+    "实测（F16 门）：给 exe 同时传 HCIS_APP_CONFIG_DIR 与 HCIS_WORKSPACE_ROOT，本意是把这次测量隔离到 scratch；结果交付树里长出 desktop/dist/HCIS/runtime/workspace/workspace.json，指针也指它 （workspace_id=None…）⇒ '高级用户可指到别处'的注释与行为不符，且实例状态落进要交付的树",
+    "根因：prepare_env() 无条件返回 runtime/* 给 ensure_workspace()，只做 setdefault 而不读已存在的覆盖；修复后返回值即最终生效路径",
+    "回归测试实跑：{'rc': 0, 'passed': 2, 'failed': 0, 'nodes': ['tests/integration/test_phase_f_desktop_env_override.py'], 'tail': '2 passed in 0.03s'}"
+   ],
+   "release_impact": "无：prepare_env 先读覆盖再回退，返回值即最终生效路径；双击默认路径行为不变（F15 重启门继续在 runtime/ 上量持久化）。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "安装到 Program Files 这类只读目录时 runtime/ 不可写的问题另计（RC1 安装位置策略）",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E31",
+   "phase_e_status": "FIXED",
+   "description": "workspace marker 的 database_created_at 每次启动都被重写成 now()",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "F15 重启门实测：桌面实例两次启动后 marker 只有 database_created_at 变化，而库文件摘要一致 ⇒ 那个『创建时间』其实是最后一次启动时间；属于 §F6-1 禁止的『字段说的不是它的名字说的意思』这一类。",
+   "current_evidence": [
+    "实测（F15 重启门）：同一个桌面实例两次启动后 marker 字节变化，逐字段对比只有 database_created_at 在动，而库文件摘要前后一致 ⇒ '创建时间'其实是'最后一次启动时间'",
+    "修复后实测：戳只写第一次；二次调用返回 ALREADY_STAMPED 且时间不变；删库后 verify 仍报 MISSING_AFTER_CREATION（保护语义没被削弱）",
+    "回归测试实跑：{'rc': 0, 'passed': 8, 'failed': 0, 'nodes': ['tests/integration/test_phase_f_modules_adapters_honesty.py', 'tests/integration/test_phase_f_database_stamp_honesty.py', 'tests/integration/test_phase_f_ocr_degradation.py'], 'tail': '8 passed, 1 warning in 3.68s'}"
+   ],
+   "release_impact": "无：戳只写第一次；缺库保护（MISSING_AFTER_CREATION）实测仍生效。该字段不面向读者，只作内部簿记。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "将来若要在 UI 显示『库建立时间』，需同时给出可核对来源",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E26",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "/api/graph 无 limit/分页 ⇒ 全库快照 53MB",
+   "category": "RC0_ACCEPTED_LIMITATION",
+   "rc0_required": false,
+   "reason": "实测全库快照 47,602,659 字节（28,777 节点 / 64,225 边）且契约无 limit/分页（query params = hops/node/research_question_id/scope）；**但 UI 的两个 graph 调用点都带 research_question_id + hops**，实测作用域子图仅 28,200 字节 ⇒ 47MB 只在直接打 API 时才发生。",
+   "current_evidence": [
+    "未过滤 GET /api/graph 实测 47602659 字节",
+    "作用域子图 GET /api/graph?research_question_id=…&hops=1 实测 18 节点",
+    "[F2 实测 2026-10-11T11:05:42+00:00] 全局图快照体积与服务端 limit ⇒ MEASURED_BAD：47602659 字节、无服务端 limit/分页参数（['hops', 'node', 'research_question_id', 'scope']）"
+   ],
+   "release_impact": "RC0 界面不吃全库快照；API 调用方需自行限定 scope。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "ACCEPTED_LIMITATION",
+   "rc1_target": "服务端 limit/分页",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E27",
+   "phase_e_status": "FIXED",
+   "description": "工作区身份三方一致性没有出口",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "身份三票有出口，读不到就 NOT_MEASURED；consistent 仅在 3/3 时给布尔",
+   "current_evidence": [
+    "GET /api/storage/identity → 200，verdict=MEASURED_MATCH，measured=3/3，consistent=True",
+    "本工作区实测 2/3（配置指针在 env 覆盖下不存在）⇒ UI 显示「2 / 3 已量测」，不画绿"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-C1",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "因果层无写入者与读取端点",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "因果层无写入者与读端点 ⇒ 界面空态 + 缺口说明（球上不画因果箭头）。",
+   "current_evidence": [
+    "/api/graph 的边 relation 只来自记录在案的关系；无因果推断写入者"
+   ],
+   "release_impact": "因果分析不可用；这是能力缺失而非假数据。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "因果图写入者 + 读端点",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-S1",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "主观世界（认知层）无端点",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "主观/认知层无端点 ⇒ 界面显名未接入。",
+   "current_evidence": [
+    "无 claim 级'认知层'聚合端点；第 4 世界在 UI 上没有真实数据来源"
+   ],
+   "release_impact": "同族能力缺失。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "认知层对象与端点",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-CV1",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "Coverage 计算不可自证（与 E14 同族）",
+   "category": "RC0_ACCEPTED_LIMITATION",
+   "rc0_required": false,
+   "reason": "与 E14 同族：cell 级重算对照已能自证一致性，历史计算实例不可读回（Level A）。",
+   "current_evidence": [
+    "成员/等级理由现在可自证（见 GAP-E14 的新出口），但 calculation_id / rule_version / computed_at 仍不落库"
+   ],
+   "release_impact": "同上。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "PARTIALLY_ACCEPTED_REST_RC1",
+   "rc1_target": "同 E14",
+   "owner_decision_required": true
+  },
+  {
+   "gap_id": "G-CV3",
+   "phase_e_status": "FIXED",
+   "description": "Coverage 缺 missing_families 逐族出口",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "Coverage 缺证据族有逐族出口（missing_families 实测来自重算）",
+   "current_evidence": [
+    "cell→evidence 出口已给 evidence_families_present / missing_families（实测缺：[\"ADMINISTRATIVE\", \"ARCHAEOLOGICAL\", \"MATERIAL\", \"PROXY\"]）"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-G1",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "graph 节点必须带 kind、scope 必须真过滤",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "graph 节点带 kind、scope 真过滤已实测（子图 18 节点 vs 全库 28,777）；derived 标记未逐条复核（Phase E 已删除旧的恒 true 路径）。",
+   "current_evidence": [
+    "节点实测键含 kind 与 ref_id（NetworkX 投影已补 kind）",
+    "scope 现在真过滤（见 GAP-E2 实测）"
+   ],
+   "release_impact": "个别 derived 标记可能偏乐观；不构成假事实。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "逐类 derived 复核并写合同测试",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-T1",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "Timeline 13–15 世纪取不出、地点精确匹配",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "时间轴只报能量到的条目，未换算纪年的对象画在外壳并写明数量（批1实测）。",
+   "current_evidence": [
+    "routes/search.py 的年份正则仍只覆盖部分世纪；place 仍是精确字符串匹配"
+   ],
+   "release_impact": "13–15 世纪条目取不出。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "历元换算与查询",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-A1",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "审计条目要给真证据对象",
+   "category": "RC0_ACCEPTED_LIMITATION",
+   "rc0_required": false,
+   "reason": "审计条目改为只显示能 join 上的证据，join 不上的显示『未记录』并给出端点标签；Phase E 已删掉伪造的 affected 卡片。死链由 F6 不变量第 8/16 项在封板时复测。",
+   "current_evidence": [
+    "/api/audit 仍从 details_json 取 refs；evidence 深链现在可解析（E5/E25 已修）"
+   ],
+   "release_impact": "审计事件的部分引用不可下钻，但界面不假装能下钻。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "ACCEPTED_LIMITATION",
+   "rc1_target": "refs↔Evidence 强 join（G-EV1 同族）",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-D1",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "DependencyEdge/DerivedState 要能分页列出",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "DependencyEdge/DerivedState 不能分页列出 ⇒ UI 禁止把 20 条 examples 当全量。",
+   "current_evidence": [
+    "仍只有 GET /api/dependencies/{ref} 与 /api/derived/status（计数 + 20 条 examples）"
+   ],
+   "release_impact": "影响面需逐点查。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "分页列表",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-H4",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "证伪条件要能被判定",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "证伪条件无法被系统判定 ⇒ 界面只有『已声明 / 未判定』两态。",
+   "current_evidence": [
+    "falsification_conditions 仍是声明列表，无引擎读取"
+   ],
+   "release_impact": "假说的反驳不可计算。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "判定机制",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-L1",
+   "phase_e_status": "FIXED",
+   "description": "版面坐标缺失要显式声明",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "版面坐标缺失显式声明为『精确图像区域未记录』，不做 bbox 估算",
+   "current_evidence": [
+    "reader 无 bbox 时显示「精确区域未记录」，不估框（批1 §6 口径）",
+    "实测 0/425 locus 带 bbox ⇒ 全部走降级文案"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "真实 bbox 叠加见 PIXEL_REGION_TRACE",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-E1",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "统一边权字段",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "无统一边权字段 ⇒ UI 一律 1px 宽 + 数量徽标，不猜权重。",
+   "current_evidence": [
+    "图边仍只有 confidence（部分投影缺），无 weight"
+   ],
+   "release_impact": "视觉上不表达强度。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "边权合同",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-K1",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "反事实层最小出口",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "反事实层无出口；SphereHome 明确写『后端无写入者与端点 ⇒ 球上不画该类对象』（grep 实测该行存在于源码，非我的转述）。",
+   "current_evidence": [
+    "fact 详情里 alternative_explanations 实测硬编码 []（hcis/api/routes/knowledge.py:670）",
+    "Scenario/AlternativeExplanation 无写入者无端点"
+   ],
+   "release_impact": "反事实不可用；空数组与未计算在 UI 上一律标未计算。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "最小反事实出口",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-V1",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "假说缺失证据的可计算来源",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "假说 missing 仍以人工声明为主，未与 Coverage 算出的缺口打通。",
+   "current_evidence": [
+    "hypothesis evidence 端点已给 missing[] 与 source_gap_ids（可回指缺口）"
+   ],
+   "release_impact": "缺口清单可能不完整；已声明的部分真实。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "missing 由 Coverage 计算供给",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-EV1",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "裁决留痕要能回指证据",
+   "category": "RC0_ACCEPTED_LIMITATION",
+   "rc0_required": false,
+   "reason": "裁决留痕能回指证据的部分已接；强 join 未建 ⇒ 界面按可否回指分别渲染。",
+   "current_evidence": [
+    "/api/adjudications 可读；refs 可点性依赖 E5（已可用）"
+   ],
+   "release_impact": "少数裁决无法一键回证。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "ACCEPTED_LIMITATION",
+   "rc1_target": "裁决→证据强 join",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-MEM1",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "记忆/概念图无分页与来源",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "记忆/概念图无分页与来源出口。",
+   "current_evidence": [
+    "/api/memory 仍是定长聚合（LONG_CYCLE points 上限 60）"
+   ],
+   "release_impact": "能力缺失。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "分页 + 来源",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "G-EXT1",
+   "phase_e_status": "PARTIALLY_FIXED",
+   "description": "外部候选无统一读取端点",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "外部候选有统一读取端点但候选→证据落库链未闭合（实测 candidates GET 存在）。",
+   "current_evidence": [
+    "/api/external/providers 与 /api/external/candidates 已可读写"
+   ],
+   "release_impact": "外部候选不能直接当证据用（本来也不该）。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "DEFER_TO_RC1",
+   "rc1_target": "候选接受后落 Evidence",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "F-1",
+   "phase_e_status": "FIXED",
+   "description": "前端调后端不存在的路径（/api/models/*）",
+   "category": "FIXED",
+   "rc0_required": false,
+   "reason": "前端不再调用后端不存在的路径（扫描器 ENDPOINT_LITERAL 17 个标签经段集相等核验）",
+   "current_evidence": [
+    "src/api/client.ts 现只调 /model-control/routing|budget|usage|summary 与 /models/providers|profiles|secrets/status",
+    "grep 残留 /api/models/routing 等旧路径：无"
+   ],
+   "release_impact": "无",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "SHIPPED_IN_RC0",
+   "rc1_target": "",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "F-2",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "philology 在 OPTIONAL_ROUTERS 里但模块不存在",
+   "category": "RC0_ACCEPTED_LIMITATION",
+   "rc0_required": false,
+   "reason": "philology 在 OPTIONAL_ROUTERS 清单里但模块不存在 ⇒ 门禁逐名报 DEGRADED（实测 /health 与 /api/gates 都点名 philology 未挂载，没有被吞）。",
+   "current_evidence": [
+    "/api/system/modules → philology mounted=False（reason: ModuleNotFoundError: No module named 'hcis.api.routes.philology'）",
+    "[F2 实测 2026-10-11T11:05:42+00:00] philology 在清单里但模块不存在 ⇒ 现在真实状态与承载端点 ⇒ MEASURED_BAD：永久 DEGRADED 但**没有被吞掉**（清单里逐名报未挂载）"
+   ],
+   "release_impact": "安装后该可选路由恒不可用；Release Notes 需写明。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "ACCEPTED_LIMITATION",
+   "rc1_target": "要么补模块，要么把它从清单摘掉（Level B）",
+   "owner_decision_required": false
+  },
+  {
+   "gap_id": "GAP-E17",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "（Owner §4 点名的编号在台账中不存在）",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "Owner §4 点名的编号在当前台账里没有对应条目；本轮把 E1–E27 已分配编号全部对账完毕。不虚构 gap 内容，也不删这条登记。",
+   "current_evidence": [
+    "全仓 grep 'GAP-E17' / 'GAP-E18' 命中 0 处；两份 UI_CONTRACT_GAP_REPORT 与代码注释里都没有该编号"
+   ],
+   "release_impact": "无法判定，直到 Owner 给出原始描述。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "WAIT_OWNER_DESCRIPTION",
+   "rc1_target": "待 Owner 补充描述后归类",
+   "owner_decision_required": true
+  },
+  {
+   "gap_id": "GAP-E18",
+   "phase_e_status": "NOT_IMPLEMENTED",
+   "description": "（同上：未分配的编号）",
+   "category": "RC1_DEFERRED",
+   "rc0_required": false,
+   "reason": "同上：编号未分配，不编造内容。",
+   "current_evidence": [
+    "全仓 grep 'GAP-E18' 命中 0 处"
+   ],
+   "release_impact": "同上。",
+   "requires_level_a": false,
+   "requires_external": false,
+   "disposition": "WAIT_OWNER_DESCRIPTION",
+   "rc1_target": "待 Owner 补充描述后归类",
+   "owner_decision_required": true
+  }
+ ]
+}

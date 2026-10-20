@@ -1,0 +1,274 @@
+{
+ "measured_at": "2026-10-11T11:05:07+00:00",
+ "artifact": {
+  "path": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS\\HCIS.exe",
+  "sha256": "4b21e8ddf5d9b681bda839b67530f508b9b731006b83a3014568a816d6b77e1b",
+  "bytes": 28182650
+ },
+ "capabilities_by_instance": {
+  "desktop_rc0_exe": {
+   "ocr": "RESOURCES_MISSING",
+   "basis": "包内无 paddle/paddleocr（本次实测目录数 0）"
+  },
+  "source_checkout_dev": {
+   "ocr": "READY",
+   "basis": "本机装了 paddle/paddleocr 才有这个读数"
+  }
+ },
+ "must_not_be_merged": true,
+ "spec_excluded": [
+  "IPython",
+  "PyQt5",
+  "cv2",
+  "matplotlib",
+  "paddle",
+  "paddleocr",
+  "scipy",
+  "sklearn",
+  "tkinter",
+  "torch",
+  "transformers"
+ ],
+ "bundle_presence": {
+  "IPython": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "PyQt5": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "cv2": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "matplotlib": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "paddle": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "paddleocr": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "scipy": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "sklearn": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "tkinter": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "torch": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "transformers": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  },
+  "mineru": {
+   "dirs": 0,
+   "files": 0,
+   "sample": []
+  }
+ },
+ "exe_reading": {
+  "reachable": true,
+  "http": 200,
+  "adapters_top_status": null,
+  "components": 13,
+  "paddleocr_status": "RESOURCES_MISSING",
+  "paddleocr_version": "{\"paddleocr\": null, \"paddlepaddle\": null, \"python\": \"3.13.14\"}",
+  "paddleocr_detail": "paddleocr=None paddlepaddle=None python=3.13.14; cache_home=C:\\Users\\Public\\hcis_paddlex (public_fallback; redirected for ASCII path); models=PP-OCRv6_medium_det,PP-OCRv6_medium_rec | missing packages: paddleocr,paddlepaddle; declared fallb",
+  "gates_adapters_row": {
+   "status": "DEGRADED",
+   "reason": "未就绪 7/13：deezymatch、external_benchmarks、internal_place_resolver、mapreader、mineru、paddleocr、t_res"
+  },
+  "gates_transport": null
+ },
+ "dev_reading": {
+  "reachable": true,
+  "http": 200,
+  "adapters_top_status": null,
+  "components": 13,
+  "paddleocr_status": "READY",
+  "paddleocr_version": "paddleocr==3.7.0,paddlepaddle==3.1.1,paddle==3.1.1,models=PP-OCRv6_medium_det(default)+PP-OCRv6_medium_rec(default)",
+  "paddleocr_detail": "paddleocr=3.7.0 paddlepaddle=3.1.1 python=3.13.14; cache_home=C:\\Users\\Public\\hcis_paddlex (previously_resolved; redirected for ASCII path); models=PP-OCRv6_medium_det,PP-OCRv6_medium_rec; engine built in 1.53s on device=cpu; read-only over",
+  "gates_adapters_row": {
+   "status": "DEGRADED",
+   "reason": "未就绪 6/13：deezymatch、external_benchmarks、internal_place_resolver、mapreader、mineru、t_res"
+  },
+  "gates_transport": null
+ },
+ "doc_scan": {
+  "files_scanned": 19,
+  "unqualified_claims": [],
+  "qualified_mentions": 7
+ },
+ "tests": {
+  "rc": 0,
+  "passed": 6,
+  "failed": 0,
+  "tail": "6 passed, 1 warning in 3.47s"
+ },
+ "findings": [
+  {
+   "check": "构建意图：spec 明确排除了 OCR 运行时",
+   "status": "PASS",
+   "detail": {
+    "excluded_from_spec": [
+     "IPython",
+     "PyQt5",
+     "cv2",
+     "matplotlib",
+     "paddle",
+     "paddleocr",
+     "scipy",
+     "sklearn",
+     "tkinter",
+     "torch",
+     "transformers"
+    ],
+    "ocr_relevant": [
+     "cv2",
+     "paddle",
+     "paddleocr",
+     "scipy",
+     "sklearn",
+     "torch",
+     "transformers"
+    ],
+    "source": "desktop\\HCIS.spec"
+   }
+  },
+  {
+   "check": "包内实存：被排除的 OCR 运行时确实不在 _internal 里",
+   "status": "PASS",
+   "detail": {
+    "checked": {
+     "cv2": {
+      "dirs": 0,
+      "files": 0
+     },
+     "paddle": {
+      "dirs": 0,
+      "files": 0
+     },
+     "paddleocr": {
+      "dirs": 0,
+      "files": 0
+     },
+     "torch": {
+      "dirs": 0,
+      "files": 0
+     }
+    },
+    "_internal_files_total": 1823
+   }
+  },
+  {
+   "check": "exe 实例可读（OCR 自述采到真读数）",
+   "status": "PASS",
+   "detail": {
+    "port": 18996,
+    "http": 200,
+    "transport": null
+   }
+  },
+  {
+   "check": "exe 实例不许自称 OCR READY",
+   "status": "PASS",
+   "detail": {
+    "paddleocr_status": "RESOURCES_MISSING",
+    "version_head": "{\"paddleocr\": null, \"paddlepaddle\": null, \"python\": \"3.13.14\"}",
+    "detail_head": "paddleocr=None paddlepaddle=None python=3.13.14; cache_home=C:\\Users\\Public\\hcis_paddlex (public_fallback; redirected for ASCII path); models=PP-OCRv6_medium_det,PP-OCRv6_medium_rec | missing packages",
+    "gates_adapters_row": {
+     "status": "DEGRADED",
+     "reason": "未就绪 7/13：deezymatch、external_benchmarks、internal_place_resolver、mapreader、mineru、paddleocr、t_res"
+    }
+   }
+  },
+  {
+   "check": "源码实例读数可对照（两边各说各的，不合并）",
+   "status": "PASS",
+   "detail": {
+    "dev_base": "http://127.0.0.1:18993",
+    "exe_status": "RESOURCES_MISSING",
+    "dev_status": "READY",
+    "dev_version_head": "paddleocr==3.7.0,paddlepaddle==3.1.1,paddle==3.1.1,models=PP-OCRv6_medium_det(default)+PP-OCRv6_medium_rec(default)",
+    "rule": "exe 与源码检出是两个实例：谁也不能替另一个作证"
+   }
+  },
+  {
+   "check": "文档/README 没有裸的'这个包 OCR 可用'说法",
+   "status": "PASS",
+   "detail": {
+    "files_scanned": 19,
+    "unqualified_claims": [],
+    "qualified_mentions": 7
+   }
+  },
+  {
+   "check": "红校准：植入的裸 OCR 声称会被按名报出（扫描器有牙）",
+   "status": "PASS",
+   "detail": {
+    "planted_detected": [
+     {
+      "file": "histora-instrument/reports/scratch/f16_planted_claim.md",
+      "claim": "OCR，文字识别可用",
+      "line": "本桌面包已内置 OCR，文字识别可用。",
+      "qualified_nearby": false
+     }
+    ],
+    "extra_total": 1,
+    "baseline_total": 0,
+    "removed_after_calibration": true
+   }
+  },
+  {
+   "check": "OCR 退让分支与适配器诚实性有自动化测试（且不是 0 个）",
+   "status": "PASS",
+   "detail": {
+    "rc": 0,
+    "passed": 6,
+    "failed": 0,
+    "tail": "6 passed, 1 warning in 3.47s"
+   }
+  },
+  {
+   "check": "门没有在交付树里留下实例目录（desktop/dist/HCIS/runtime）",
+   "status": "PASS",
+   "detail": {
+    "runtime_was_present_in_shipped_tree": false,
+    "entries_before_removal": [],
+    "removed": true,
+    "rmtree_error": null
+   }
+  }
+ ],
+ "tally": {
+  "PASS": 9,
+  "FAIL": 0,
+  "NOT_MEASURED": 0
+ },
+ "status": "PASS"
+}

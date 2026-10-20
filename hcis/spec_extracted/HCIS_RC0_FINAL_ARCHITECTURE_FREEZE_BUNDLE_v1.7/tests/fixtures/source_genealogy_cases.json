@@ -1,0 +1,8 @@
+[
+  {
+    "case":"copy_chain",
+    "sources":["A","B","C"],
+    "relations":[["B","COPIES","A"],["C","CITES","B"]],
+    "expected_independent_clusters":1
+  }
+]

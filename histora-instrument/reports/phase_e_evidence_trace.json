@@ -1,0 +1,324 @@
+{
+  "base_url": "http://127.0.0.1:8765",
+  "measured_at": "2026-10-08T13:20:02.003367+00:00",
+  "hops": [
+    {
+      "hop": "research_question",
+      "status": "OK",
+      "population": 1
+    },
+    {
+      "hop": "hypothesis",
+      "status": "OK",
+      "population": 2
+    },
+    {
+      "hop": "graph",
+      "status": "OK",
+      "sample_fact_candidates": 2
+    },
+    {
+      "hop": "fact_candidate",
+      "status": "OK",
+      "facts_with_evidence": 2
+    },
+    {
+      "hop": "evidence",
+      "status": "OK",
+      "attempts": 4,
+      "ok": 4,
+      "statuses": [
+        "OK"
+      ]
+    },
+    {
+      "hop": "claim_or_observation",
+      "status": "OK",
+      "attempts": 4,
+      "ok": 4,
+      "statuses": [
+        "OK"
+      ]
+    },
+    {
+      "hop": "source_location",
+      "status": "OK",
+      "attempts": 4,
+      "ok": 4,
+      "statuses": [
+        "OK"
+      ]
+    },
+    {
+      "hop": "reader",
+      "status": "OK",
+      "attempts": 4,
+      "ok": 4,
+      "statuses": [
+        "OK"
+      ]
+    }
+  ],
+  "walks": [
+    {
+      "research_question_id": "7638daea-435e-561a-919c-012686b3b80d",
+      "question": "崇禎二年京師戒嚴期間，後金／農民軍兵力數字在不同來源間为何不一致？",
+      "hops": [
+        {
+          "hop": "hypothesis",
+          "status": "OK",
+          "count": 2
+        },
+        {
+          "hop": "graph",
+          "status": "OK",
+          "node_count": 1907,
+          "edge_count": 5093,
+          "kinds": {
+            "MENTION": 381,
+            "CLAIM": 439,
+            "EVIDENCE": 7,
+            "EVENT": 234,
+            "SOURCE_VERSION": 9,
+            "SOURCE": 1,
+            "LOCATION": 425,
+            "FACT_CANDIDATE": 2,
+            "DERIVED": 404,
+            "UPSTREAM": 5
+          },
+          "fact_candidates": 2,
+          "matched": 1907,
+          "reason": null
+        },
+        {
+          "hop": "fact_candidate",
+          "status": "OK",
+          "fact_id": "2330de84-cb24-5393-a249-729d47447271",
+          "statement": "unassigned · UNCLASSIFIED（由记录字段拼装，非原文句子）",
+          "status_value": "DISPUTED",
+          "supporting": 40,
+          "contradicting": 40,
+          "raw_source_count": 433,
+          "independent_cluster_count": 1
+        },
+        {
+          "hop": "evidence",
+          "status": "OK",
+          "evidence_id": "a66cfb61-b32d-55f1-bb60-9b984175d8fe",
+          "evidence_type": "SUPPORTS",
+          "origin_kind": "CLAIM",
+          "origin_id": "9ceea1b8-1f03-5e4c-bdd8-c3cf760f16c7",
+          "source_location_id": "0647c12b-7ed1-53cf-9d4d-ef5d2bba725c",
+          "unresolved_reason": null,
+          "fact_candidate_id": "2330de84-cb24-5393-a249-729d47447271",
+          "locator_label": "b46 · chars 4943-4956",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e"
+        },
+        {
+          "hop": "claim_or_observation",
+          "status": "OK",
+          "http_status": 200,
+          "claim_id": "9ceea1b8-1f03-5e4c-bdd8-c3cf760f16c7",
+          "status_value": "ASSERTED",
+          "quote": "則其罪視如柏，俱一體之人。",
+          "source_location_id": "0647c12b-7ed1-53cf-9d4d-ef5d2bba725c",
+          "locus_agrees_with_evidence": true
+        },
+        {
+          "hop": "source_location",
+          "status": "OK",
+          "source_location_id": "0647c12b-7ed1-53cf-9d4d-ef5d2bba725c",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+          "locator_label": "b46 · chars 4943-4956",
+          "text_chars": 13,
+          "text_excerpt": "則其罪視如柏，俱一體之人。",
+          "layer_count": 1,
+          "claims_at_locus": 1,
+          "bbox": null
+        },
+        {
+          "hop": "reader",
+          "status": "OK",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+          "location_count": 425,
+          "layer_count": 425,
+          "source_title": null,
+          "locus_visible": true,
+          "interactions_from_evidence": 2
+        },
+        {
+          "hop": "evidence",
+          "status": "OK",
+          "evidence_id": "614c447b-1bbd-5b85-9fdc-ee601aa672fe",
+          "evidence_type": "SUPPORTS",
+          "origin_kind": "CLAIM",
+          "origin_id": "6986a21f-e381-5bb2-94a3-7925f291fdb2",
+          "source_location_id": "378cf7c9-645a-541c-bd5a-2cd398134e03",
+          "unresolved_reason": null,
+          "fact_candidate_id": "2330de84-cb24-5393-a249-729d47447271",
+          "locator_label": "b70 · chars 6846-6854",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e"
+        },
+        {
+          "hop": "claim_or_observation",
+          "status": "OK",
+          "http_status": 200,
+          "claim_id": "6986a21f-e381-5bb2-94a3-7925f291fdb2",
+          "status_value": "ASSERTED",
+          "quote": "姑從輕罰俸一年。",
+          "source_location_id": "378cf7c9-645a-541c-bd5a-2cd398134e03",
+          "locus_agrees_with_evidence": true
+        },
+        {
+          "hop": "source_location",
+          "status": "OK",
+          "source_location_id": "378cf7c9-645a-541c-bd5a-2cd398134e03",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+          "locator_label": "b70 · chars 6846-6854",
+          "text_chars": 8,
+          "text_excerpt": "姑從輕罰俸一年。",
+          "layer_count": 1,
+          "claims_at_locus": 1,
+          "bbox": null
+        },
+        {
+          "hop": "reader",
+          "status": "OK",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+          "location_count": 425,
+          "layer_count": 425,
+          "source_title": null,
+          "locus_visible": true,
+          "interactions_from_evidence": 2
+        },
+        {
+          "hop": "fact_candidate",
+          "status": "OK",
+          "fact_id": "e4548a87-4d75-5668-9ab5-725a63465031",
+          "statement": "黃衣稱 · UNCLASSIFIED（由记录字段拼装，非原文句子）",
+          "status_value": "DISPUTED",
+          "supporting": 1,
+          "contradicting": 1,
+          "raw_source_count": 2,
+          "independent_cluster_count": 1
+        },
+        {
+          "hop": "evidence",
+          "status": "OK",
+          "evidence_id": "e413ca32-e98d-5658-9007-2df6e87a0b33",
+          "evidence_type": "SUPPORTS",
+          "origin_kind": "CLAIM",
+          "origin_id": "8fb8b055-2de9-5906-9baf-d48ea2ef3f4e",
+          "source_location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+          "unresolved_reason": null,
+          "fact_candidate_id": "e4548a87-4d75-5668-9ab5-725a63465031",
+          "locator_label": "b9 · chars 136-170",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e"
+        },
+        {
+          "hop": "claim_or_observation",
+          "status": "OK",
+          "http_status": 200,
+          "claim_id": "8fb8b055-2de9-5906-9baf-d48ea2ef3f4e",
+          "status_value": "REPORTED",
+          "quote": "萬曆四十四年丙辰，大清朝建元天命，指中國為南朝，黃衣稱朕，是為太祖。",
+          "source_location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+          "locus_agrees_with_evidence": true
+        },
+        {
+          "hop": "source_location",
+          "status": "OK",
+          "source_location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+          "locator_label": "b9 · chars 136-170",
+          "text_chars": 34,
+          "text_excerpt": "萬曆四十四年丙辰，大清朝建元天命，指中國為南朝，黃衣稱朕，是為太祖。",
+          "layer_count": 1,
+          "claims_at_locus": 2,
+          "bbox": null
+        },
+        {
+          "hop": "reader",
+          "status": "OK",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+          "location_count": 425,
+          "layer_count": 425,
+          "source_title": null,
+          "locus_visible": true,
+          "interactions_from_evidence": 2
+        },
+        {
+          "hop": "evidence",
+          "status": "OK",
+          "evidence_id": "6fc5f007-c378-52e7-bd0d-12e07f2d4fe6",
+          "evidence_type": "CONTRADICTS",
+          "origin_kind": "CLAIM",
+          "origin_id": "fa04f636-47ae-5781-8fd8-3e383bfb8c4c",
+          "source_location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+          "unresolved_reason": null,
+          "fact_candidate_id": "e4548a87-4d75-5668-9ab5-725a63465031",
+          "locator_label": "b9 · chars 136-170",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e"
+        },
+        {
+          "hop": "claim_or_observation",
+          "status": "OK",
+          "http_status": 200,
+          "claim_id": "fa04f636-47ae-5781-8fd8-3e383bfb8c4c",
+          "status_value": "REPORTED",
+          "quote": "萬曆四十四年丙辰，大清朝建元天命，指中國為南朝，黃衣稱朕，是為太祖。",
+          "source_location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+          "locus_agrees_with_evidence": true
+        },
+        {
+          "hop": "source_location",
+          "status": "OK",
+          "source_location_id": "4bdf4cf5-1ba8-599b-bef9-13eb6cceabb3",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+          "locator_label": "b9 · chars 136-170",
+          "text_chars": 34,
+          "text_excerpt": "萬曆四十四年丙辰，大清朝建元天命，指中國為南朝，黃衣稱朕，是為太祖。",
+          "layer_count": 1,
+          "claims_at_locus": 2,
+          "bbox": null
+        },
+        {
+          "hop": "reader",
+          "status": "OK",
+          "version_id": "f05f044b-94bf-486a-8714-23bb91e3279e",
+          "location_count": 425,
+          "layer_count": 425,
+          "source_title": null,
+          "locus_visible": true,
+          "interactions_from_evidence": 2
+        }
+      ],
+      "graph_alternative_hypotheses": [
+        "1fef5cf8-8adb-5f8e-8aed-e1cedbc2d0cd",
+        "4269e6b9-e038-5cc9-9563-8b68b1b4118f"
+      ],
+      "graph_unresolved_refs": []
+    }
+  ],
+  "unresolved_refs": [],
+  "break_points": [],
+  "population": {
+    "fact_candidates": {
+      "status": 200,
+      "returned": 1000,
+      "total": null
+    },
+    "claims": {
+      "status": 200,
+      "returned": 1000,
+      "total": null
+    },
+    "coverage": {
+      "status": 200,
+      "returned": 395,
+      "total": 395
+    }
+  },
+  "api_errors": [],
+  "http_calls": 24
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>A 与 B2 的真实差别</title>
+<style>
+:root{--ink:#191c20;--ink2:#5f666d;--ink3:#9aa0a6;--line:#e6e2d9;--bg:#f4f2ee;--accent:#8f3620;
+ --sans:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;--serif:"Songti SC","Source Han Serif SC",SimSun,serif;
+ --mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans)}
+.hd{padding:40px 64px 22px}
+.hd h1{margin:0;font:400 26px var(--serif)}
+.hd p{margin:10px 0 0;font:13.5px var(--sans);color:var(--ink2);max-width:1060px}
+.hd b{color:var(--accent);font-weight:500}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:8px 64px 26px}
+.p{background:#fff;border:1px solid var(--line);overflow:hidden}
+.p.rec{border:1.5px solid var(--accent)}
+.p img{width:100%;display:block;border-bottom:1px solid var(--line);cursor:zoom-in}
+.p .b{padding:14px 18px 18px}
+.p .tag{font:11px var(--mono);letter-spacing:.12em;color:var(--ink3)}
+.p h3{margin:5px 0 0;font:400 18px var(--serif)}
+.p p{margin:7px 0 0;font:13px/1.7 var(--sans);color:var(--ink2)}
+table{width:calc(100% - 128px);margin:0 64px;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font:13px/1.65 var(--sans);vertical-align:top}
+th{background:#eceae4;font:11px var(--mono);letter-spacing:.1em;font-weight:400;color:var(--ink2)}
+td:first-child{font:12px var(--mono);color:var(--ink3);width:118px}
+td b{color:var(--accent);font-weight:500}
+.note{margin:24px 64px 46px;padding:18px 22px;background:#fff;border-left:2px solid var(--accent);font:13.5px/1.85 var(--sans);color:var(--ink2)}
+.note h4{margin:0 0 8px;font:400 15px var(--serif);color:var(--ink)}
+</style></head><body>
+<div class="hd">
+  <h1>A 与 B 的真实差别（旧 B 已废）</h1>
+  <p>你问得对：旧 A / 旧 B 右侧信息栏是<b>同一份 DOM</b>，只差明暗与球的尺寸——那是换肤。差别必须落在<b>信息什么时候出现</b>。左＝A（常驻），中＝B2 空场（无常驻），右＝B2 选中（信息长在节点上）。</p>
+</div>
+<div class="row">
+  <div class="p rec"><a href="renders/a-air.png" target="_blank"><img src="renders/a-air.png"></a>
+    <div class="b"><div class="tag">A · 留白 · 常驻式</div><h3>信息一直在右边</h3>
+      <p>球 + 固定信息栏。三张数字、主张、证据链、433→1 永远在屏上。稳定、可扫读，但一屏永远有约 18 项。</p></div></div>
+  <div class="p"><a href="renders/b2-field-idle.png" target="_blank"><img src="renders/b2-field-idle.png"></a>
+    <div class="b"><div class="tag">B2 · 场上之物 · 空场态</div><h3>只剩问题与球</h3>
+      <p>没有信息栏、没有数字条。未选中时屏上只有：问题、64 个节点、一行脚注。<b>约 4 项</b>。</p></div></div>
+  <div class="p"><a href="renders/b2-field-selected.png" target="_blank"><img src="renders/b2-field-selected.png"></a>
+    <div class="b"><div class="tag">B2 · 选中态</div><h3>卡片长在节点上</h3>
+      <p>点一个节点，卡片锚定在它自己的坐标处，其余退到背景但仍可辨。<b>位置即语义</b>：你始终知道这条证据在空间的哪里。</p></div></div>
+</div>
+<table>
+<tr><th>轴</th><th>A 常驻</th><th>B2 在场</th></tr>
+<tr><td>信息栏</td><td>右侧固定，永不消失</td><td><b>没有信息栏</b>，卡片由选择产生</td></tr>
+<tr><td>未选中时屏上内容</td><td>约 18 项</td><td><b>约 4 项</b>（问题 / 球 / 脚注 / 品牌）</td></tr>
+<tr><td>对象与空间的关系</td><td>脱钩：卡片在右，节点在左</td><td><b>锚定</b>：卡片就在节点旁边，用引线相连</td></tr>
+<tr><td>多对象比较</td><td>好（列表常驻，可回看）</td><td>差（一次一个，比较要来回点）</td></tr>
+<tr><td>长时间阅读</td><td>舒适，视线有落点</td><td>沉浸，但缺"我在看哪些"的总览</td></tr>
+<tr><td>新手引导</td><td>强（一切可见）</td><td>弱（要理解"点节点才有东西"）</td></tr>
+<tr><td>与知识球的关系</td><td>球是一个面板</td><td><b>球就是界面本身</b></td></tr>
+<tr><td>实现代价</td><td>低（常规栅格）</td><td>中（锚定卡片需避让边界、随旋转跟随、多选态另设）</td></tr>
+</table>
+<div class="note">
+<h4>我的判断</h4>
+两者不是"哪个更好看"，而是<b>默认给多少信息</b>的取舍。A 适合当主骨架（研究要反复比较，常驻列表有实际价值）；B2 的"锚定卡片"适合当<b>球投影里的专属交互</b>——在「场」里选中节点时不要跳到右栏，而是就地展开。
+<br><br>所以建议不是二选一，而是：<b>A 的骨架 + 把 B2 的锚定卡片用进「场」投影</b>，再加 C 的整页阅读做「文」投影。你要是就想选一个，我按你选的做，其余两条不留。
+</div>
+</body></html>

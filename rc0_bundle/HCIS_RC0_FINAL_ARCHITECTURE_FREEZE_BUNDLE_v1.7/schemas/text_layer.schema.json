@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TextLayer v1",
+  "type": "object",
+  "required": [
+    "layer_id",
+    "layer_type",
+    "language"
+  ],
+  "properties": {
+    "layer_id": {
+      "type": "string"
+    },
+    "layer_type": {
+      "enum": [
+        "ORIGINAL_IMAGE",
+        "TRANSCRIPTION",
+        "OCR",
+        "NORMALIZED_TEXT",
+        "TRANSLATION",
+        "MODERN_LANGUAGE_EXPLANATION"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "script": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent_layer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generated_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Histora 效果图 V2 · 浑仪 墨金</title>
+<script src="data.js"></script><script src="common.js"></script>
+<style>
+:root{
+  --bg:#04070c; --bg-2:#080d14; --bg-3:#0c131c; --rule:#1a2530; --rule-2:#243244;
+  --fg:#dfe7ef; --fg-2:#8fa3b5; --fg-3:#5c7086;
+  --gold:#c9a227; --gold-2:#e8c766; --jade:#4fae8b; --rust:#c96a3f; --violet:#8d7bd4; --rose:#d4666b;
+  --mono:"Cascadia Mono",ui-monospace,Consolas,"Noto Sans Mono",monospace;
+  --sans:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;height:1200px;overflow:hidden;background:var(--bg);color:var(--fg);font:13px var(--sans)}
+/* command bar */
+.bar{height:44px;display:flex;align-items:center;gap:0;border-bottom:1px solid var(--rule);background:var(--bg-2)}
+.bar .brand{padding:0 16px;font:600 12px var(--mono);letter-spacing:.3em;color:var(--gold);border-right:1px solid var(--rule);height:100%;display:flex;align-items:center}
+.bar .seg{padding:0 13px;height:100%;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--rule)}
+.bar .seg i{font:8.5px var(--mono);letter-spacing:.14em;color:var(--fg-3);font-style:normal}
+.bar .seg b{font:600 12px var(--mono);color:var(--fg)}
+.bar .grow{flex:1;padding:0 14px;min-width:0}
+.bar .grow i{font:8.5px var(--mono);letter-spacing:.14em;color:var(--fg-3);font-style:normal;display:block}
+.bar .grow b{font:14px var(--serif);color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{display:grid;grid-template-columns:38px minmax(0,1.5fr) 372px;height:1122px}
+.icons{border-right:1px solid var(--rule);background:var(--bg-2);padding-top:10px}
+.icons div{height:34px;margin:0 8px 4px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;
+  font:11px var(--mono);color:var(--fg-3)}
+.icons div.on{border-color:var(--gold);color:var(--gold);background:rgba(201,162,39,.07)}
+.main{display:flex;flex-direction:column;min-width:0}
+.stage{flex:1;position:relative;background:radial-gradient(110% 90% at 50% 42%,#0a1420 0%,var(--bg) 70%);overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%}
+.ovl{position:absolute;font:10px var(--mono);color:var(--fg-2);letter-spacing:.06em}
+.ovl.tl{left:16px;top:14px}
+.ovl.tr{right:16px;top:14px;text-align:right}
+.ovl b{color:var(--gold-2)}
+.shells{position:absolute;left:16px;bottom:14px;display:flex;flex-direction:column;gap:3px;font:9.5px var(--mono)}
+.shells span{color:var(--fg-3)}
+.shells span b{color:var(--fg);font-weight:600}
+.key{position:absolute;right:16px;bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;font:9.5px var(--mono);color:var(--fg-2)}
+.key s{width:12px;height:0;border-top:1.5px solid;display:inline-block;vertical-align:middle;text-decoration:none;margin-right:6px}
+/* filmstrip timeline */
+.strip{height:128px;border-top:1px solid var(--rule);background:var(--bg-2);padding:8px 16px 0;position:relative}
+.strip h4{margin:0;font:8.5px var(--mono);letter-spacing:.22em;color:var(--fg-3);text-transform:uppercase}
+.axis{position:absolute;left:16px;right:16px;top:52px;height:1px;background:var(--rule-2)}
+.tick{position:absolute;top:44px;width:1px;height:9px;background:var(--rule-2)}
+.tick i{position:absolute;top:12px;left:-12px;font:9px var(--mono);color:var(--fg-3);width:26px;text-align:center;font-style:normal}
+.ev{position:absolute;top:26px;border-left:1px solid;padding:0 0 0 4px;font:9.5px var(--mono);white-space:nowrap}
+.ev b{display:block;color:var(--fg);font-weight:600;font-size:9px}
+.ev span{color:var(--fg-3)}
+.drop{position:absolute;right:16px;top:26px;font:9.5px var(--mono);color:var(--rust);border:1px solid #3a241a;padding:3px 7px}
+/* right column */
+.side{border-left:1px solid var(--rule);background:var(--bg-2);overflow:hidden;display:flex;flex-direction:column}
+.sec{border-bottom:1px solid var(--rule);padding:10px 13px}
+.sec h5{margin:0 0 7px;font:8.5px var(--mono);letter-spacing:.2em;color:var(--fg-3);text-transform:uppercase;
+  display:flex;justify-content:space-between}
+.sec h5 em{font-style:normal;color:var(--gold)}
+.ladder{display:flex;flex-direction:column;gap:0}
+.ladder div{display:flex;align-items:center;gap:8px;padding:3.5px 0;border-bottom:1px dotted var(--rule);font:10.5px var(--mono);color:var(--fg-3)}
+.ladder div b{color:var(--fg-2);font-weight:400;flex:1}
+.ladder div.on{color:var(--gold-2)}
+.ladder div.on b{color:var(--gold-2);font-weight:700}
+.ladder div u{width:16px;height:1px;background:currentColor;text-decoration:none;opacity:.5}
+.ladder div.on u{height:5px;width:5px;background:var(--gold);border-radius:50%}
+.q{font:15px/1.9 var(--serif);color:#f2ece0;background:var(--bg-3);border-left:2px solid var(--gold);padding:8px 11px}
+.q .hl{color:var(--gold-2);background:rgba(201,162,39,.14)}
+.mono{font:10px var(--mono);color:var(--fg-2);line-height:1.75}
+.mono b{color:var(--fg)}
+.row{display:flex;justify-content:space-between;gap:10px;font:10px var(--mono);color:var(--fg-3);padding:2px 0;border-bottom:1px dotted var(--rule)}
+.row b{color:var(--fg);font-weight:600;text-align:right}
+.row b.g{color:var(--jade)}.row b.r{color:var(--rose)}.row b.a{color:var(--gold-2)}.row b.v{color:var(--violet)}
+.infl{display:flex;align-items:flex-end;gap:10px;margin-top:4px}
+.infl .n{font:700 34px/0.9 var(--mono);color:#fff}
+.infl .n.g{color:var(--jade);font-size:24px}
+.infl .t{font:9px var(--mono);color:var(--fg-3);flex:1}
+.track{height:3px;background:var(--rule);margin-top:6px;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--rust)}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--jade);text-decoration:none}
+.fac{display:grid;grid-template-columns:96px 1fr;gap:9px}
+.fac svg{width:96px;height:132px;background:var(--bg-3);border:1px solid var(--rule)}
+.ocr div{display:flex;gap:6px;font:12px var(--serif);color:#e6ddcb;padding:1px 3px;align-items:baseline}
+.ocr div.on{background:rgba(201,162,39,.14);color:var(--gold-2)}
+.ocr em{font:9px var(--mono);color:var(--fg-3);font-style:normal;min-width:40px;text-align:right}
+.note{font:9.5px/1.6 var(--mono);color:var(--violet);border:1px dashed #2f2a4a;padding:5px 7px;margin-top:8px}
+</style></head><body>
+<div class="bar">
+  <div class="brand">史鑑</div>
+  <div class="grow"><b id="q"></b><i id="sc"></i></div>
+  <div class="seg"><i>CLAIMS</i><b id="c1"></b></div>
+  <div class="seg"><i>INDEP CLUSTERS</i><b id="c2"></b></div>
+  <div class="seg"><i>COVERAGE</i><b id="c3"></b></div>
+  <div class="seg"><i>PROJECTION</i><b id="c4"></b></div>
+  <div class="seg"><i>STORAGE</i><b id="c5"></b></div>
+  <div class="seg" style="border:0"><i>ENDPOINT</i><b style="color:var(--jade)">LIVE :8765</b></div>
+</div>
+<div class="wrap">
+  <div class="icons"><div class="on">球</div><div>证</div><div>时</div><div>地</div><div>文</div><div>因</div><div>缺</div><div>复</div></div>
+  <div class="main">
+    <div class="stage">
+      <canvas id="cv"></canvas>
+      <div class="ovl tl">KNOWLEDGE SPHERE · <b>浑天式投影</b><br>极轴 = 年代 / 经线 = 地点 / 壳层 = 认识论层级</div>
+      <div class="ovl tr" id="subset"></div>
+      <div class="shells" id="shells"></div>
+      <div class="key" id="key"></div>
+    </div>
+    <div class="strip">
+      <h4>时间带 · 已解析条目按 normalized_start 定位（原始历法保留于悬停）</h4>
+      <div class="axis"></div><div id="ticks"></div><div id="evs"></div>
+      <div class="drop" id="drop"></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="sec"><h5>阶 EPISTEMIC LADDER <em id="rungnow"></em></h5><div class="ladder" id="ladder"></div></div>
+    <div class="sec"><h5>对象 · 史料主张 <em>CLAIM</em></h5>
+      <div class="q" id="quote"></div>
+      <div class="mono" id="meta" style="margin-top:7px"></div>
+      <div class="note" id="banner"></div>
+    </div>
+    <div class="sec"><h5>通胀 · RAW vs INDEPENDENT <em>§8</em></h5>
+      <div class="infl"><span class="n" id="raw"></span><span class="n g" id="ind"></span>
+        <span class="t" id="invt"></span></div>
+      <div class="track"><i id="tf"></i><u id="tu"></u></div>
+      <div style="margin-top:8px" id="gen"></div>
+    </div>
+    <div class="sec"><h5>影印几何 · 真实 bbox <em>OCR</em></h5>
+      <div class="fac"><svg id="facsvg" viewBox="0 0 96 132"></svg><div class="ocr" id="ocr"></div></div>
+      <div class="note" id="refuse"></div>
+    </div>
+    <div class="sec" style="border:0"><h5>复现 · RESEARCH RUN <em>2</em></h5><div id="runs"></div></div>
+  </div>
+</div>
+<script>
+const V=window.HISTORA_VIEW,C=V.corpus,Q=V.question||{},cd=V.cd||{},src=cd.source||{},loc=cd.location||{};
+document.getElementById('q').textContent=Q.question||'';
+document.getElementById('sc').textContent='SCOPE '+JSON.stringify(Q.scope||{})+' · STATUS '+Q.status;
+document.getElementById('c1').textContent=C.claims.toLocaleString('en-US');
+document.getElementById('c2').textContent=V.genealogy.independent_cluster_count+' / '+V.genealogy.raw_source_count;
+document.getElementById('c3').textContent=C.coverage_cells+' VERY_LOW';
+document.getElementById('c4').textContent=C.engine+' · '+C.graph_nodes.toLocaleString('en-US')+'N';
+document.getElementById('c5').textContent='READY';
+const LAD=[['RAW','原始史料 Raw Source'],['CLAIM','史料主张 Source Claim'],['OBS','观察 Observation'],
+ ['FACT','事实判定 Fact Judgment'],['INTERP','解释 Interpretation'],['CAUSAL','因果判定 Causal'],
+ ['BEHAV','行为/心理 Behavioral'],['CFT','反事实 Counterfactual']];
+document.getElementById('ladder').innerHTML=LAD.map((l,i)=>
+ `<div class="${i===1?'on':''}"><u></u><b>${l[0]}</b><span style="font:9px var(--sans)">${l[1]}</span></div>`).join('');
+document.getElementById('rungnow').textContent='当前 2 / 8';
+document.getElementById('quote').innerHTML=(V.claim.text||'').replace(/(陰兵亂)/,'<span class="hl">$1</span>');
+document.getElementById('meta').innerHTML=
+ `predicate <b>${cd.claim.predicate||'—'}</b> · status <b>${V.claim.epistemic_status}</b> · conf <b>${V.claim.confidence}</b><br>`+
+ `source <b>${V.short(src.filename,26)}</b> · ${src.privacy_class}<br>`+
+ `locator <b>${loc.block_id} char ${loc.char_start}–${loc.char_end}</b><br>`+
+ `sha256 <b>${(src.sha256||'').slice(0,24)}…</b>`;
+document.getElementById('banner').textContent=(cd.banner||'').split('/')[0].trim()+' — 界面不合并层级';
+document.getElementById('raw').textContent=V.infl.raw;
+document.getElementById('ind').textContent='→'+V.infl.indep;
+document.getElementById('invt').innerHTML=`FactCandidate ${V.id4(V.infl.id)}<br>${V.infl.status} · conf ${V.infl.confidence}<br>候选值 ${V.infl.values.length} 个并存，未强行统一`;
+document.getElementById('tf').style.width='100%';
+document.getElementById('tu').style.left=Math.max(1,100/V.infl.raw)+'%';
+document.getElementById('gen').innerHTML=
+ `<div class="row"><span>raw_source_count</span><b>${V.genealogy.raw_source_count}</b></div>
+  <div class="row"><span>independent_cluster_count</span><b class="a">${V.genealogy.independent_cluster_count}</b></div>
+  <div class="row"><span>relation</span><b class="v">POSSIBLY_DEPENDS_ON</b></div>
+  <div class="row"><span>阈值过宽 · 同书异卷并簇</span><b class="r">KNOWN_LIMITATION</b></div>`;
+const bs=V.boxes,mx=Math.max.apply(null,bs.map(b=>b.bbox[2]))||1,my=Math.max.apply(null,bs.map(b=>b.bbox[3]))||1;
+const sx=90/mx,sy=126/my;
+document.getElementById('facsvg').innerHTML=bs.map((b,i)=>
+ `<rect x="${(3+b.bbox[0]*sx).toFixed(1)}" y="${(3+b.bbox[1]*sy).toFixed(1)}" width="${((b.bbox[2]-b.bbox[0])*sx).toFixed(1)}" height="${((b.bbox[3]-b.bbox[1])*sy).toFixed(1)}" fill="rgba(201,162,39,.1)" stroke="${i===0?'#e8c766':'#3a4a5c'}" stroke-width="${i===0?1.2:.5}"/>`).join('');
+document.getElementById('ocr').innerHTML=V.ocrLines.slice(0,6).map((l,i)=>
+ `<div class="${i===0?'on':''}"><em>${(l.conf||0).toFixed(4)}</em>${V.short(l.text,17)}</div>`).join('');
+document.getElementById('refuse').innerHTML='BLOCKED · /vault 无静态路由（404）→ 显示真实 bbox 几何，不放假扫描图。';
+document.getElementById('runs').innerHTML=V.runs.slice(0,2).map(r=>
+ `<div class="row"><span>${V.id4(r.id)} ${V.short(r.query,15)}</span><b class="a">${r.routing_policy_version}</b></div>
+  <div class="row"><span>evidence_set_hash</span><b>${r.evidence_set_hash.slice(0,16)}…</b></div>`).join('');
+/* sphere: armillary */
+const cv=document.getElementById('cv'),dpr=2;
+cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;
+const CX=cv.width/2,CY=cv.height*0.46,RAD=Math.min(cv.width*0.42,cv.height*0.46);
+const P=V.nodes.map(n=>{const p=V.project(n);return{n:n,x:p.x,y:p.y,z:p.z,band:p.band};});
+const byN={};P.forEach(p=>byN[p.n.id]=p);
+let rot=0.7,tilt=0.42;
+const COL={ASSERTED:'#7fb4d6',REPORTED:'#e8c766',RUMORED:'#c98bd0',VERIFIED:'#4fae8b',PROBABLE:'#4fae8b',
+ DISPUTED:'#d4666b',POSSIBLE:'#8d7bd4',UNKNOWN:'#5c7086',UNSUPPORTED:'#5c7086',CANDIDATE:'#8fa3b5',OPEN:'#dfe7ef',
+ SCANNED_BOOK:'#c96a3f',STRUCTURED_DATASET:'#4fae8b',NARRATIVE_TEXT:'#e8c766',SUPPORTS:'#4fae8b',CONTRADICTS:'#d4666b'};
+const col=n=>COL[n.status]||'#8fa3b5';
+const rOf=n=>n.shell===0?12:Math.max(2,Math.min(8,2+(n.indep||0)*1.3+(n.mentions||0)*.14+(n.raw||0)*.005));
+const R3=p=>{const x=p.x*Math.cos(rot)-p.z*Math.sin(rot),z=p.x*Math.sin(rot)+p.z*Math.cos(rot);
+ return{x:x*RAD,y:(p.y*Math.cos(tilt)-z*Math.sin(tilt))*RAD,z:z,d:(z+1.2)/2.4};};
+function shellRing(f,st,w){const g=cv.getContext('2d');g.beginPath();
+ for(let a=0;a<=120;a++){const t=a/120*Math.PI*2;
+  const X=Math.cos(t)*f*RAD,Y=Math.sin(t)*f*RAD;
+  a?g.lineTo(CX+X,CY+Y):g.moveTo(CX+X,CY+Y);}
+ g.strokeStyle=st;g.lineWidth=w;g.stroke();}
+function latring(lat,st,w){const g=cv.getContext('2d');g.beginPath();
+ for(let a=0;a<=120;a++){const t=a/120*Math.PI*2,rr=Math.cos(lat);
+  const X=rr*Math.cos(t)*RAD,Y=(Math.sin(lat)*Math.cos(tilt)+rr*Math.sin(t)*Math.sin(tilt))*RAD;
+  a?g.lineTo(CX+X,CY+Y):g.moveTo(CX+X,CY+Y);}
+ g.strokeStyle=st;g.lineWidth=w;g.stroke();}
+function tiltRing(ax,st,w){const g=cv.getContext('2d');g.beginPath();
+ for(let a=0;a<=120;a++){const t=a/120*Math.PI*2;
+  const y=Math.sin(t)*Math.cos(ax),z=Math.sin(t)*Math.sin(ax),x=Math.cos(t);
+  const X=x*RAD,Y=(y*Math.cos(tilt)-z*Math.sin(tilt))*RAD;
+  a?g.lineTo(CX+X,CY+Y):g.moveTo(CX+X,CY+Y);}
+ g.strokeStyle=st;g.lineWidth=w;g.stroke();}
+function draw(){const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ // armillary sphere: one outer meridian + two crossed great rings, then data shells
+ tiltRing(0.40,'rgba(201,162,39,.34)',1.6*dpr);
+ tiltRing(1.20,'rgba(201,162,39,.16)',1*dpr);
+ tiltRing(-0.55,'rgba(201,162,39,.13)',1*dpr);
+ [0.2,0.44,0.7,0.95].forEach(r=>shellRing(r,'rgba(90,120,150,.13)',1));
+ [-0.62,-0.2,0.24].forEach(l=>latring(l,'rgba(90,120,150,.15)',1));
+ latring(0.72,'rgba(201,106,63,.36)',1);
+ for(let m=0;m<8;m++){const g2=cv.getContext('2d');g2.beginPath();
+  for(let a=0;a<=100;a++){const lat=-1.57+a/100*3.14,lon=m*Math.PI/4+rot;
+   const x=Math.cos(lat)*Math.cos(lon),y=Math.sin(lat),z=Math.cos(lat)*Math.sin(lon);
+   const X=x*RAD,Y=(y*Math.cos(tilt)-z*Math.sin(tilt))*RAD;
+   a?g2.lineTo(CX+X,CY+Y):g2.moveTo(CX+X,CY+Y);}
+  g2.strokeStyle='rgba(90,120,150,.08)';g2.lineWidth=1;g2.stroke();}
+ V.edges.forEach(e=>{const a=byN[e.from],b=byN[e.to];if(!a||!b)return;
+  const A=R3(a),B=R3(b),sup=e.relation.indexOf('SUPPORT')>=0,con=e.relation.indexOf('CONTRADICT')>=0;
+  g.beginPath();g.moveTo(CX+A.x,CY+A.y);g.lineTo(CX+B.x,CY+B.y);
+  g.strokeStyle=sup?'rgba(79,174,139,.6)':con?'rgba(212,102,107,.75)':'rgba(201,162,39,.06)';
+  g.lineWidth=(sup||con?1.4:.5)*dpr;g.stroke();});
+ P.slice().sort((u,w)=>R3(u).z-R3(w).z).forEach(p=>{const q=R3(p),n=p.n,r=rOf(n)*dpr*(.7+q.d*.6);
+  const c=col(n);g.save();g.translate(CX+q.x,CY+q.y);g.rotate(Math.PI/4);
+  g.globalAlpha=.3+q.d*.7;g.fillStyle=c;g.fillRect(-r/1.5,-r/1.5,r*1.35,r*1.35);
+  if(n.raw>0&&n.indep!=null){g.globalAlpha=.16;g.strokeStyle='#c96a3f';g.lineWidth=1*dpr;
+   g.strokeRect(-r*1.9,-r*1.9,r*3.8,r*3.8);}
+  g.restore();
+  if(n.selected||n.shell===0){g.strokeStyle='#e8c766';g.lineWidth=1.5*dpr;
+   g.beginPath();g.arc(CX+q.x,CY+q.y,r*1.9,0,6.284);g.stroke();}
+  if((n.shell<=2||n.selected)&&r>3.6*dpr){g.font=(9*dpr)+'px ui-monospace';
+   g.fillStyle='rgba(223,231,239,'+(.35+q.d*.5).toFixed(2)+')';
+   g.fillText(V.short(n.label,9),CX+q.x+r+5,CY+q.y+3);}});}
+draw();(function s(){rot+=.0014;draw();requestAnimationFrame(s);})();
+document.getElementById('subset').innerHTML=`本面渲染 <b style="color:#e8c766">${V.nodes.length}</b> 节点 / ${V.edges.length} 边<br>真值总数 ${C.graph_nodes.toLocaleString('en-US')} N / ${C.graph_edges.toLocaleString('en-US')} E<br>其余未绘出并如实标注`;
+document.getElementById('shells').innerHTML=[
+ ['壳 0','研究问题 1'],['壳 1','假说 0 · 接口 500'],['壳 2','事件/实体/事实 '],
+ ['壳 3','史料主张 CLAIMS'],['壳 4','见证 SOURCE VERSIONS 10']]
+ .map((s,i)=>`<span>${s[0]} <b>${s[1]}</b>${i===2?V.nodes.filter(n=>n.shell===2).length:(i===3?V.nodes.filter(n=>n.shell===3).length:'')}</span>`).join('');
+document.getElementById('key').innerHTML=[['#4fae8b','VERIFIED/SUPPORTS'],['#e8c766','REPORTED'],['#d4666b','DISPUTED'],
+ ['#8d7bd4','POSSIBLE'],['#c96a3f','□ 光环=raw 通胀'],['#5c7086','UNKNOWN']].map(l=>
+ `<span><s style="border-color:${l[0]}"></s>${l[1]}</span>`).join('');
+// filmstrip
+const tl=V.timeline.filter(t=>t.year),ymin=Math.min.apply(null,tl.map(t=>t.year)),ymax=Math.max.apply(null,tl.map(t=>t.year));
+const strip=document.querySelector('.strip');
+let tk='';for(let y=Math.floor(ymin/10)*10;y<=Math.ceil(ymax/10)*10;y+=10){
+ const x=(y-ymin)/Math.max(1,ymax-ymin)*100;if(x>100)continue;
+ tk+=`<div class="tick" style="left:${x}%"><i>${y}</i></div>`;}
+document.getElementById('ticks').innerHTML=tk;
+document.getElementById('evs').innerHTML=tl.map((t,i)=>{
+ const x=(t.year-ymin)/Math.max(1,ymax-ymin)*100;
+ const c={CLAIM:'#e8c766',EVENT:'#7fb4d6'}[t.kind]||'#8fa3b5';
+ return `<div class="ev" style="left:${Math.min(93,x)}%;top:${26+(i%6)*15}px;border-color:${c};font-size:9px">
+  <b style="color:${c}">${V.short(t.label,10)}</b><span>${V.short(t.original_time,10)} · ${t.year}</span></div>`;}).join('');
+document.getElementById('drop').innerHTML=`未解析时间入账 <b>${C.timeline_dropped}</b> / 已解析 ${C.timeline_total} · 不隐藏`;
+</script></body></html>

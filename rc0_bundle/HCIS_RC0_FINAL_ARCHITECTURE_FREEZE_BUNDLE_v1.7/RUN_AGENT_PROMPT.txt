@@ -1,0 +1,96 @@
+你现在执行的是 **HCIS RC0 Final Architecture Freeze v1.7**。
+
+解压：
+`HCIS_RC0_FINAL_ARCHITECTURE_FREEZE_BUNDLE_v1.7.zip`
+
+从：
+`docs/00_AGENT_EXECUTION_PROMPT_RC0.md`
+开始完整执行。
+
+## 绝对要求
+
+1. 不要继续停留在架构讨论、文档补充、Mockup 或伪代码阶段；直接实现可运行应用。
+2. Master Framework + Long-Horizon Addendum + Requirements Registry 为 Source of Truth。
+3. 不得要求用户手工维护核心人物/事件/关系/标签。
+4. 必须优先复用锁定的成熟第三方能力：
+   MinerU / PaddleOCR / DeezyMatch / T-Res / MapReader / NetworkX。
+5. 必须实现数据库、Source Vault、Derived、Cache、Logs、Backup 的自定义存储路径。
+6. 必须实现 Model Control Center：
+   - Ollama 本地模型自动发现
+   - 多本地模型切换
+   - OpenAI-compatible 多 API Provider
+   - 不同任务不同模型
+   - AUTO Routing
+   - privacy/capability hard gate
+   - usage/token/cost/latency/fallback
+7. 必须实现 Source Acquisition Engine：
+   - 官方 API/IIIF/OAI-PMH/SRU 优先
+   - rights-aware download
+   - Discovery-only for restricted sources
+   - no login/paywall/CAPTCHA/access-control bypass
+8. 必须实现 Source Genealogy、Textual Variants、Source Criticism。
+9. 必须实现 CSV/XLSX Observation/Proxy 管线。
+10. 必须实现最终 8 个 P0：
+    - Historical Calendar Engine
+    - Historical Metrology / Currency Engine
+    - Multilingual Text Layer
+    - Research Question / Hypothesis Engine
+    - Golden Corpus / Regression
+    - Evidence Coverage Engine
+    - Historical Text / Philology Engine
+    - Research Run / Reproducibility
+11. Claim 与 FactCandidate 必须物理/语义分离。
+12. Evidence-first UI：核心对象 1–2 次点击回到原始证据。
+13. 原始 Source 永久不可被 OCR、Normalization、Translation 覆盖。
+14. v1.7 为 RC0 架构冻结版。不要继续自行扩大范围；从真实运行发现问题，再修复问题。
+
+## 真实运行 HARD GATE
+
+最终 PASS 前必须完成：
+- 至少 1 份真实历史叙事资料
+- 至少 1 个真实扫描 OCR
+- 至少 1 份真实 CSV/XLSX 历史数据
+- 至少 2 个真实 Source 的交叉比较
+- 至少 2 个真实官方机构 Provider 的在线搜索测试
+- 至少 1 次允许下载的官方资源 → Source Vault
+- Ollama 至少两个本地模型的发现/切换测试，若执行机器只有一个模型，则状态必须明确为 BLOCKED_EXTERNAL/ENVIRONMENT，而不能伪造
+- OpenAI-compatible Provider 测试或明确 BLOCKED_EXTERNAL
+- Golden Regression 测试
+- ResearchRun 可重现性测试
+
+任何真实外部依赖缺失：
+`RELEASE_STATUS = BLOCKED_EXTERNAL`
+
+不得伪造：
+`SELF_AUDIT=PASS`
+
+## 自审
+
+实现完成后切换独立 `AUDITOR ROLE`：
+- clean worktree
+- fresh DB
+- independent Workspace
+- fresh real-source import
+- run all acceptance/adversarial gates
+
+任何 FAIL：
+→ 回 IMPLEMENTER 修复
+→ clean re-audit
+
+直到全部 CORE/HARD Gate 真正通过。
+
+最终交付至少：
+- 完整源码
+- Windows 安装/启动/退出/重启/卸载
+- migrations
+- tests
+- third-party bootstrap/health
+- IMPLEMENTATION_REPORT.md
+- RC0_REAL_WORLD_RUN_REPORT.md
+- SELF_AUDIT_REPORT.md
+- MODEL_CONTROL_REPORT.md
+- SOURCE_ACQUISITION_REPORT.md
+- GOLDEN_REGRESSION_REPORT.md
+- RESEARCH_RUN_REPRODUCIBILITY_REPORT.md
+- KNOWN_LIMITATIONS.md
+- BUILD_MANIFEST.json

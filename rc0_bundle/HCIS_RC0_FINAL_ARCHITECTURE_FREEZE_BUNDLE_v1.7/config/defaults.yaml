@@ -1,0 +1,87 @@
+app:
+  name: HCIS
+  version: 0.1.0-rc0
+  bundle_version: 1.7
+  framework_version: 1.0
+  local_first: true
+
+storage:
+  mode: user_configurable
+  workspace_root: null
+  workspace_id: null
+  database_path: null
+  source_vault_path: null
+  derived_path: null
+  cache_path: null
+  logs_path: null
+  backup_path: null
+  never_silently_create_replacement_db: true
+
+database:
+  engine: sqlite
+  integrity_check_on_relocation: true
+  backup_before_relocation: true
+
+models:
+  default_provider: mock
+  allow_cloud_for_local_only_sources: false
+
+processing:
+  max_retries: 2
+  preserve_raw_model_outputs: true
+  incremental_recompute: true
+
+features:
+  mineru_adapter: true
+  paddleocr_adapter: true
+  deezymatch_adapter: true
+  tres_adapter: true
+  mapreader_adapter: true
+  structured_csv: true
+  structured_xlsx: true
+  source_genealogy: true
+  textual_variants: true
+  source_criticism: true
+  observation_proxy: true
+  graph_projection: true
+  vector_search: optional
+  historical_world_model: false
+  counterfactual: false
+
+release:
+  require_real_narrative: true
+  require_real_ocr: true
+  require_real_structured_dataset: true
+  require_real_cross_source: true
+
+model_control:
+  enabled: true
+  ollama_discovery: true
+  openai_compatible: true
+  per_task_routing: true
+  auto_routing: true
+  usage_accounting: true
+  budget_policy: true
+  secret_storage: os_keychain_preferred
+
+source_acquisition:
+  enabled: true
+  official_sources_first: true
+  api_first: true
+  auto_download_requires_rights_decision: true
+  rights_unknown_auto_download: false
+  obey_rate_limits: true
+  discovery_only_for_restricted: true
+  source_gap_search: true
+  source_watch_hook: true
+
+architecture_freeze_p0:
+  historical_calendar: true
+  historical_metrology_currency: true
+  multilingual_text_layers: true
+  research_question_hypothesis: true
+  golden_regression: true
+  evidence_coverage: true
+  philology_normalization: true
+  research_run_reproducibility: true
+  frozen_after_v1_7: true

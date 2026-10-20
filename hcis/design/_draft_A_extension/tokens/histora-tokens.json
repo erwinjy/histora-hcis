@@ -1,0 +1,197 @@
+{
+  "$schema": "https://histora.local/schema/design-tokens/1",
+  "meta": {
+    "product": "Histora (HCIS)",
+    "release": "RC0 (CONDITIONAL PASS)",
+    "theme": "dark-primary",
+    "contrast_method": "WCAG 2.1 relative luminance; all ratios below are computed, not estimated",
+    "generated_at": "2026-10-06T13:30:00+08:00"
+  },
+  "color": {
+    "surface": {
+      "void": "#080A0D",
+      "canvas": "#0E1116",
+      "base": "#12161C",
+      "panel": "#171C24",
+      "raised": "#1D232C",
+      "overlay": "#232A34",
+      "sunken": "#0B0E13"
+    },
+    "text": {
+      "primary": "#E6EAF0",
+      "secondary": "#AEB8C6",
+      "tertiary": "#828D9C",
+      "muted": "#66707E",
+      "disabled": "#4C5561",
+      "inverse": "#0E1116",
+      "_contrast_on_panel": {
+        "primary": 14.16,
+        "secondary": 8.53,
+        "tertiary": 5.08,
+        "muted": 3.41,
+        "disabled": 2.26
+      },
+      "_usage_rules": {
+        "muted": "large text (>=18.66px) or decorative counters only; must never carry the only information",
+        "disabled": "non-text glyphs only"
+      }
+    },
+    "semantic": {
+      "support": {
+        "hex": "#4FA981",
+        "onPanel": 5.96,
+        "meaning": "支持 / 成立方向",
+        "states": ["SUPPORTS", "VERIFIED", "PROBABLE"]
+      },
+      "oppose": {
+        "hex": "#D2685A",
+        "onPanel": 4.78,
+        "meaning": "反证 / 不支持（朱批语义）",
+        "states": ["CONTRADICTS", "UNSUPPORTED", "DENIED"]
+      },
+      "disputed": {
+        "hex": "#C39133",
+        "onPanel": 6.04,
+        "meaning": "争议 / 不确定并存",
+        "states": ["DISPUTED", "POSSIBLE", "RUMORED", "UNCERTAIN"]
+      },
+      "observe": {
+        "hex": "#5A93C9",
+        "onPanel": 5.25,
+        "meaning": "观测层（数据而非解释）",
+        "states": ["OBSERVATION", "DIRECT", "PROXY", "ESTIMATE", "ADMINISTRATIVE"]
+      },
+      "inferred": {
+        "hex": "#8E86C0",
+        "onPanel": 5.15,
+        "meaning": "推断层（系统推导，非史料所言）",
+        "states": ["INFERRED", "NORMALIZED_TEXT", "TRANSLATION", "CONVERTED_VALUE"]
+      },
+      "unknown": {
+        "hex": "#8894A3",
+        "onPanel": 5.55,
+        "meaning": "未知 / 未计算 / 空",
+        "states": ["UNKNOWN", "NOT_MEASURED", "NOT_QUERIED"]
+      },
+      "gap": {
+        "hex": "#C07C5B",
+        "onPanel": 5.11,
+        "meaning": "证据缺口 / 低覆盖",
+        "states": ["SOURCE_GAP", "LOW_COVERAGE", "UNIT_RULE_ABSENT"]
+      }
+    },
+    "ui": {
+      "accent": { "hex": "#7FB4E0", "onPanel": 7.74 },
+      "link": { "hex": "#86A7C7", "onPanel": 6.81 },
+      "edgeStrong": { "hex": "#5C7691", "onPanel": 3.63 },
+      "edgeMid": { "hex": "#43536A", "onPanel": 2.19, "note": "必须与虚线型/标签同现" },
+      "edgeWeak": { "hex": "#2E3A4A", "onPanel": 1.48, "note": "骨架线，禁止承载信息" },
+      "line": "#2A323D",
+      "lineStrong": "#3A4451",
+      "selection": { "hex": "#24405E", "textOnSelection": 8.83, "boundary": "1px ui.accent" },
+      "innerHighlight": "1px inset rgba(255,255,255,0.03)"
+    },
+    "chipFillTextPairs": {
+      "supports": { "fill": "#235043", "text": "#A8E0C8", "ratio": 6.16 },
+      "verifiedTint": { "fill": "#1E4A3C", "text": "#A8E0C8", "ratio": 6.74 },
+      "verifiedSolid": { "fill": "#2E7D63", "text": "#F2F7F4", "ratio": 4.58 },
+      "contradicts": { "fill": "#562620", "text": "#F0B4A8", "ratio": 6.97 },
+      "disputed": { "fill": "#4E3A12", "text": "#F0CE84", "ratio": 7.16 },
+      "observation": { "fill": "#1E3A52", "text": "#A8D2F0", "ratio": 7.37 },
+      "inferred": { "fill": "#322E4A", "text": "#C4BCEA", "ratio": 7.22 },
+      "unknown": { "fill": "#2B333E", "text": "#C6D0DC", "ratio": 8.18 },
+      "mock": { "fill": "#3A2E1B", "text": "#F0CE84", "ratio": 8.74 }
+    },
+    "sequentialScaleAzure": ["#16222F", "#1E3A52", "#2C5679", "#3E7699", "#5A93C9", "#7FB4E0", "#A8D2F0"],
+    "divergingScale": { "low": "#D2685A", "mid": "#4C5561", "high": "#4FA981", "midLabel": "0 / 无距平" },
+    "prohibition": [
+      "no hue assigned to the 12 dimensions (label + single-hue lightness only)",
+      "no rainbow knowledge graph",
+      "no neon gradient, glow ring, scan line, particle field",
+      "no decorative 3D globe"
+    ]
+  },
+  "typography": {
+    "fontUi": "Inter, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+    "fontOriginal": "'Noto Serif CJK SC', 'Source Han Serif SC', Songti SC, SimSun, serif",
+    "fontMono": "'JetBrains Mono', ui-monospace, Consolas, monospace",
+    "sizes": [11.5, 12, 13, 14, 16, 20, 24, 32, 40],
+    "lineHeight": { "ui": 1.45, "table": 1.35, "originalText": 1.9, "derivedText": 1.75 },
+    "originalText": { "sizePx": [18, 22], "letterSpacing": "0.02em", "lang": "lzh", "verticalWriting": "writing-mode: vertical-rl; text-orientation: upright; 行序自右向左" },
+    "numeric": "font-variant-numeric: tabular-nums",
+    "bigReadoutLimitPerScreen": 4
+  },
+  "space": { "1": 4, "2": 8, "3": 12, "4": 16, "5": 24, "6": 32, "7": 48, "8": 64 },
+  "layout": {
+    "railExpanded": 224,
+    "railCollapsed": 64,
+    "inspectorWidth": { "default": 420, "min": 320, "max": 560 },
+    "commandBarHeight": 56,
+    "statusStripHeight": 28,
+    "readerColumnsRatio": [0.42, 0.34, 0.24],
+    "tableRowHeight": { "compact": 28, "default": 34, "spacious": 40 },
+    "contentMeasureMaxCh": 76
+  },
+  "elevation": {
+    "L0": { "surface": "base", "border": "none", "shadow": "none" },
+    "L1": { "surface": "panel", "border": "line", "shadow": "none", "innerHighlight": true },
+    "L2": { "surface": "raised", "border": "lineStrong", "shadow": "0 2px 8px rgba(0,0,0,0.45)" },
+    "L3": { "surface": "overlay", "border": "2px lineStrong", "shadow": "0 12px 32px rgba(0,0,0,0.6)" }
+  },
+  "motion": {
+    "instant": 80,
+    "fast": 140,
+    "base": 220,
+    "spatial": 360,
+    "sphereInertiaTau": 620,
+    "computeLoop": 1400,
+    "easing": { "out": "cubic-bezier(0.2,0.7,0.3,1)", "inOut": "cubic-bezier(0.3,0.8,0.3,1)", "spatial": "cubic-bezier(0.16,1,0.3,1)" },
+    "focusVectorPerPanelDelay": 60,
+    "allowed": ["spatial continuity", "state-change confirmation"],
+    "forbidden": ["layout shift during linkage", "decorative loops", "number roll-up animations"],
+    "reducedMotion": "all durations -> 0ms; sphere rotation -> arrow-key steps"
+  },
+  "shapeGrammar": {
+    "source": "rect with folded corner",
+    "observation": "square",
+    "claim": "circle, hollow",
+    "factCandidate": "circle, 45deg hatch",
+    "fact": "circle, solid",
+    "person": "circle",
+    "organization": "hexagon",
+    "place": "diamond",
+    "event": "diamond / vertical tick on timeline",
+    "edgeObserved": "solid",
+    "edgeSupported": "double solid",
+    "edgeHypothesized": "long dash",
+    "edgeSpeculative": "dotted",
+    "notComputed": "grey 45deg hatch + dashed border"
+  },
+  "interaction": {
+    "focusRing": "2px solid ui.accent + 2px offset",
+    "minTouchTargetDesktop": 28,
+    "minTouchTargetTablet": 32,
+    "virtualizationThresholdRows": 500,
+    "skeletonMaxMs": 300,
+    "keyboard": {
+      "palette": "Meta+K / Ctrl+K",
+      "toggleRail": "Meta+B / Ctrl+B",
+      "toggleInspector": "Meta+I / Ctrl+I",
+      "sphere": { "rotate": "arrows / drag", "layerPrev": "[", "layerNext": "]", "timePrev": ",", "timeNext": ".", "select": "Enter", "resetView": "R" }
+    }
+  },
+  "states": {
+    "factStatusVocabulary": ["VERIFIED", "PROBABLE", "DISPUTED", "POSSIBLE", "UNSUPPORTED", "UNKNOWN"],
+    "claimEpistemicVocabulary": ["ASSERTED", "REPORTED", "RUMORED", "INFERRED", "DENIED", "UNCERTAIN"],
+    "emptyStates": ["EMPTY_IN_DB", "NOT_QUERIED", "NOT_IMPLEMENTED"],
+    "backendStates": ["BACKEND_UNREACHABLE", "STORAGE_UNAVAILABLE", "WORKSPACE_ROOT_MISSING", "IDENTITY_MISMATCH", "DB_WORKSPACE_ID_MISMATCH", "BLOCKED_PRIVACY_POLICY", "BLOCKED_RIGHTS", "ROBOTS_DISALLOWED", "BLOCKED_BUDGET_POLICY", "BLOCKED_EXTERNAL", "RESOURCES_MISSING", "MISSING_OR_MISMATCH"],
+    "jobStageStates": ["QUEUED", "RUNNING", "SUCCEEDED", "DEGRADED", "FAILED", "SKIPPED"],
+    "conversionStatus": ["CONVERTED", "UNNORMALIZED", "UNIT_RULE_ABSENT", "NO_TIME_PLACE_SCOPED_RULE"]
+  },
+  "authenticity": {
+    "mockBadge": { "required": true, "visibleInScreenshot": true, "hoverText": "设计占位，非 Histora 真实研究结果" },
+    "missingFieldDisplay": "未计算",
+    "forbidden": ["fake provenance", "fake confidence", "fake impact preview", "fake entity metrics", "fake counts", "fake map points", "fake causal links"],
+    "evidenceReturnBudgetClicks": 2
+  }
+}

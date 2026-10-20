@@ -1,0 +1,28 @@
+{
+ "checked_at": "2026-10-11T11:30:07+00:00",
+ "src": "D:\\Project\\历史知识库",
+ "dst": "D:\\GIT\\历史知识库",
+ "excluded_dir_names": [
+  ".git",
+  ".pytest_cache",
+  ".qoder",
+  ".runtime",
+  ".venv",
+  "__pycache__",
+  "build",
+  "design-shots",
+  "dist",
+  "node_modules",
+  "playwright-report",
+  "venv"
+ ],
+ "src_files": 4097,
+ "dst_files": 4097,
+ "src_bytes": 1370021326,
+ "only_in_src": [],
+ "only_in_dst": [],
+ "size_mismatch": [],
+ "hashed": 81,
+ "hash_mismatch": [],
+ "verdict": "MIRROR_IDENTICAL"
+}

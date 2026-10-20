@@ -1,0 +1,268 @@
+{
+  "rc0_profile": "real",
+  "tool": "tools/rc0_browser_sweep.mjs",
+  "app_origin": "http://127.0.0.1:4181",
+  "api_origin": "http://127.0.0.1:18993",
+  "declared_routes": 10,
+  "parameterized_routes": 4,
+  "static_routes": 6,
+  "renderable_screens": 19,
+  "tested_urls": [
+    "/",
+    "/rq",
+    "/timeline",
+    "/coverage",
+    "/conflicts",
+    "/entities",
+    "/tools/acquisition",
+    "/tools/models",
+    "/tools/runs",
+    "/tools/golden",
+    "/tools/audit",
+    "/tools/storage",
+    "/object/4c405c2b-1022-5a4f-be26-51662e79e9d7",
+    "/reader/e6545c5b-255e-4665-ad69-bfbd21740574",
+    "/rq/7638daea-435e-561a-919c-012686b3b80d",
+    "/object/4c405c2b-1022-5a4f-be26-51662e79e9d7?kind=ENTITY",
+    "/object/f7395bc9-91cc-5f39-95f2-8d2b91bd05cd?kind=CLAIM",
+    "/object/2330de84-cb24-5393-a249-729d47447271?kind=FACT",
+    "/object/3e9bd4d9-0767-535c-97a5-9380245e25fe?kind=EVIDENCE"
+  ],
+  "real_ids_used": 7,
+  "ids": {
+    "object": "4c405c2b-1022-5a4f-be26-51662e79e9d7",
+    "reader": "e6545c5b-255e-4665-ad69-bfbd21740574",
+    "rq": "7638daea-435e-561a-919c-012686b3b80d",
+    "claim": "f7395bc9-91cc-5f39-95f2-8d2b91bd05cd",
+    "fact": "2330de84-cb24-5393-a249-729d47447271",
+    "evidence": "3e9bd4d9-0767-535c-97a5-9380245e25fe"
+  },
+  "corpus_counts": {
+    "sources": 10,
+    "claims": 10,
+    "fact_candidates": 10,
+    "entities": 10,
+    "questions": 1,
+    "cells": 367
+  },
+  "skipped_no_data": [],
+  "failed": 0,
+  "fail_lines": [],
+  "tallies": {
+    "page_errors": 0,
+    "console_errors": 0,
+    "failed_requests": 0
+  },
+  "gates": {
+    "runtime": 6,
+    "research_corpus": 7,
+    "delivery": 4
+  },
+  "corpus_succeeded_rows": [
+    "corpus_sources",
+    "corpus_claims",
+    "corpus_evidence",
+    "corpus_fact_candidates",
+    "corpus_observations",
+    "corpus_research_runs"
+  ],
+  "workspace_id": "cdb97444-3c53-401b-9934-4585e04db843",
+  "identity_verdict": "MEASURED_MATCH",
+  "min_chars": 416,
+  "status": "PASS",
+  "rc0_status": "PASS",
+  "results": [
+    {
+      "url": "/",
+      "route": "/",
+      "kind": "static",
+      "chars": 998,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/rq",
+      "route": "/rq",
+      "kind": "static",
+      "chars": 2025,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/timeline",
+      "route": "/timeline",
+      "kind": "static",
+      "chars": 3527,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/coverage",
+      "route": "/coverage",
+      "kind": "static",
+      "chars": 1173,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/conflicts",
+      "route": "/conflicts",
+      "kind": "static",
+      "chars": 4023,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/entities",
+      "route": "/entities",
+      "kind": "static",
+      "chars": 4792,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/acquisition",
+      "route": "/tools/acquisition",
+      "kind": "tool",
+      "chars": 10169,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/models",
+      "route": "/tools/models",
+      "kind": "tool",
+      "chars": 2195,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/runs",
+      "route": "/tools/runs",
+      "kind": "tool",
+      "chars": 1756,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/golden",
+      "route": "/tools/golden",
+      "kind": "tool",
+      "chars": 2751,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/audit",
+      "route": "/tools/audit",
+      "kind": "tool",
+      "chars": 8253,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/tools/storage",
+      "route": "/tools/storage",
+      "kind": "tool",
+      "chars": 4012,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/object/4c405c2b-1022-5a4f-be26-51662e79e9d7",
+      "route": "/object/:id",
+      "kind": "parameterized",
+      "chars": 422,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/reader/e6545c5b-255e-4665-ad69-bfbd21740574",
+      "route": "/reader/:id",
+      "kind": "parameterized",
+      "chars": 2286,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/rq/7638daea-435e-561a-919c-012686b3b80d",
+      "route": "/rq/:id",
+      "kind": "parameterized",
+      "chars": 2025,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/object/4c405c2b-1022-5a4f-be26-51662e79e9d7?kind=ENTITY",
+      "route": "/object/:id?kind=entity",
+      "kind": "object_kind",
+      "chars": 1054,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/object/f7395bc9-91cc-5f39-95f2-8d2b91bd05cd?kind=CLAIM",
+      "route": "/object/:id?kind=claim",
+      "kind": "object_kind",
+      "chars": 1728,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/object/2330de84-cb24-5393-a249-729d47447271?kind=FACT",
+      "route": "/object/:id?kind=fact",
+      "kind": "object_kind",
+      "chars": 416,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    },
+    {
+      "url": "/object/3e9bd4d9-0767-535c-97a5-9380245e25fe?kind=EVIDENCE",
+      "route": "/object/:id?kind=evidence",
+      "kind": "object_kind",
+      "chars": 1086,
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "literal_leaks": []
+    }
+  ],
+  "generated_at": "2026-10-11T10:43:30.923Z",
+  "measured_at": "2026-10-11T10:43:30.924Z"
+}

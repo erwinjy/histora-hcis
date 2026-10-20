@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "dataset": "place_aliases",
+    "purpose": "docs/34 PLACE_NAME_NORMALIZATION 候选的对照表；同一地点在不同时代/政权下名字不同，故每条都带时间/语境范围。",
+    "rule_version": "place_aliases/1",
+    "policy": "别名不等于同一实体：引擎只产出候选（PLACE_NAME_NORMALIZATION），实体归并须由 entity_resolution / 人工裁决（docs/05）。同名异地（例如两『开封』、南京与北京之『京』）必须由 valid_time/valid_place 区分，不可当同一实体。",
+    "honesty_note": "今地对应为通行历史地名说法，本构建未逐条对照《中国历史地图集》与原始政区表；status=CANDIDATE，confidence 0.4–0.75。",
+    "verification_status": "SECONDARY_UNCOLLATED"
+  },
+  "aliases": [
+    {"alias": "京师", "canonical": "北京（顺天府）", "valid_time_start": "1421", "valid_time_end": "1911", "context": "明（永乐迁都后）", "source": "明代政区通说", "confidence": 0.7, "note": "『京师』在明初（南京为都）指南京，须按时间判定"},
+    {"alias": "北京", "canonical": "北京（顺天府）", "valid_time_start": "1421", "valid_time_end": "1644", "context": "明", "source": "明代两京制", "confidence": 0.75},
+    {"alias": "行在", "canonical": "北京（正统以后称行在时期）", "valid_time_start": "1441", "valid_time_end": "1457", "context": "明（正统—天顺间去京师号）", "source": "明英宗复辟前后称谓变化之通说", "confidence": 0.4, "requires_expert_review": true},
+    {"alias": "南京", "canonical": "南京（应天府）", "valid_time_start": "1368", "valid_time_end": "1644", "context": "明", "source": "明代两京制", "confidence": 0.75, "note": "弘光政权（1644–1645）之『南京』同指应天府"},
+    {"alias": "应天府", "canonical": "南京", "valid_time_start": "1368", "valid_time_end": "1662", "context": "明/南明", "source": "明代政区通说", "confidence": 0.75},
+    {"alias": "应天", "canonical": "南京（应天府）", "valid_time_start": "1368", "valid_time_end": "1662", "context": "明", "source": "省称", "confidence": 0.5},
+    {"alias": "顺天府", "canonical": "北京", "valid_time_start": "1421", "valid_time_end": "1911", "context": "明/清", "source": "明代政区通说", "confidence": 0.75},
+    {"alias": "燕京", "canonical": "北京一带", "valid_time_start": "900", "valid_time_end": "1400", "context": "辽金元", "source": "古称通说", "confidence": 0.55},
+    {"alias": "大都", "canonical": "北京（元大都）", "valid_time_start": "1272", "valid_time_end": "1368", "context": "元", "source": "元代政区通说", "confidence": 0.7},
+    {"alias": "开封府", "canonical": "开封", "valid_time_start": "960", "valid_time_end": "1644", "context": "宋/明（明代为周王府所在之开封府）", "source": "政区通说", "confidence": 0.6, "note": "与北宋东京同城，但明代『开封府』辖境与宋不同，不可直接并实体"},
+    {"alias": "汴京", "canonical": "开封", "valid_time_start": "960", "valid_time_end": "1127", "context": "北宋", "source": "古称通说", "confidence": 0.6},
+    {"alias": "凤阳", "canonical": "凤府（中立守御千户所/中都）", "valid_time_start": "1368", "valid_time_end": "1644", "context": "明", "source": "明中都/凤阳府通说", "confidence": 0.5, "requires_expert_review": true},
+    {"alias": "中都", "canonical": "凤阳（明初营建未迁之都城）", "valid_time_start": "1368", "valid_time_end": "1375", "context": "明洪武", "source": "明中都营建通说", "confidence": 0.45, "note": "『中都』历代多义，必须靠 valid_time 区分"},
+    {"alias": "宣府", "canonical": "宣府镇（今宣化一带）", "valid_time_start": "1400", "valid_time_end": "1644", "context": "明九边", "source": "九边通说", "confidence": 0.6},
+    {"alias": "大同", "canonical": "大同府/大同镇", "valid_time_start": "1370", "valid_time_end": "1644", "context": "明九边", "source": "九边通说", "confidence": 0.6, "note": "『大同』亦为年号（北魏/辽/民国？）与地名同名，须按语境判定实体类型"},
+    {"alias": "蓟州", "canonical": "蓟镇（顺天巡抚辖区）", "valid_time_start": "1550", "valid_time_end": "1644", "context": "明九边", "source": "九边通说", "confidence": 0.5, "requires_expert_review": true},
+    {"alias": "山海关", "canonical": "山海卫/关（永平府东北）", "valid_time_start": "1381", "valid_time_end": "1644", "context": "明", "source": "设卫通说", "confidence": 0.65},
+    {"alias": "关外", "canonical": "山海关以外（辽东及女真地区）", "valid_time_start": "1600", "valid_time_end": "1644", "context": "明", "source": "明代文书常用方位词", "confidence": 0.4, "note": "方位词不是行政单位，实体化时必须标 UNKNOWN"},
+    {"alias": "宁远", "canonical": "宁远卫（今兴城一带）", "valid_time_start": "1428", "valid_time_end": "1644", "context": "明辽东", "source": "辽东卫所通说", "confidence": 0.55},
+    {"alias": "锦州", "canonical": "锦州卫/松山锦州一带", "valid_time_start": "1400", "valid_time_end": "1644", "context": "明辽东", "source": "辽东卫所通说", "confidence": 0.55},
+    {"alias": "辽阳", "canonical": "辽东都司（辽阳）", "valid_time_start": "1370", "valid_time_end": "1621", "context": "明", "source": "辽东都司治所通说", "confidence": 0.6},
+    {"alias": "沈阳", "canonical": "沈阳中卫→后金盛京", "valid_time_start": "1625", "valid_time_end": "1644", "context": "后金/清", "source": "迁都盛京通说", "confidence": 0.55, "note": "同一城在不同政权下名字与实体归属不同（明沈阳卫 vs 后金盛京）"},
+    {"alias": "盛京", "canonical": "沈阳", "valid_time_start": "1634", "valid_time_end": "1911", "context": "清", "source": "清盛京通说", "confidence": 0.65},
+    {"alias": "登莱", "canonical": "登州府＋莱州府（山东两府合称）", "valid_time_start": "1600", "valid_time_end": "1644", "context": "明", "source": "合称通说", "confidence": 0.45, "note": "合称对应两个实体，规范化时须产出 MULTI_ENTITY 警告"},
+    {"alias": "江南", "canonical": "南直隶／清代江南省（范围随时期变）", "valid_time_start": "1645", "valid_time_end": "1667", "context": "清初", "source": "清初江南省通说", "confidence": 0.35, "note": "明代称南直隶；同名不同域，必须按 valid_time 分开"},
+    {"alias": "南直隶", "canonical": "明代南京辖区", "valid_time_start": "1421", "valid_time_end": "1645", "context": "明", "source": "两京十三省通说", "confidence": 0.6},
+    {"alias": "朝鲜", "canonical": "朝鲜国（李氏朝鲜）", "valid_time_start": "1392", "valid_time_end": "1897", "context": "明藩属", "source": "通说", "confidence": 0.6, "note": "用于多语文本层：汉文文献之『朝鲜』与谚文文献所指同一政权"},
+    {"alias": "东夷", "canonical": "（华夷叙述用语，非政区）", "valid_time_start": "0", "valid_time_end": "1911", "context": "华夷叙述", "source": "叙述性方位词", "confidence": 0.2, "note": "带叙述框架的泛称，规范化时必须保持 UNKNOWN，不可解析为具体实体"},
+    {"alias": "建州", "canonical": "建州卫（女真）", "valid_time_start": "1400", "valid_time_end": "1644", "context": "明", "source": "建州女真通说", "confidence": 0.5},
+    {"alias": "粤东", "canonical": "广东（省别称）", "valid_time_start": "1600", "valid_time_end": "1911", "context": "明清", "source": "省别称通说", "confidence": 0.5},
+    {"alias": "西洋", "canonical": "（明代『西洋』指南海以西，非欧洲之West）", "valid_time_start": "1400", "valid_time_end": "1600", "context": "明（下西洋）", "source": "郑和下西洋所指通说", "confidence": 0.4, "note": "语义随时代翻转：清以后『西洋』多指欧洲，必须存两个候选"}
+  ]
+}

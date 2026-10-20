@@ -1,0 +1,1612 @@
+{
+ "/health": {
+  "status": 200,
+  "top_keys": [
+   "app_version",
+   "schema_version",
+   "status"
+  ],
+  "shape": {
+   "app_version": "0.2.0",
+   "schema_version": "0002",
+   "status": "ok"
+  }
+ },
+ "/api/storage/status": {
+  "status": 200,
+  "top_keys": [
+   "allowed_actions",
+   "components",
+   "first_run_complete",
+   "free_bytes",
+   "maintenance_paused",
+   "problems",
+   "sizes",
+   "state",
+   "warnings",
+   "workspace_id",
+   "workspace_root"
+  ],
+  "list_keys": {
+   "problems": {
+    "len": 0,
+    "item_keys": []
+   },
+   "warnings": {
+    "len": 0,
+    "item_keys": []
+   },
+   "allowed_actions": {
+    "len": 0,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "allowed_actions": {
+    "_len": 0,
+    "_first": null
+   },
+   "components": {
+    "backups": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\備份",
+    "cache": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\快取",
+    "database": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\資料庫\\hcis.db",
+    "derived": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\派生庫",
+    "logs": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\日誌",
+    "source_vault": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\史料庫"
+   },
+   "first_run_complete": false,
+   "free_bytes": {
+    "backups": 790998839296,
+    "cache": 790998839296,
+    "database": 790998839296,
+    "derived": 790998839296,
+    "logs": 790998839296,
+    "source_vault": 790998839296
+   },
+   "maintenance_paused": false,
+   "problems": {
+    "_len": 0,
+    "_first": null
+   },
+   "sizes": {
+    "backups": 0,
+    "cache": 0,
+    "database": 49434624,
+    "derived": 137095,
+    "logs": 0,
+    "source_vault": 8363413
+   },
+   "state": "READY",
+   "warnings": {
+    "_len": 0,
+    "_first": null
+   },
+   "workspace_id": "cdb97444-3c53-401b-9934-4585e04db843",
+   "workspace_root": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\歷史知識庫 工作區"
+  }
+ },
+ "/api/system/modules": {
+  "status": 200,
+  "top_keys": [
+   "adapters",
+   "optional_routers",
+   "pipeline_stages",
+   "storage"
+  ],
+  "shape": {
+   "adapters": {
+    "reason": "cannot import name 'health_all' from 'hcis.adapters.regis...",
+    "status": "UNAVAILABLE"
+   },
+   "optional_routers": {
+    "acquisition": {
+     "_keys": [
+      "mounted"
+     ]
+    },
+    "external": {
+     "_keys": [
+      "mounted"
+     ]
+    },
+    "model_control": {
+     "_keys": [
+      "mounted"
+     ]
+    },
+    "models": {
+     "_keys": [
+      "aliases",
+      "mounted"
+     ]
+    },
+    "philology": {
+     "_keys": [
+      "mounted",
+      "reason"
+     ]
+    }
+   },
+   "pipeline_stages": {
+    "narrative": {
+     "_len": 20,
+     "_first": "CLAIM"
+    },
+    "structured": {
+     "_len": 7,
+     "_first": "COLUMN_SEMANTICS"
+    }
+   },
+   "storage": {
+    "allowed_actions": {
+     "_len": 0,
+     "_first": null
+    },
+    "components": {
+     "_keys": [
+      "backups",
+      "cache",
+      "database",
+      "derived",
+      "logs",
+      "source_vault"
+     ]
+    },
+    "first_run_complete": false,
+    "free_bytes": {
+     "_keys": [
+      "backups",
+      "cache",
+      "database",
+      "derived",
+      "logs",
+      "source_vault"
+     ]
+    },
+    "maintenance_paused": false,
+    "problems": {
+     "_len": 0,
+     "_first": null
+    },
+    "sizes": {
+     "_keys": [
+      "backups",
+      "cache",
+      "database",
+      "derived",
+      "logs",
+      "source_vault"
+     ]
+    },
+    "state": "READY",
+    "warnings": {
+     "_len": 0,
+     "_first": null
+    },
+    "workspace_id": "cdb97444-3c53-401b-9934-4585e04db843",
+    "workspace_root": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\歷史知識庫 工作區"
+   }
+  }
+ },
+ "/api/research/questions": {
+  "status": 200,
+  "top_keys": [
+   "questions"
+  ],
+  "list_keys": {
+   "questions": {
+    "len": 1,
+    "item_keys": [
+     "id",
+     "question",
+     "scope",
+     "status"
+    ]
+   }
+  },
+  "shape": {
+   "questions": {
+    "_len": 1,
+    "_first": {
+     "_keys": [
+      "id",
+      "question",
+      "scope",
+      "status"
+     ]
+    }
+   }
+  }
+ },
+ "/api/research/runs": {
+  "status": 200,
+  "top_keys": [
+   "runs"
+  ],
+  "list_keys": {
+   "runs": {
+    "len": 2,
+    "item_keys": [
+     "created_at",
+     "evidence_set_hash",
+     "id",
+     "query",
+     "question_id",
+     "routing_policy_version"
+    ]
+   }
+  },
+  "shape": {
+   "runs": {
+    "_len": 2,
+    "_first": {
+     "_keys": [
+      "created_at",
+      "evidence_set_hash",
+      "id",
+      "query",
+      "question_id",
+      "routing_policy_version"
+     ]
+    }
+   }
+  }
+ },
+ "/api/gaps?status=OPEN": {
+  "status": 200,
+  "top_keys": [
+   "gaps"
+  ],
+  "list_keys": {
+   "gaps": {
+    "len": 765,
+    "item_keys": [
+     "acquisition_query_id",
+     "created_by",
+     "description",
+     "dimension",
+     "gap_type",
+     "id",
+     "severity",
+     "status"
+    ]
+   }
+  },
+  "shape": {
+   "gaps": {
+    "_len": 765,
+    "_first": {
+     "_keys": [
+      "acquisition_query_id",
+      "created_by",
+      "description",
+      "dimension",
+      "gap_type",
+      "id",
+      "severity",
+      "status"
+     ]
+    }
+   }
+  }
+ },
+ "/api/coverage?scope_key=GLOBAL": {
+  "status": 200,
+  "top_keys": [
+   "cells",
+   "rule",
+   "total"
+  ],
+  "list_keys": {
+   "cells": {
+    "len": 367,
+    "item_keys": [
+     "claim_count",
+     "coverage_level",
+     "dimensions",
+     "id",
+     "observation_count",
+     "source_count_independent",
+     "source_count_raw"
+    ]
+   }
+  },
+  "shape": {
+   "cells": {
+    "_len": 367,
+    "_first": {
+     "_keys": [
+      "claim_count",
+      "coverage_level",
+      "dimensions",
+      "id",
+      "observation_count",
+      "source_count_independent",
+      "source_count_raw"
+     ]
+    }
+   },
+   "rule": "coverage counts independent clusters; many copied sources...",
+   "total": 367
+  }
+ },
+ "/api/coverage/certainty": {
+  "status": 200,
+  "top_keys": [
+   "cells",
+   "factor",
+   "independent_cluster_count",
+   "level",
+   "raw_source_count",
+   "reason"
+  ],
+  "shape": {
+   "cells": 367,
+   "factor": 0.4,
+   "independent_cluster_count": 1,
+   "level": "VERY_LOW",
+   "raw_source_count": 379,
+   "reason": "weakest matching cell has 1 independent cluster(s)"
+  }
+ },
+ "/api/graph": {
+  "status": 200,
+  "top_keys": [
+   "derived_at",
+   "derived_only",
+   "edge_count",
+   "edges",
+   "node_count",
+   "nodes",
+   "note",
+   "projection_engine",
+   "rebuild_required",
+   "scope",
+   "snapshot_status",
+   "truth_counts"
+  ],
+  "list_keys": {
+   "nodes": {
+    "len": 28777,
+    "item_keys": [
+     "entity_type",
+     "evidence_refs",
+     "kind",
+     "label",
+     "node_id",
+     "status"
+    ]
+   },
+   "edges": {
+    "len": 64225,
+    "item_keys": [
+     "confidence",
+     "derived",
+     "edge_id",
+     "edge_type",
+     "evidence",
+     "evidence_refs",
+     "from",
+     "relation",
+     "source",
+     "target",
+     "to"
+    ]
+   }
+  },
+  "shape": {
+   "derived_at": "2026-10-08T07:28:25.178240+00:00",
+   "derived_only": true,
+   "edge_count": 64225,
+   "edges": {
+    "_len": 64225,
+    "_first": {
+     "_keys": [
+      "confidence",
+      "derived",
+      "edge_id",
+      "edge_type",
+      "evidence",
+      "evidence_refs",
+      "from",
+      "relation",
+      "source",
+      "target",
+      "to"
+     ]
+    }
+   },
+   "node_count": 28777,
+   "nodes": {
+    "_len": 28777,
+    "_first": {
+     "_keys": [
+      "entity_type",
+      "evidence_refs",
+      "kind",
+      "label",
+      "node_id",
+      "status"
+     ]
+    }
+   },
+   "note": "the graph is a projection of the knowledge tables; deleti...",
+   "projection_engine": "networkx",
+   "rebuild_required": true,
+   "scope": "GLOBAL",
+   "snapshot_status": "BUILT_ON_DEMAND",
+   "truth_counts": {
+    "aliases": 3051,
+    "audit_events": 54,
+    "claims": 2742,
+    "dependency_edges": 39755,
+    "entities": 3051,
+    "entity_mentions": 3855,
+    "event_candidates": 1661,
+    "evidence": 2742,
+    "fact_candidates": 1128,
+    "observations": 66,
+    "source_locations": 5239,
+    "source_relations": 36,
+    "source_versions": 10,
+    "sources": 10
+   }
+  }
+ },
+ "/api/timeline?limit=5": {
+  "status": 200,
+  "top_keys": [
+   "display_rule",
+   "events",
+   "total",
+   "unresolved_dropped"
+  ],
+  "list_keys": {
+   "events": {
+    "len": 5,
+    "item_keys": [
+     "calendar_system",
+     "claim_count",
+     "confidence",
+     "evidence",
+     "item_id",
+     "kind",
+     "label",
+     "location_id",
+     "normalized_end",
+     "normalized_start",
+     "original_time",
+     "place",
+     "places",
+     "ref_id",
+     "reign_title",
+     "rule_version",
+     "time_status",
+     "version_id",
+     "year",
+     "year_end"
+    ]
+   }
+  },
+  "shape": {
+   "display_rule": "原始日期优先，换算结果为派生估计 / original expression first, normalized ...",
+   "events": {
+    "_len": 5,
+    "_first": {
+     "_keys": [
+      "calendar_system",
+      "claim_count",
+      "confidence",
+      "evidence",
+      "item_id",
+      "kind",
+      "label",
+      "location_id",
+      "normalized_end",
+      "normalized_start",
+      "original_time",
+      "place",
+      "places",
+      "ref_id",
+      "reign_title",
+      "rule_version",
+      "time_status",
+      "version_id",
+      "year",
+      "year_end"
+     ]
+    }
+   },
+   "total": 30,
+   "unresolved_dropped": 70
+  }
+ },
+ "/api/search?q=%E9%99%BD&limit=3": {
+  "status": 200,
+  "top_keys": [
+   "engine",
+   "hits",
+   "note",
+   "query"
+  ],
+  "list_keys": {
+   "hits": {
+    "len": 3,
+    "item_keys": [
+     "char_range",
+     "layer_type",
+     "location_id",
+     "page",
+     "score",
+     "segment_id",
+     "snippet",
+     "source_version_id"
+    ]
+   }
+  },
+  "shape": {
+   "engine": "fts5",
+   "hits": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "char_range",
+      "layer_type",
+      "location_id",
+      "page",
+      "score",
+      "segment_id",
+      "snippet",
+      "source_version_id"
+     ]
+    }
+   },
+   "note": "each hit links to the SourceLocation of the original text",
+   "query": "陽"
+  }
+ },
+ "/api/sources?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "count",
+   "sources"
+  ],
+  "list_keys": {
+   "sources": {
+    "len": 3,
+    "item_keys": [
+     "authenticity_status",
+     "counts",
+     "created_at",
+     "edition",
+     "filename",
+     "immutable_path",
+     "independence_status",
+     "language",
+     "license",
+     "privacy_class",
+     "sha256",
+     "source_id",
+     "source_type",
+     "source_version_id",
+     "title"
+    ]
+   }
+  },
+  "shape": {
+   "count": 3,
+   "sources": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "authenticity_status",
+      "counts",
+      "created_at",
+      "edition",
+      "filename",
+      "immutable_path",
+      "independence_status",
+      "language",
+      "license",
+      "privacy_class",
+      "sha256",
+      "source_id",
+      "source_type",
+      "source_version_id",
+      "title"
+     ]
+    }
+   }
+  }
+ },
+ "/api/entities?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "entities",
+   "total"
+  ],
+  "list_keys": {
+   "entities": {
+    "len": 3,
+    "item_keys": [
+     "canonical_entity_id",
+     "canonical_label",
+     "claims",
+     "confidence",
+     "entity_id",
+     "entity_type",
+     "id",
+     "label",
+     "mentions",
+     "source_count_independent",
+     "source_count_raw",
+     "status",
+     "type"
+    ]
+   }
+  },
+  "shape": {
+   "entities": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "canonical_entity_id",
+      "canonical_label",
+      "claims",
+      "confidence",
+      "entity_id",
+      "entity_type",
+      "id",
+      "label",
+      "mentions",
+      "source_count_independent",
+      "source_count_raw",
+      "status",
+      "type"
+     ]
+    }
+   },
+   "total": 3051
+  }
+ },
+ "/api/claims?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "banner",
+   "claims"
+  ],
+  "list_keys": {
+   "claims": {
+    "len": 3,
+    "item_keys": [
+     "claim_id",
+     "confidence",
+     "epistemic_status",
+     "evidence",
+     "id",
+     "layer_id",
+     "location_id",
+     "locator_label",
+     "object",
+     "predicate",
+     "source_title",
+     "source_version_id",
+     "subject",
+     "text"
+    ]
+   }
+  },
+  "shape": {
+   "banner": "a Claim is what a source asserts; it is not an establishe...",
+   "claims": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "claim_id",
+      "confidence",
+      "epistemic_status",
+      "evidence",
+      "id",
+      "layer_id",
+      "location_id",
+      "locator_label",
+      "object",
+      "predicate",
+      "source_title",
+      "source_version_id",
+      "subject",
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ "/api/fact_candidates?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "facts"
+  ],
+  "list_keys": {
+   "facts": {
+    "len": 3,
+    "item_keys": [
+     "confidence",
+     "hearsay_only",
+     "id",
+     "independent_cluster_count",
+     "method_version",
+     "predicate",
+     "raw_source_count",
+     "status",
+     "subject"
+    ]
+   }
+  },
+  "shape": {
+   "facts": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "confidence",
+      "hearsay_only",
+      "id",
+      "independent_cluster_count",
+      "method_version",
+      "predicate",
+      "raw_source_count",
+      "status",
+      "subject"
+     ]
+    }
+   }
+  }
+ },
+ "/api/events?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "events"
+  ],
+  "list_keys": {
+   "events": {
+    "len": 3,
+    "item_keys": [
+     "confidence",
+     "event_id",
+     "event_type",
+     "id",
+     "label",
+     "participants",
+     "places",
+     "status",
+     "time",
+     "time_end",
+     "time_start",
+     "type"
+    ]
+   }
+  },
+  "shape": {
+   "events": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "confidence",
+      "event_id",
+      "event_type",
+      "id",
+      "label",
+      "participants",
+      "places",
+      "status",
+      "time",
+      "time_end",
+      "time_start",
+      "type"
+     ]
+    }
+   }
+  }
+ },
+ "/api/conflicts": {
+  "status": 200,
+  "top_keys": [
+   "conflicts"
+  ],
+  "list_keys": {
+   "conflicts": {
+    "len": 324,
+    "item_keys": [
+     "id",
+     "member_count",
+     "status",
+     "topic"
+    ]
+   }
+  },
+  "shape": {
+   "conflicts": {
+    "_len": 324,
+    "_first": {
+     "_keys": [
+      "id",
+      "member_count",
+      "status",
+      "topic"
+     ]
+    }
+   }
+  }
+ },
+ "/api/variants": {
+  "status": 200,
+  "top_keys": [
+   "groups"
+  ],
+  "list_keys": {
+   "groups": {
+    "len": 76,
+    "item_keys": [
+     "confidence",
+     "detection_method",
+     "id",
+     "locus",
+     "readings",
+     "status"
+    ]
+   }
+  },
+  "shape": {
+   "groups": {
+    "_len": 76,
+    "_first": {
+     "_keys": [
+      "confidence",
+      "detection_method",
+      "id",
+      "locus",
+      "readings",
+      "status"
+     ]
+    }
+   }
+  }
+ },
+ "/api/independence/clusters": {
+  "status": 200,
+  "top_keys": [
+   "clusters",
+   "note"
+  ],
+  "list_keys": {
+   "clusters": {
+    "len": 4,
+    "item_keys": [
+     "confidence",
+     "id",
+     "members",
+     "representative",
+     "scope"
+    ]
+   }
+  },
+  "shape": {
+   "clusters": {
+    "_len": 4,
+    "_first": {
+     "_keys": [
+      "confidence",
+      "id",
+      "members",
+      "representative",
+      "scope"
+     ]
+    }
+   },
+   "note": "raw source count and independent cluster count are both r..."
+  }
+ },
+ "/api/audit?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "events"
+  ],
+  "list_keys": {
+   "events": {
+    "len": 3,
+    "item_keys": [
+     "action",
+     "actor",
+     "after",
+     "at",
+     "before",
+     "details",
+     "entry_id",
+     "evidence_ref_ids",
+     "evidence_refs",
+     "object_label",
+     "object_ref",
+     "reason"
+    ]
+   }
+  },
+  "shape": {
+   "events": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "action",
+      "actor",
+      "after",
+      "at",
+      "before",
+      "details",
+      "entry_id",
+      "evidence_ref_ids",
+      "evidence_refs",
+      "object_label",
+      "object_ref",
+      "reason"
+     ]
+    }
+   }
+  }
+ },
+ "/api/adjudications": {
+  "status": 200,
+  "top_keys": [
+   "adjudications"
+  ],
+  "list_keys": {
+   "adjudications": {
+    "len": 0,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "adjudications": {
+    "_len": 0,
+    "_first": null
+   }
+  }
+ },
+ "/api/derived/status": {
+  "status": 200,
+  "top_keys": [
+   "artifacts",
+   "derived_states",
+   "edges",
+   "layers",
+   "stale"
+  ],
+  "list_keys": {
+   "layers": {
+    "len": 5,
+    "item_keys": [
+     "built_at",
+     "kind",
+     "record_count",
+     "stale",
+     "stale_basis",
+     "upstream_version"
+    ]
+   }
+  },
+  "shape": {
+   "artifacts": 3,
+   "derived_states": 8334,
+   "edges": 39755,
+   "layers": {
+    "_len": 5,
+    "_first": {
+     "_keys": [
+      "built_at",
+      "kind",
+      "record_count",
+      "stale",
+      "stale_basis",
+      "upstream_version"
+     ]
+    }
+   },
+   "stale": {
+    "by_type": {
+     "_keys": []
+    },
+    "examples": {
+     "_len": 0,
+     "_first": null
+    },
+    "stale_total": 0
+   }
+  }
+ },
+ "/api/jobs?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "jobs"
+  ],
+  "list_keys": {
+   "jobs": {
+    "len": 3,
+    "item_keys": [
+     "blocking_reason",
+     "created_at",
+     "current_stage",
+     "error",
+     "error_detail",
+     "finished_at",
+     "id",
+     "job_id",
+     "job_type",
+     "kind",
+     "progress",
+     "progress_basis",
+     "source_version_id",
+     "stage",
+     "stages",
+     "started_at",
+     "started_at_note",
+     "status"
+    ]
+   }
+  },
+  "shape": {
+   "jobs": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "blocking_reason",
+      "created_at",
+      "current_stage",
+      "error",
+      "error_detail",
+      "finished_at",
+      "id",
+      "job_id",
+      "job_type",
+      "kind",
+      "progress",
+      "progress_basis",
+      "source_version_id",
+      "stage",
+      "stages",
+      "started_at",
+      "started_at_note",
+      "status"
+     ]
+    }
+   }
+  }
+ },
+ "/api/acquisition/providers": {
+  "status": 200,
+  "top_keys": [
+   "blocked_external",
+   "build_versions",
+   "bundle_registry",
+   "discovery_only_default",
+   "protocols_in_use",
+   "provider_count",
+   "providers",
+   "registry_version"
+  ],
+  "list_keys": {
+   "protocols_in_use": {
+    "len": 7,
+    "item_keys": []
+   },
+   "blocked_external": {
+    "len": 3,
+    "item_keys": []
+   },
+   "discovery_only_default": {
+    "len": 1,
+    "item_keys": []
+   },
+   "providers": {
+    "len": 7,
+    "item_keys": [
+     "auth_requirement",
+     "base_endpoint",
+     "connector",
+     "connector_type",
+     "connector_version",
+     "default_acquisition_mode",
+     "endpoints",
+     "health",
+     "http_policy",
+     "id",
+     "institution",
+     "jurisdiction",
+     "last_verified_at",
+     "measured",
+     "media_capability",
+     "name",
+     "notes",
+     "protocols",
+     "provider_id",
+     "rate_limit",
+     "rights_policy_url",
+     "search_capability",
+     "source_categories",
+     "status",
+     "supported_languages"
+    ]
+   }
+  },
+  "shape": {
+   "blocked_external": {
+    "_len": 3,
+    "_first": "loc_us"
+   },
+   "build_versions": {
+    "application_version": "0.2.0",
+    "bundle_version": "1.7",
+    "database_schema_version": "0002",
+    "extension_schema_revision": "0002",
+    "extraction_schema_version": "rc0-1",
+    "framework_addendum_version": "1.1",
+    "framework_version": "1.0",
+    "locked_schema_revision": "0001",
+    "third_party_lock_version": "UNRESOLVED",
+    "third_party_manifest_version": "1.3"
+   },
+   "bundle_registry": {
+    "last_reviewed": "2026-10-05",
+    "path": "D:\\Project\\历史知识库\\hcis\\spec_extracted\\HCIS_RC0_FINAL_ARCHI...",
+    "registry_version": "1.0",
+    "status": "LOADED"
+   },
+   "discovery_only_default": {
+    "_len": 1,
+    "_first": "sinica_ihp"
+   },
+   "protocols_in_use": {
+    "_len": 7,
+    "_first": "BULK_DATASET"
+   },
+   "provider_count": 7,
+   "providers": {
+    "_len": 7,
+    "_first": {
+     "_keys": [
+      "auth_requirement",
+      "base_endpoint",
+      "connector",
+      "connector_type",
+      "connector_version",
+      "default_acquisition_mode",
+      "endpoints",
+      "health",
+      "http_policy",
+      "id",
+      "institution",
+      "jurisdiction",
+      "last_verified_at",
+      "measured",
+      "media_capability",
+      "name",
+      "notes",
+      "protocols",
+      "provider_id",
+      "rate_limit",
+      "rights_policy_url",
+      "search_capability",
+      "source_categories",
+      "status",
+      "supported_languages"
+     ]
+    }
+   },
+   "registry_version": "1.1"
+  }
+ },
+ "/api/acquisition/candidates?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "candidates",
+   "count"
+  ],
+  "list_keys": {
+   "candidates": {
+    "len": 0,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "candidates": {
+    "_len": 0,
+    "_first": null
+   },
+   "count": 0
+  }
+ },
+ "/api/acquisition/gaps?limit=3": {
+  "status": 200,
+  "top_keys": [
+   "count",
+   "gaps"
+  ],
+  "list_keys": {
+   "gaps": {
+    "len": 3,
+    "item_keys": [
+     "description",
+     "dimension",
+     "gap_type",
+     "id",
+     "related_refs",
+     "severity",
+     "status"
+    ]
+   }
+  },
+  "shape": {
+   "count": 3,
+   "gaps": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "description",
+      "dimension",
+      "gap_type",
+      "id",
+      "related_refs",
+      "severity",
+      "status"
+     ]
+    }
+   }
+  }
+ },
+ "/api/external/candidates?kind=PLACE&limit=3": {
+  "status": 200,
+  "top_keys": [
+   "count",
+   "epistemic_status",
+   "items",
+   "note"
+  ],
+  "list_keys": {
+   "items": {
+    "len": 3,
+    "item_keys": [
+     "external_candidate_id",
+     "external_id",
+     "hcis_ref",
+     "kind",
+     "label",
+     "license",
+     "match_confidence",
+     "payload",
+     "provenance",
+     "provider_id",
+     "retrieved_at"
+    ]
+   }
+  },
+  "shape": {
+   "count": 3,
+   "epistemic_status": "EXTERNAL_CANDIDATE",
+   "items": {
+    "_len": 3,
+    "_first": {
+     "_keys": [
+      "external_candidate_id",
+      "external_id",
+      "hcis_ref",
+      "kind",
+      "label",
+      "license",
+      "match_confidence",
+      "payload",
+      "provenance",
+      "provider_id",
+      "retrieved_at"
+     ]
+    }
+   },
+   "note": "candidates only; nothing here is a verified fact and none..."
+  }
+ },
+ "/model-control/routing": {
+  "status": 200,
+  "top_keys": [
+   "modes",
+   "policies",
+   "task_classes"
+  ],
+  "list_keys": {
+   "policies": {
+    "len": 14,
+    "item_keys": [
+     "complexity_thresholds",
+     "fallback_model_profile_ids",
+     "max_attempts",
+     "max_cost",
+     "min_capabilities",
+     "mode",
+     "notes",
+     "policy_id",
+     "primary_model_profile_id",
+     "privacy_requirement",
+     "required_capabilities",
+     "seeded_default",
+     "task_class"
+    ]
+   },
+   "task_classes": {
+    "len": 16,
+    "item_keys": []
+   },
+   "modes": {
+    "len": 3,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "modes": {
+    "_len": 3,
+    "_first": "FIXED"
+   },
+   "policies": {
+    "_len": 14,
+    "_first": {
+     "_keys": [
+      "complexity_thresholds",
+      "fallback_model_profile_ids",
+      "max_attempts",
+      "max_cost",
+      "min_capabilities",
+      "mode",
+      "notes",
+      "policy_id",
+      "primary_model_profile_id",
+      "privacy_requirement",
+      "required_capabilities",
+      "seeded_default",
+      "task_class"
+     ]
+    }
+   },
+   "task_classes": {
+    "_len": 16,
+    "_first": "CLAIM_EXTRACTION"
+   }
+  }
+ },
+ "/model-control/summary": {
+  "status": 200,
+  "top_keys": [
+   "budget_policies",
+   "local_models",
+   "models",
+   "providers",
+   "routing",
+   "task_classes"
+  ],
+  "list_keys": {
+   "task_classes": {
+    "len": 14,
+    "item_keys": []
+   },
+   "routing": {
+    "len": 14,
+    "item_keys": [
+     "complexity_thresholds",
+     "fallback_model_profile_ids",
+     "max_attempts",
+     "max_cost",
+     "min_capabilities",
+     "mode",
+     "notes",
+     "policy_id",
+     "primary_model_profile_id",
+     "privacy_requirement",
+     "required_capabilities",
+     "seeded_default",
+     "task_class"
+    ]
+   },
+   "budget_policies": {
+    "len": 0,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "budget_policies": {
+    "_len": 0,
+    "_first": null
+   },
+   "local_models": 0,
+   "models": 0,
+   "providers": 0,
+   "routing": {
+    "_len": 14,
+    "_first": {
+     "_keys": [
+      "complexity_thresholds",
+      "fallback_model_profile_ids",
+      "max_attempts",
+      "max_cost",
+      "min_capabilities",
+      "mode",
+      "notes",
+      "policy_id",
+      "primary_model_profile_id",
+      "privacy_requirement",
+      "required_capabilities",
+      "seeded_default",
+      "task_class"
+     ]
+    }
+   },
+   "task_classes": {
+    "_len": 14,
+    "_first": "DOCUMENT_METADATA"
+   }
+  }
+ },
+ "/model-control/budget": {
+  "status": 200,
+  "top_keys": [
+   "policies",
+   "spend"
+  ],
+  "list_keys": {
+   "policies": {
+    "len": 0,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "policies": {
+    "_len": 0,
+    "_first": null
+   },
+   "spend": {
+    "month_all": {
+     "_keys": [
+      "calls",
+      "cost",
+      "locality",
+      "since",
+      "task_class"
+     ]
+    },
+    "month_cloud": {
+     "_keys": [
+      "calls",
+      "cost",
+      "locality",
+      "since",
+      "task_class"
+     ]
+    },
+    "today_all": {
+     "_keys": [
+      "calls",
+      "cost",
+      "locality",
+      "since",
+      "task_class"
+     ]
+    },
+    "today_cloud": {
+     "_keys": [
+      "calls",
+      "cost",
+      "locality",
+      "since",
+      "task_class"
+     ]
+    }
+   }
+  }
+ },
+ "/models/providers": {
+  "status": 200,
+  "top_keys": [
+   "providers"
+  ],
+  "list_keys": {
+   "providers": {
+    "len": 0,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "providers": {
+    "_len": 0,
+    "_first": null
+   }
+  }
+ },
+ "/models/profiles": {
+  "status": 200,
+  "top_keys": [
+   "models"
+  ],
+  "list_keys": {
+   "models": {
+    "len": 0,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "models": {
+    "_len": 0,
+    "_first": null
+   }
+  }
+ },
+ "/models/secrets/status": {
+  "status": 200,
+  "top_keys": [
+   "backend",
+   "note",
+   "persistent",
+   "providers_with_secrets",
+   "refs",
+   "scheme"
+  ],
+  "list_keys": {
+   "refs": {
+    "len": 0,
+    "item_keys": []
+   }
+  },
+  "shape": {
+   "backend": "CompositeSecretStore",
+   "note": "refs are addresses; secret values are never returned by a...",
+   "persistent": true,
+   "providers_with_secrets": 0,
+   "refs": {
+    "_len": 0,
+    "_first": null
+   },
+   "scheme": null
+  }
+ },
+ "/api/research/questions/7638daea-435e-561a-919c-012686b3b80d": {
+  "status": 200,
+  "top_keys": [
+   "coverage_summary",
+   "hypotheses",
+   "open_gaps",
+   "question",
+   "research_run_ids",
+   "scope_json",
+   "status"
+  ],
+  "coverage_summary": {
+   "VERY_LOW": 762
+  },
+  "hypotheses_len": 2,
+  "open_gaps": 765
+ },
+ "/api/graph?rq=7638daea-435e-561a-919c-012686b3b80d&hops=1": {
+  "status": 200,
+  "node_count": 18,
+  "edge_count": 36,
+  "seed_count": 6,
+  "seeds_in_projection": 4,
+  "unresolved_refs_len": 2,
+  "reason": null,
+  "kinds": [
+   "UNKNOWN"
+  ]
+ },
+ "/api/graph?rq=7638daea-435e-561a-919c-012686b3b80d&hops=2": {
+  "status": 200,
+  "node_count": 1902,
+  "edge_count": 5080,
+  "seed_count": 6,
+  "seeds_in_projection": 4,
+  "unresolved_refs_len": 2,
+  "reason": null,
+  "kinds": [
+   "UNKNOWN"
+  ]
+ }
+}

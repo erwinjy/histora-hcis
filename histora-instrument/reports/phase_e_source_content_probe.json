@@ -1,0 +1,96 @@
+{
+ "measured_at": "2026-10-09T13:33:21+00:00",
+ "reports": [
+  {
+   "label": "real",
+   "root": "D:\\Project\\历史知识库\\hcis\\.runtime\\real_workspace\\歷史知識庫 工作區",
+   "checks": [
+    {
+     "name": "full read 200",
+     "ok": true,
+     "note": "8109994 bytes"
+    },
+    {
+     "name": "Content-Type present",
+     "ok": true,
+     "note": "application/pdf"
+    },
+    {
+     "name": "Content-Length 与实际字节一致",
+     "ok": true
+    },
+    {
+     "name": "served bytes match recorded sha256",
+     "ok": true,
+     "note": "served=23b828d46426f175… recorded=23b828d46426f175…"
+    },
+    {
+     "name": "ETag 就是 SourceVersion.sha256",
+     "ok": true
+    },
+    {
+     "name": "Accept-Ranges: bytes",
+     "ok": true
+    },
+    {
+     "name": "Range 真给 206 且切片正确",
+     "ok": true,
+     "note": "206 bytes 0-9/8109994"
+    },
+    {
+     "name": "后缀 Range 取到末尾 32 字节",
+     "ok": true
+    },
+    {
+     "name": "越界 Range 判 416",
+     "ok": true,
+     "note": "bytes */8109994"
+    },
+    {
+     "name": "If-None-Match → 304",
+     "ok": true
+    },
+    {
+     "name": "reader 不再回本机绝对路径",
+     "ok": true,
+     "note": "{\"kind\": \"pdf\", \"content_url\": \"/api/sources/versions/e6545c5b-255e-4665-ad69-bfbd21740574/content\", \"sha256\": \"23b828d46426f175cedac90fcaac"
+    }
+   ],
+   "identity": {
+    "verdict": "PARTIALLY_MEASURED",
+    "measured": 2,
+    "expected": 3
+   },
+   "versions_total": 10,
+   "pdf_version": "e6545c5b-255e-4665-ad69-bfbd21740574",
+   "image_version": null,
+   "content_status": 200
+  },
+  {
+   "label": "copy",
+   "root": "D:\\Project\\历史知识库\\hcis\\.runtime\\phase_e_copy\\歷史知識庫 工作區",
+   "checks": [
+    {
+     "name": "boundary refuses foreign paths",
+     "ok": true,
+     "note": "immutable_path 在本工作区史料库之外 ⇒ 403 是正确判定"
+    },
+    {
+     "name": "403 body leaks no path",
+     "ok": true,
+     "note": "{\"detail\":{\"code\":\"OUTSIDE_SOURCE_VAULT\",\"reason\":\"该版本登记的路径不在本工作区史料库边界内\"}}"
+    }
+   ],
+   "identity": {
+    "verdict": "PARTIALLY_MEASURED",
+    "measured": 2,
+    "expected": 3
+   },
+   "versions_total": 10,
+   "pdf_version": "e6545c5b-255e-4665-ad69-bfbd21740574",
+   "image_version": null,
+   "content_status": 403
+  }
+ ],
+ "failed": 0
+}

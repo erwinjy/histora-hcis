@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "dataset": "hexagenary",
+    "purpose": "干支（sixty-sexagenary）day- and year-cycle definitions and anchors for docs/28.",
+    "rule_version": "hexagenary/1",
+    "honesty_note": "The 60-name table and the year-cycle anchor are elementary and safe. The DAY-cycle anchor offset (which JDN is a 甲子 day) is the only non-derivable constant; it is stated explicitly below, its evidence is secondary-literature memory (NOT collated offline), and the engine therefore (a) records it as an assumption on every conversion, (b) ships the competing offset hypothesis, and (c) reports a conflict instead of silently shifting dates when a month window and a 干支 day cannot both be true."
+  },
+  "stems": ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"],
+  "stem_elements": ["木", "木", "火", "火", "土", "土", "金", "金", "水", "水"],
+  "branches": ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
+  "branch_month_han": {"子": 11, "丑": 12, "寅": 1, "卯": 2, "辰": 3, "巳": 4, "午": 5, "未": 6, "申": 7, "酉": 8, "戌": 9, "亥": 10},
+  "cycle60": [
+    "甲子", "乙丑", "丙寅", "丁卯", "戊辰", "己巳", "庚午", "辛未", "壬申", "癸酉",
+    "甲戌", "乙亥", "丙子", "丁丑", "戊寅", "己卯", "庚辰", "辛巳", "壬午", "癸未",
+    "甲申", "乙酉", "丙戌", "丁亥", "戊子", "己丑", "庚寅", "辛卯", "壬辰", "癸巳",
+    "甲午", "乙未", "丙申", "丁酉", "戊戌", "己亥", "庚子", "辛丑", "壬寅", "癸卯",
+    "甲辰", "乙巳", "丙午", "丁未", "戊申", "己酉", "庚戌", "辛亥", "壬子", "癸丑",
+    "甲寅", "乙卯", "丙辰", "丁巳", "戊午", "己未", "庚申", "辛酉", "壬戌", "癸亥"
+  ],
+  "parity_rule": "a name is legal only if stem_index and branch_index have the same parity; 60 of the 120 pairs occur (甲丑, 乙子 ... are impossible and must be flagged SEXAGENARY_CORRECTION candidates, never silently repaired)",
+  "day_cycle": {
+    "jdn_of_date": "JDN = datetime.date.toordinal() + 1721425 (proleptic Gregorian; verified equal to the Fliegel–Van Flandern integer formula in this build)",
+    "index_formula": "index = (JDN + 49) % 60, index 0 = 甲子",
+    "offset": 49,
+    "status": "CANDIDATE",
+    "assumptions": [
+      "the day cycle is continuous and unbroken (no skipped/corrupted days) over the whole RC0 range",
+      "the civil day boundary for the Chinese calendar is taken at local midnight (北京/UTC+8 民用日), not at 23:00 or at sunrise",
+      "proleptic Gregorian JDN is used for 1582-10-15 onwards and also for earlier Ming dates; Julian-calendar input is converted explicitly, never silently"
+    ],
+    "evidence": [
+      {"claim": "1949-10-01 (中华人民共和国开国大典) 是 甲子日", "source": "通行历表/科普文献常引此例；本构建未能在离线环境中核验", "confidence": 0.65, "verification_status": "SECONDARY_UNCOLLATED"},
+      {"claim": "JDN ≡ 11 (mod 60) 之日为 甲子日（等价于 (JDN+49)%60==0）", "source": "常见历算代码与天文年历换算通例；未核验原始出处", "confidence": 0.6, "verification_status": "SECONDARY_UNCOLLATED"}
+    ],
+    "competing_offsets": [
+      {"offset": 36, "reason": "若 docs/28 的示例『崇祯二年十一月己巳』要落在本构建所算出的十一月朔（1629-12-15）上，则该日须为 己巳，等价于 offset 36。", "status": "CANDIDATE", "confidence": 0.25, "why_kept": "保留而非采用：offset 49 有 1949-10-01=甲子 的旁证，且引擎应显式暴露分歧而不是择一隐藏。"}
+    ],
+    "self_verifiable_invariants": [
+      "consecutive civil days advance the index by exactly 1 (mod 60)",
+      "period is exactly 60 days: index(d) == index(d + 60k)",
+      "1629-12-02 and 1629-12-15 are 13 days apart, so any offset maps at most one of them to 己巳"
+    ]
+  },
+  "year_cycle": {
+    "index_formula": "index = (CE_year - 4) % 60, index 0 = 甲子",
+    "status": "VERIFIED_BY_ARITHMETIC",
+    "note": "农历年号 cycle uses the *lunar* year, so a January/February civil date may belong to the previous 干支年; the engine flags this as YEAR_CYCLE_BOUNDARY when the lunar new year has not yet arrived.",
+    "examples": [
+      {"ce_year": 1629, "ganzhi": "己巳", "corroboration": "崇祯二年即己巳年，『己巳之变』（后金入塞）得名于此；docs/28 的示例日期正落在此年，是 day-table 与 year-table 的交叉印证点", "confidence": 0.9},
+      {"ce_year": 1644, "ganzhi": "甲申", "corroboration": "甲申之变/崇祯殉国，通行史表", "confidence": 0.9},
+      {"ce_year": 1984, "ganzhi": "甲子", "corroboration": "通行常识", "confidence": 0.95}
+    ]
+  }
+}

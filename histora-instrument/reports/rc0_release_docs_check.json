@@ -1,0 +1,179 @@
+{
+ "measured_at": "2026-10-11T11:28:21+00:00",
+ "docs_dir": "D:\\Project\\历史知识库\\histora-instrument",
+ "checks_total": 12,
+ "tally": {
+  "PASS": 12,
+  "FAIL": 0,
+  "NOT_MEASURED": 0
+ },
+ "status": "PASS",
+ "findings": [
+  {
+   "check": "6 份发布文档都在",
+   "status": "PASS",
+   "detail": {
+    "docs_dir": "D:\\Project\\历史知识库\\histora-instrument",
+    "present": [
+     "FIXED_HISTORY.md",
+     "KNOWN_LIMITATIONS_RC0.md",
+     "PHASE_F_RC0_CLOSURE_REPORT.md",
+     "RC0_RELEASE_DECISION.md",
+     "RC1_BACKLOG.md",
+     "RELEASE_NOTES_RC0.md"
+    ],
+    "expected": [
+     "RELEASE_NOTES_RC0.md",
+     "KNOWN_LIMITATIONS_RC0.md",
+     "RC1_BACKLOG.md",
+     "FIXED_HISTORY.md",
+     "RC0_RELEASE_DECISION.md",
+     "PHASE_F_RC0_CLOSURE_REPORT.md"
+    ]
+   }
+  },
+  {
+   "check": "被引用的信封都在（文档不许引用不存在的证据）",
+   "status": "PASS",
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "check": "禁用处置词没有被用作分类/状态（声明禁词表与 TEMP 变量名不算）",
+   "status": "PASS",
+   "detail": {
+    "forbidden": [
+     "UNKNOWN",
+     "LATER",
+     "TODO",
+     "TEMP",
+     "MAYBE"
+    ],
+    "misuse": []
+   }
+  },
+  {
+   "check": "文档里的不变量条数 == 信封读数，且只出现这一个值",
+   "status": "PASS",
+   "detail": {
+    "envelope": {
+     "PASS": 20
+    },
+    "quoted_pairs": [
+     [
+      "20",
+      "20"
+     ]
+    ],
+    "form": "不变量=N/N"
+   }
+  },
+  {
+   "check": "文档里的测试通过数 == 套件信封",
+   "status": "PASS",
+   "detail": {
+    "envelope": {
+     "passed": 778,
+     "failed": 0,
+     "errors": 0,
+     "skipped": 1,
+     "xfailed": 0,
+     "xpassed": 0
+    },
+    "quoted": [
+     "778"
+    ],
+    "suite_verdict": "PASS"
+   }
+  },
+  {
+   "check": "文档里的分类计数逐条 == 处置表",
+   "status": "PASS",
+   "detail": {
+    "category_counts": {
+     "FIXED": 18,
+     "BLOCKED_EXTERNAL": 1,
+     "BLOCKED_CONTRACT": 3,
+     "RC1_DEFERRED": 22,
+     "RC0_ACCEPTED_LIMITATION": 6
+    },
+    "wrong": [],
+    "rc0_blockers": []
+   }
+  },
+  {
+   "check": "文档引用的 exe 摘要/字节数与构建清单一致",
+   "status": "PASS",
+   "detail": {
+    "sha_prefix": "4b21e8dd",
+    "bytes": 28182650,
+    "bytes_found": [
+     "28182650"
+    ],
+    "launch_agrees": true
+   }
+  },
+  {
+   "check": "CLEAN_MACHINE 在文档里保持 NOT_MEASURED",
+   "status": "PASS",
+   "detail": {
+    "found_not_measured": true,
+    "forbidden_claims": [],
+    "envelope_status": "PARTIAL"
+   }
+  },
+  {
+   "check": "KNOWN_LIMITATIONS 没有把已修条目当限制写",
+   "status": "PASS",
+   "detail": {
+    "fixed_ids": [
+     "GAP-E4",
+     "GAP-E28",
+     "GAP-E29",
+     "GAP-E30",
+     "GAP-E31",
+     "GAP-E32"
+    ],
+    "offending": []
+   }
+  },
+  {
+   "check": "文档里写死的语料计数与只读复算一致",
+   "status": "PASS",
+   "detail": {
+    "bound": 9,
+    "mismatches": [],
+    "measured": {
+     "claims": 2742,
+     "evidence": 2742,
+     "fact_candidates": 1128,
+     "entities": 3051,
+     "text_layers": 5173,
+     "source_locations": 5239,
+     "observations": 66,
+     "sources": 10,
+     "source_versions": 10
+    }
+   }
+  },
+  {
+   "check": "文档引用的证据文件路径都存在",
+   "status": "PASS",
+   "detail": {
+    "cited_total": 19,
+    "absent": []
+   }
+  },
+  {
+   "check": "台账复算无失败检查/无传输失败",
+   "status": "PASS",
+   "detail": {
+    "gap_count": 50,
+    "checks_failed": [],
+    "transport_failures": []
+   }
+  }
+ ],
+ "rule": "只核分类位置上的禁用词；声明禁词表与 Windows 的 TEMP 变量名不算违规"
+}

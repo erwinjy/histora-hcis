@@ -1,0 +1,17 @@
+{
+ "measured_at": "2026-10-11T11:16:09+00:00",
+ "scanned": {
+  "backend_py_files": 128,
+  "frontend_ts_files": 54,
+  "candidate_sites": 0
+ },
+ "status_vocabulary": [
+  "ACCEPTED_SAME_EVENT",
+  "FORBIDDEN_SUBSTITUTION",
+  "NOT_PRODUCT_CODE"
+ ],
+ "problems": [],
+ "sites": [],
+ "rule": "对象的 created_at 不得作为处理/重算/完成/更新/生成时间发出或展示；没有真实事件时刻就发 null，UI 显示未记录",
+ "verdict": "NO_CANDIDATE"
+}

@@ -1,0 +1,33 @@
+providers:
+  - id: ollama-local
+    type: ollama
+    name: Local Ollama
+    base_url: http://127.0.0.1:11434
+    locality: LOCAL
+    enabled: true
+
+  - id: cloud-compatible
+    type: openai_compatible
+    name: My API
+    base_url: https://example.invalid/v1
+    secret_ref: keychain://hcis/provider/cloud-compatible
+    locality: CLOUD
+    enabled: false
+
+routing:
+  ENTITY_EXTRACTION:
+    mode: AUTO
+    privacy_requirement: SOURCE_POLICY
+  ENTITY_RESOLUTION:
+    mode: AUTO
+  CLAIM_EXTRACTION:
+    mode: AUTO
+  SOURCE_CRITICISM:
+    mode: PREFERRED_WITH_FALLBACK
+  RESEARCH_SYNTHESIS:
+    mode: AUTO
+
+budgets:
+  cloud_enabled: true
+  daily_usd: null
+  monthly_usd: null

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Histora 效果图 V3 · 青玉案</title>
+<script src="data.js"></script><script src="common.js"></script>
+<style>
+:root{
+  --bg:#f3f0e7; --bg-2:#faf8f2; --jade:#6f9c90; --jade-d:#3d6a5f; --ink:#1f2b28; --ink-2:#5b6b66;
+  --ink-3:#93a09b; --rule:#dcd7c8; --rule-2:#c6c0ad; --seal:#a8402f; --violet:#6a5a99; --amber:#8a6a1e;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"Noto Sans Mono",monospace;
+  --sans:system-ui,"Segoe UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;height:1200px;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans)}
+.hdr{padding:26px 46px 18px;border-bottom:1px solid var(--rule);display:flex;align-items:flex-end;gap:34px}
+.hdr .brand{font:600 13px var(--mono);letter-spacing:.34em;color:var(--jade-d);white-space:nowrap}
+.hdr .q{flex:1;font:400 27px/1.42 var(--serif);color:var(--ink);letter-spacing:.01em}
+.hdr .m{font:11px var(--mono);color:var(--ink-3);text-align:right;line-height:1.7;white-space:nowrap}
+.hdr .m b{color:var(--ink-2)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;height:1010px;padding:0 46px;gap:40px}
+.left{padding-top:22px;display:flex;flex-direction:column;gap:20px;min-width:0}
+h2{margin:0;font:400 12px var(--mono);letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;
+  display:flex;align-items:baseline;gap:12px}
+h2 b{font:400 12px var(--serif);letter-spacing:.06em;color:var(--jade-d)}
+h2 s{flex:1;height:1px;background:var(--rule);text-decoration:none}
+.sphere{position:relative;border:1px solid var(--rule);background:var(--bg-2);height:392px}
+.sphere canvas{display:block;width:100%;height:100%}
+.sphere .cap{position:absolute;left:14px;top:11px;font:10.5px var(--mono);color:var(--ink-3)}
+.sphere .cap b{color:var(--jade-d)}
+.sphere .side{position:absolute;right:14px;top:11px;font:10.5px var(--mono);color:var(--ink-3);text-align:right}
+.sphere .shells{position:absolute;left:14px;bottom:11px;font:10px var(--mono);color:var(--ink-3);line-height:1.65}
+.sphere .shells b{color:var(--ink-2)}
+.sphere .key{position:absolute;right:14px;bottom:11px;font:10px var(--mono);color:var(--ink-3);text-align:right;line-height:1.65}
+.sphere .key i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:8px;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px}
+.reader{border-left:2px solid var(--jade);padding:2px 0 2px 16px}
+.reader .txt{font:17px/2.05 var(--serif);color:#26332f;letter-spacing:.02em}
+.reader .txt .hl{background:#e8ddc9;padding:0 2px}
+.reader .cite{margin-top:9px;font:11px var(--mono);color:var(--ink-3)}
+.reader .cite b{color:var(--ink-2);font-weight:600}
+.reader .warn{display:inline-block;margin-top:7px;font:10.5px var(--mono);color:var(--seal);
+  border-bottom:1px dotted var(--seal)}
+.infl{display:flex;align-items:flex-end;gap:16px;padding:12px 0 6px}
+.infl .a{font:400 46px/0.86 var(--serif);color:var(--ink)}
+.infl .b{font:400 30px/0.9 var(--serif);color:var(--jade-d)}
+.infl .lbl{font:11px var(--mono);color:var(--ink-3);flex:1;line-height:1.6}
+.infl .lbl b{color:var(--ink-2)}
+.bar2{height:2px;background:var(--rule-2);position:relative;margin:8px 0 2px}
+.bar2 i{position:absolute;left:0;top:-1px;height:4px;background:var(--seal);opacity:.55}
+.bar2 u{position:absolute;top:-6px;width:2px;height:14px;background:var(--jade-d);text-decoration:none}
+table.k{width:100%;border-collapse:collapse;margin-top:4px}
+table.k th{text-align:left;font:9.5px var(--mono);letter-spacing:.1em;color:var(--ink-3);
+  border-bottom:1px solid var(--rule);padding:5px 6px 5px 0;font-weight:400}
+table.k td{border-bottom:1px dotted var(--rule);padding:5px 6px 5px 0;font:11px var(--mono);color:var(--ink-2);vertical-align:top}
+table.k td.s{font:14px var(--serif);color:#26332f}
+table.k td.r{text-align:right;font-variant-numeric:tabular-nums}
+.fac{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
+.fac svg{width:118px;height:158px;background:var(--bg-2);border:1px solid var(--rule)}
+.ocr div{display:flex;gap:8px;font:13.5px var(--serif);color:#3a4744;padding:2px 0;align-items:baseline}
+.ocr div.on{color:var(--jade-d)}
+.ocr div.on span{border-bottom:1px solid var(--jade)}
+.ocr em{font:9.5px var(--mono);color:var(--ink-3);font-style:normal;min-width:42px;text-align:right}
+.note{font:10.5px/1.65 var(--mono);color:var(--violet);border:1px dashed #c3bade;padding:6px 9px}
+/* right: marginalia */
+aside{padding-top:22px;border-left:1px solid var(--rule);padding-left:26px;display:flex;flex-direction:column;gap:18px}
+aside h3{margin:0;font:400 11px var(--mono);letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase}
+.rung{list-style:none;margin:0;padding:0;counter-reset:r}
+.rung li{counter-increment:r;display:flex;gap:9px;padding:5px 0;border-bottom:1px dotted var(--rule);
+  font:11.5px var(--sans);color:var(--ink-3)}
+.rung li::before{content:counter(r);font:10px var(--mono);color:var(--rule-2);min-width:11px}
+.rung li.on{color:var(--jade-d);font-weight:600}
+.rung li.on::before{color:var(--jade-d)}
+.rung li span{margin-left:auto;font:9.5px var(--mono);color:var(--rule-2)}
+.ev{font:11.5px/1.7 var(--sans);color:var(--ink-2)}
+.ev .n{font:10px var(--mono);color:var(--jade-d);vertical-align:super;margin-right:4px}
+.ev b{color:var(--ink);font-weight:600}
+.chain2{list-style:none;margin:0;padding:0;font:11px var(--mono);color:var(--ink-3);line-height:1.9}
+.chain2 li{padding-left:14px;position:relative}
+.chain2 li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--rule-2)}
+.chain2 b{color:var(--ink-2);font-weight:600}
+.gap{font:11px/1.7 var(--sans);color:var(--ink-2)}
+.gap u{text-decoration:none;border-bottom:1px dotted var(--seal);color:var(--seal)}
+.ftr{height:44px;border-top:1px solid var(--rule);display:flex;align-items:center;gap:28px;padding:0 46px;
+  font:10.5px var(--mono);color:var(--ink-3)}
+.ftr b{color:var(--ink-2)}
+.ftr .s{color:var(--seal)}
+</style></head><body>
+<div class="hdr">
+  <div class="brand">史鑑</div>
+  <div class="q" id="q"></div>
+  <div class="m" id="m"></div>
+</div>
+<div class="wrap">
+  <div class="left">
+    <div>
+      <h2><b>知识球</b> Knowledge Sphere <s></s> 全局导航器</h2>
+      <div class="sphere"><canvas id="cv"></canvas>
+        <div class="cap">极轴 <b>=年代</b> · 经线 <b>=地点</b> · 壳层 <b>=认识论层级</b></div>
+        <div class="side" id="subset"></div>
+        <div class="shells" id="shells"></div>
+        <div class="key" id="key"></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h2><b>见证</b> 一条史料主张 <s></s></h2>
+        <div class="reader">
+          <div class="txt" id="quote"></div>
+          <div class="cite" id="cite"></div>
+          <div class="warn" id="warn"></div>
+        </div>
+        <h2 style="margin-top:18px"><b>通胀</b> 原始条数 vs 独立来源簇 <s></s></h2>
+        <div class="infl"><span class="a" id="raw"></span><span class="b" id="ind"></span>
+          <span class="lbl" id="lbl"></span></div>
+        <div class="bar2"><i id="bi"></i><u id="bu"></u></div>
+        <table class="k" id="gen"></table>
+      </div>
+      <div>
+        <h2><b>影印</b> 真实 bbox <s></s></h2>
+        <div class="fac"><svg id="facsvg" viewBox="0 0 118 158"></svg><div class="ocr" id="ocr"></div></div>
+        <div class="note" id="refuse" style="margin-top:10px"></div>
+        <h2 style="margin-top:16px"><b>本卷</b> 原始历法抽取 <s></s></h2>
+        <table class="k" id="dates"></table>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <div><h3>阶 · 认识论层级</h3><ol class="rung" id="rung"></ol></div>
+    <div><h3>证据轨 · 脚注式</h3><div class="ev" id="ev"></div>
+      <ul class="chain2" id="chain" style="margin-top:9px"></ul></div>
+    <div><h3>覆盖与缺口</h3><div class="gap" id="gap"></div></div>
+    <div><h3>复现</h3><div class="gap" id="runs"></div></div>
+    <div><h3>本界面未做到</h3><div class="gap" id="gaps2"></div></div>
+  </aside>
+</div>
+<div class="ftr" id="ftr"></div>
+<script>
+const V=window.HISTORA_VIEW,C=V.corpus,Q=V.question||{},cd=V.cd||{},src=cd.source||{},loc=cd.location||{};
+document.getElementById('q').textContent=Q.question||'';
+document.getElementById('m').innerHTML=`status <b>${Q.status}</b> · 时间窗 <b>1600–1700</b><br>`+
+ `claims <b>${C.claims.toLocaleString('en-US')}</b> · entities <b>${C.entities.toLocaleString('en-US')}</b><br>`+
+ `独立簇 <b>${V.genealogy.independent_cluster_count}</b> / raw <b>${V.genealogy.raw_source_count}</b><br>`+
+ `存储 <b>READY</b> · LIVE :8765`;
+document.getElementById('rung').innerHTML=[['原始史料 Raw Source','—'],['史料主张 Source Claim','2,742'],
+ ['观察 Observation','66'],['事实判定 Fact Judgment','1,128'],['解释 Interpretation','未建模'],
+ ['因果判定 Causal','未建模'],['行为/心理 Behavioral','未建模'],['反事实 Counterfactual','未建模']]
+ .map((l,i)=>`<li class="${i===1?'on':''}">${l[0]}<span>${l[1]}</span></li>`).join('');
+document.getElementById('quote').innerHTML=(V.claim.text||'').replace(/(陰兵亂)/,'<span class="hl">$1</span>');
+document.getElementById('cite').innerHTML=`— <b>${V.short(src.filename,22)}</b> · ${loc.block_id} char ${loc.char_start}–${loc.char_end} · `+
+ `sha256 ${(src.sha256||'').slice(0,12)}… · ${(cd.evidence||[]).map(e=>e.type+' '+e.confidence).join(' / ')}`;
+document.getElementById('warn').textContent=(cd.banner||'').split('/')[0].trim();
+document.getElementById('raw').textContent=V.infl.raw;
+document.getElementById('ind').textContent='→ '+V.infl.indep;
+document.getElementById('lbl').innerHTML=`FactCandidate <b>${V.id4(V.infl.id)}</b> · ${V.infl.status}<br>conf <b>${V.infl.confidence}</b> · 候选值 ${V.infl.values.length} 个并存`;
+document.getElementById('bi').style.width='100%';
+document.getElementById('bu').style.left=Math.max(1,100/V.infl.raw)+'%';
+document.getElementById('gen').innerHTML=`<tr><th>谱系</th><th style="text-align:right">值</th></tr>`+
+ [['raw_source_count',V.genealogy.raw_source_count],['independent_cluster_count',V.genealogy.independent_cluster_count],
+  ['IndependenceCluster 行',V.clusters.length],['relation','POSSIBLY_DEPENDS_ON'],
+  ['异文 readings',(V.variants&&V.variants.readings&&V.variants.readings.readings||[]).length]]
+ .map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('');
+const bs=V.boxes,mx=Math.max.apply(null,bs.map(b=>b.bbox[2]))||1,my=Math.max.apply(null,bs.map(b=>b.bbox[3]))||1;
+const sx=110/mx,sy=150/my;
+document.getElementById('facsvg').innerHTML=bs.map((b,i)=>
+ `<rect x="${(4+b.bbox[0]*sx).toFixed(1)}" y="${(4+b.bbox[1]*sy).toFixed(1)}" width="${((b.bbox[2]-b.bbox[0])*sx).toFixed(1)}" height="${((b.bbox[3]-b.bbox[1])*sy).toFixed(1)}" fill="${i===0?'rgba(111,156,144,.2)':'none'}" stroke="${i===0?'#3d6a5f':'#c6c0ad'}" stroke-width="${i===0?1.2:.6}"/>`).join('');
+document.getElementById('ocr').innerHTML=V.ocrLines.slice(0,7).map((l,i)=>
+ `<div class="${i===0?'on':''}"><em>${(l.conf||0).toFixed(4)}</em><span>${V.short(l.text,16)}</span></div>`).join('');
+document.getElementById('refuse').innerHTML='原图未经后端 HTTP 提供（/vault 实测 404）。此处只画真实 bbox 几何，不放置占位扫描图。';
+document.getElementById('dates').innerHTML=`<tr><th>原文</th><th>换算</th><th style="text-align:right">置信</th></tr>`+
+ (V.paper.dates||[]).slice(0,5).map(d=>`<tr><td class="s">${V.short(d.original,13)}</td><td>${(d.normalized||[]).join('→')}</td><td class="r">${Number(d.confidence).toFixed(2)}</td></tr>`).join('');
+document.getElementById('ev').innerHTML=(cd.evidence||[]).map((e,i)=>
+ `<div><span class="n">${i+1}</span><b>${e.type}</b> confidence ${e.confidence} · evidence ${V.id4(e.id)}</div>`).join('')
+ ||'<div>此主张尚无关联证据行</div>';
+document.getElementById('chain').innerHTML=[
+ `对象 <b>claim:${V.id4(cd.claim.id||V.claim.claim_id)}</b>`,
+ `来源 <b>${V.short(src.filename,20)}</b>`,
+ `位置 <b>${loc.block_id}:${loc.char_start}–${loc.char_end}</b>`,
+ `影印 <b>Harvard 實錄卷九十一 p.1</b>`,
+ `<b>→ 定位到原行</b>`].map(s=>`<li>${s}</li>`).join('');
+document.getElementById('gap').innerHTML=`覆盖 <u>${C.coverage_cells} 格全部 VERY_LOW</u>。规则原文：`+
+ `「${V.coverage.rule}」。第 1 格 ${V.short((V.coverage.cells[0].dimensions||{}).bucket,30)} = `+
+ `${V.coverage.cells[0].claim_count} claims，raw ${V.coverage.cells[0].source_count_raw} / 独立 ${V.coverage.cells[0].source_count_independent}。`;
+document.getElementById('runs').innerHTML=V.runs.slice(0,2).map((r,i)=>
+ `<div style="margin-bottom:6px"><u style="text-decoration:none;border-bottom:1px dotted">${V.id4(r.id)}</u> ${V.short(r.query,16)}<br>`+
+ `<span style="font:10px var(--mono);color:var(--ink-3)">hash ${r.evidence_set_hash.slice(0,10)}… · routing ${r.routing_policy_version}</span></div>`).join('');
+document.getElementById('gaps2').innerHTML=[
+ ['philology 引擎','路由未挂载（实测 ModuleNotFoundError）'],
+ ['假说层','question_detail 500 · research.py:53'],
+ ['地图','API 无 geometry，不猜坐标'],
+ ['12 维世界模型','coverage 无该维度标签'],
+ ['竖排列序','未重排，保留 piece_index']].map(r=>
+ `<div style="margin-bottom:5px"><u>${r[0]}</u><br><span style="font:10px var(--mono);color:var(--ink-3)">${r[1]}</span></div>`).join('');
+document.getElementById('ftr').innerHTML=`<span>史鑑 / Historical Causal Intelligence System</span>
+ <span>app <b>${V.D.health.app_version}</b> · schema <b>${V.D.health.schema_version}</b></span>
+ <span>timeline 已解析 <b>${C.timeline_total}</b> · 未解析入账 <b>${C.timeline_dropped}</b></span>
+ <span class="s">philology 未挂载 · 校勘栏显示未接线而非空结果</span>
+ <span>数据源：本机真实语料工作区</span><span style="margin-left:auto">V3 青玉案</span>`;
+/* sphere: ink constellation on paper */
+const cv=document.getElementById('cv'),dpr=2;
+cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;
+const CX=cv.width/2,CY=cv.height*0.47,RAD=Math.min(cv.width*0.16,cv.height*0.46);
+const P=V.nodes.map(n=>{const p=V.project(n);return{n:n,x:p.x,y:p.y,z:p.z,band:p.band};});
+const byN={};P.forEach(p=>byN[p.n.id]=p);
+let rot=0.3,tilt=0.26;
+const COL={ASSERTED:'#4a7f96',REPORTED:'#8a6a1e',RUMORED:'#6a5a99',VERIFIED:'#3d6a5f',PROBABLE:'#6f9c90',
+ DISPUTED:'#a8402f',POSSIBLE:'#6a5a99',UNKNOWN:'#93a09b',UNSUPPORTED:'#93a09b',CANDIDATE:'#5b6b66',OPEN:'#1f2b28',
+ SCANNED_BOOK:'#a8402f',STRUCTURED_DATASET:'#3d6a5f',NARRATIVE_TEXT:'#6f9c90',SUPPORTS:'#3d6a5f',CONTRADICTS:'#a8402f'};
+const col=n=>COL[n.status]||'#5b6b66';
+const rOf=n=>n.shell===0?9:Math.max(1.6,Math.min(7,1.6+(n.indep||0)*1.1+(n.mentions||0)*.12+(n.raw||0)*.004));
+const R3=p=>{const x=p.x*Math.cos(rot)-p.z*Math.sin(rot),z=p.x*Math.sin(rot)+p.z*Math.cos(rot);
+ return{x:x*RAD,y:(p.y*Math.cos(tilt)-z*Math.sin(tilt))*RAD,z:z,d:(z+1.2)/2.4};};
+function ring(f,st,lw){const g=cv.getContext('2d');g.beginPath();
+ for(let a=0;a<=110;a++){const t=a/110*Math.PI*2;
+  const X=Math.cos(t)*f*RAD,Y=Math.sin(t)*f*RAD;
+  a?g.lineTo(CX+X,CY+Y):g.moveTo(CX+X,CY+Y);}
+ g.strokeStyle=st;g.lineWidth=lw;g.stroke();}
+function latring(lat,st){const g=cv.getContext('2d');g.beginPath();
+ for(let a=0;a<=110;a++){const t=a/110*Math.PI*2,rr=Math.cos(lat);
+  const X=rr*Math.cos(t)*RAD,Y=(Math.sin(lat)*Math.cos(tilt)+rr*Math.sin(t)*Math.sin(tilt))*RAD;
+  a?g.lineTo(CX+X,CY+Y):g.moveTo(CX+X,CY+Y);}
+ g.strokeStyle=st;g.lineWidth=1;g.setLineDash([2,4]);g.stroke();g.setLineDash([]);}
+function draw(){const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ [0.2,0.44,0.7,0.95].forEach(r=>ring(r,'rgba(31,43,40,.09)',1));
+ latring(-0.5,'rgba(31,43,40,.12)');latring(0,'rgba(31,43,40,.14)');
+ latring(0.72,'rgba(168,64,47,.3)');
+ V.edges.forEach(e=>{const a=byN[e.from],b=byN[e.to];if(!a||!b)return;
+  const A=R3(a),B=R3(b),sup=e.relation.indexOf('SUPPORT')>=0,con=e.relation.indexOf('CONTRADICT')>=0;
+  g.beginPath();g.moveTo(CX+A.x,CY+A.y);g.lineTo(CX+B.x,CY+B.y);
+  g.strokeStyle=sup?'rgba(61,106,95,.5)':'rgba(31,43,40,'+(con?.5:.055)+')';
+  if(con)g.setLineDash([3,3]);g.lineWidth=(sup||con?1.1:.5)*dpr;g.stroke();g.setLineDash([]);});
+ P.slice().sort((u,w)=>R3(u).z-R3(w).z).forEach(p=>{const q=R3(p),n=p.n,r=rOf(n)*dpr*(.72+q.d*.5),c=col(n);
+  if(n.raw>0&&n.indep!=null){g.beginPath();g.arc(CX+q.x,CY+q.y,r*2.6,0,6.284);
+   g.fillStyle='rgba(168,64,47,.05)';g.fill();}
+  g.beginPath();g.arc(CX+q.x,CY+q.y,r,0,6.284);g.fillStyle=c;g.globalAlpha=.28+q.d*.62;g.fill();g.globalAlpha=1;
+  if(n.selected){g.strokeStyle='#1f2b28';g.lineWidth=1.2*dpr;g.beginPath();
+   g.arc(CX+q.x,CY+q.y,r+4,0,6.284);g.stroke();}
+  if(n.shell===0){g.font=(11*dpr)+'px '+getComputedStyle(document.body).getPropertyValue('--serif');
+   g.fillStyle='#1f2b28';g.fillText('研究问题',CX+q.x+r+7,CY+q.y+4);}
+  else if((n.shell<=2)&&r>3.2*dpr){g.font=(9*dpr)+'px ui-monospace';g.fillStyle='rgba(31,43,40,'+(.3+q.d*.45).toFixed(2)+')';
+   g.fillText(V.short(n.label,9),CX+q.x+r+4,CY+q.y+3);}});}
+draw();(function s(){rot+=.0011;draw();requestAnimationFrame(s);})();
+document.getElementById('subset').innerHTML=`渲染 ${V.nodes.length} 节点 / ${V.edges.length} 边<br>真值 ${C.graph_nodes.toLocaleString('en-US')} / ${C.graph_edges.toLocaleString('en-US')} · ${C.engine}`;
+document.getElementById('shells').innerHTML=['壳0 研究问题 1','壳1 假说 <b>0（接口 500）</b>',
+ '壳2 实体/事件/事实 <b>'+V.nodes.filter(n=>n.shell===2).length+'</b>',
+ '壳3 主张 <b>'+V.nodes.filter(n=>n.shell===3).length+'</b>',
+ '壳4 见证 <b>10</b>'].map(s=>`<div>${s}</div>`).join('');
+document.getElementById('key').innerHTML=['#3d6a5f VERIFIED','#4a7f96 ASSERTED','#8a6a1e REPORTED',
+ '#a8402f DISPUTED','#6a5a99 POSSIBLE','#93a09b UNKNOWN'].map(s=>{const c=s.split(' ');
+ return `<div>${c.slice(1).join(' ')}<i style="background:${c[0]}"></i></div>`;}).join('')
+ +`<div style="margin-top:4px">淡红晕 = raw 条数 &gt; 独立簇</div>`;
+</script></body></html>

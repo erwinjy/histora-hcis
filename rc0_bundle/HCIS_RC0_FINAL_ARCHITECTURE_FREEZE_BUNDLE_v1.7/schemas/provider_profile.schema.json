@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCIS ProviderProfile v1",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "provider_type",
+    "locality",
+    "enabled"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "provider_type": {
+      "enum": [
+        "OLLAMA",
+        "OPENAI_COMPATIBLE",
+        "OPENAI",
+        "ANTHROPIC",
+        "GEMINI",
+        "CUSTOM",
+        "MOCK"
+      ]
+    },
+    "base_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "secret_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "locality": {
+      "enum": [
+        "LOCAL",
+        "CLOUD"
+      ]
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "timeout_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "max_concurrency": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    }
+  },
+  "additionalProperties": true
+}

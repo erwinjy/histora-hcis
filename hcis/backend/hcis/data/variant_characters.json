@@ -1,0 +1,29 @@
+{
+  "_meta": {
+    "dataset": "variant_characters",
+    "purpose": "docs/34 异体字（同一字的不同写法）规范化对照；产出 TextNormalizationCandidate，不改原文。",
+    "rule_version": "variant_characters/1",
+    "policy": "异体字与『版本异文』是两回事：异体字是同一字的字形差异（可规范化），而不同版本写作不同的字/词才是 TextualVariant。引擎必须只把前者做成 TRADITIONAL_SIMPLIFIED / VARIANT_CHARACTER 候选。",
+    "honesty_note": "分组依据通行字典与《第一批异体字整理表》一类的常载字组；本构建未逐条核校字表原文，故 status=CANDIDATE、confidence≤0.8；不在表内的字形差异引擎不得自创映射。",
+    "verification_status": "SECONDARY_UNCOLLATED"
+  },
+  "groups": [
+    {"standard": "峰", "variants": ["峯"], "note": "上下结构易位", "confidence": 0.85},
+    {"standard": "群", "variants": ["羣"], "note": "左右/上下易位", "confidence": 0.85},
+    {"standard": "村", "variants": ["邨"], "note": "部件互用，明刻本常见", "confidence": 0.8},
+    {"standard": "概", "variants": ["槩", "㮣"], "note": "木/艀部件差异", "confidence": 0.7},
+    {"standard": "寶", "variants": ["寳", "宝"], "note": "省写；宝亦为简体，须按 layer 语言判定属 VARIANT 还是 TRADITIONAL_SIMPLIFIED", "confidence": 0.6},
+    {"standard": "癈", "variants": ["痍"], "note": "存疑组（未核校），引擎默认不自动接受", "confidence": 0.2, "status": "CANDIDATE"},
+    {"standard": "跡", "variants": ["迹"], "note": "足/辵旁互用", "confidence": 0.75},
+    {"standard": "綫", "variants": ["線", "线"], "note": "與『线』之繁简交叠，须按语境", "confidence": 0.6},
+    {"standard": "畵", "variants": ["畫", "画"], "note": "省写/简写并存", "confidence": 0.6},
+    {"standard": "尙", "variants": ["尚"], "note": "点/竖差异", "confidence": 0.7},
+    {"standard": "裏", "variants": ["裡", "里"], "note": "衣/衤旁；里又是简体，语境决定", "confidence": 0.6},
+    {"standard": "徧", "variants": ["遍"], "note": "彳/辵旁", "confidence": 0.7},
+    {"standard": "說", "variants": ["悦"], "note": "非纯异体：悅/说 古今字关系，须标 OTHER 由人工判定", "confidence": 0.3, "status": "CANDIDATE", "kind": "GOLDENCAVEAT_TONGJIA"},
+    {"standard": " illuminate", "variants": [], "note": "占位禁止：本数据集不接受空映射，测试会拒绝", "confidence": 0.0, "status": "REJECTED_EXAMPLE"}
+  ],
+  "rejected_examples": [
+    {"standard": " illuminate", "reason": "非汉字条目不得混入字形对照表；保留此行是为了让测试能证明引擎会拒绝它"}
+  ]
+}

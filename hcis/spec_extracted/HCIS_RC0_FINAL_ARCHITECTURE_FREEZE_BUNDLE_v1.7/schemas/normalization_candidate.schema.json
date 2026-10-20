@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TextNormalizationCandidate v1",
+  "type": "object",
+  "required": [
+    "original_text",
+    "normalized_text",
+    "change_type",
+    "confidence"
+  ],
+  "properties": {
+    "original_text": {
+      "type": "string"
+    },
+    "normalized_text": {
+      "type": "string"
+    },
+    "change_type": {
+      "enum": [
+        "TRADITIONAL_SIMPLIFIED",
+        "VARIANT_CHARACTER",
+        "TABOO_CHARACTER",
+        "OCR_CORRECTION",
+        "PUNCTUATION",
+        "TOKENIZATION",
+        "PERSON_NAME_NORMALIZATION",
+        "PLACE_NAME_NORMALIZATION",
+        "NUMBER_CORRECTION",
+        "SEXAGENARY_CORRECTION",
+        "OTHER"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

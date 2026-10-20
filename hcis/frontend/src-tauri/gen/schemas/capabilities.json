@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"HCIS 主窗口：只加载本地 dist/，通过 http://127.0.0.1:8765 与本机后端通信。","local":true,"windows":["main"],"permissions":["core:default"]}}

@@ -1,0 +1,576 @@
+{
+  "registry_version": "1.0",
+  "framework": "HCIS Master Framework v1.0 + Long-Horizon Memory Addendum v1.1",
+  "requirements": [
+    {
+      "id": "F001",
+      "name": "Document Authority",
+      "classification": "POLICY",
+      "execution_mapping": "Master Framework controls architecture drift"
+    },
+    {
+      "id": "F002",
+      "name": "User only supplies source material",
+      "classification": "RC0_CORE",
+      "execution_mapping": "No manual core knowledge maintenance"
+    },
+    {
+      "id": "F003",
+      "name": "Evidence First",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Every claim/observation/evidence traceable"
+    },
+    {
+      "id": "F004",
+      "name": "Uncertainty First",
+      "classification": "RC0_CORE",
+      "execution_mapping": "UNKNOWN/DISPUTED and uncertainty fields"
+    },
+    {
+      "id": "F005",
+      "name": "Observation != Interpretation",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Separate Claim/Observation/FactCandidate"
+    },
+    {
+      "id": "F006",
+      "name": "Source Independence",
+      "classification": "RC0_CORE",
+      "execution_mapping": "SourceRelation + independent clusters"
+    },
+    {
+      "id": "F007",
+      "name": "Contemporary Meaning",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "CONCEPT entity + semantic-time future extension"
+    },
+    {
+      "id": "F008",
+      "name": "Absence != evidence of absence",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Missingness states"
+    },
+    {
+      "id": "F009",
+      "name": "Simulation calibrated",
+      "classification": "FUTURE",
+      "execution_mapping": "Real-world gate now; simulation later"
+    },
+    {
+      "id": "F010",
+      "name": "Source World",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Source/Version/Vault"
+    },
+    {
+      "id": "F011",
+      "name": "Observation World",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Observation/Proxy"
+    },
+    {
+      "id": "F012",
+      "name": "Objective World",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "FactCandidate now; WorldState future"
+    },
+    {
+      "id": "F013",
+      "name": "Subjective World",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "InformationSet/Belief"
+    },
+    {
+      "id": "F014",
+      "name": "Social World",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "Entities/relations"
+    },
+    {
+      "id": "F015",
+      "name": "Causal World",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "CausalRelation/Feedback/Shock"
+    },
+    {
+      "id": "F016",
+      "name": "Counterfactual World",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "Scenario"
+    },
+    {
+      "id": "F017",
+      "name": "Narrative evidence",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Document pipeline"
+    },
+    {
+      "id": "F018",
+      "name": "Administrative/economic/demographic evidence",
+      "classification": "RC0_CORE",
+      "execution_mapping": "CSV/XLSX Observation"
+    },
+    {
+      "id": "F019",
+      "name": "Archaeological evidence",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "Multimodal Source/Observation"
+    },
+    {
+      "id": "F020",
+      "name": "Environmental/biological/astronomical evidence",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "Observation/Proxy generic schema"
+    },
+    {
+      "id": "F021",
+      "name": "Multimodal evidence",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Image/PDF/OCR + MapReader adapter"
+    },
+    {
+      "id": "F022",
+      "name": "Authenticity",
+      "classification": "RC0_CORE",
+      "execution_mapping": "SourceCriticismProfile"
+    },
+    {
+      "id": "F023",
+      "name": "Transmission/Genealogy",
+      "classification": "RC0_CORE",
+      "execution_mapping": "SourceRelation"
+    },
+    {
+      "id": "F024",
+      "name": "Textual Variants",
+      "classification": "RC0_CORE",
+      "execution_mapping": "TextualVariant/VariantGroup"
+    },
+    {
+      "id": "F025",
+      "name": "Survival Bias",
+      "classification": "RC0_CORE",
+      "execution_mapping": "SourceCriticismProfile notes"
+    },
+    {
+      "id": "F026",
+      "name": "Claim/Evidence/Fact separation",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Separate objects/tables"
+    },
+    {
+      "id": "F027",
+      "name": "Missingness Model",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Epistemic Engine"
+    },
+    {
+      "id": "F028",
+      "name": "Historical Semantic Layer",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "CONCEPT + time/context"
+    },
+    {
+      "id": "F029",
+      "name": "Entity Resolution",
+      "classification": "RC0_CORE",
+      "execution_mapping": "alias/candidate/merge/split/relink"
+    },
+    {
+      "id": "F030",
+      "name": "Historical Time",
+      "classification": "RC0_CORE",
+      "execution_mapping": "original expression + normalized interval"
+    },
+    {
+      "id": "F031",
+      "name": "Historical GIS",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Place + resolver + valid time hook"
+    },
+    {
+      "id": "F032",
+      "name": "12 first-class world dimensions",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "WorldState dimensions registry"
+    },
+    {
+      "id": "F033",
+      "name": "Technology first-class",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "TECHNOLOGY entity; not optional domain module"
+    },
+    {
+      "id": "F034",
+      "name": "Decision/Opportunity/Psychology",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "Decision/InformationSet/Belief"
+    },
+    {
+      "id": "F035",
+      "name": "Organization as Agent/Institutional Memory",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "Organization + HistoricalMemory"
+    },
+    {
+      "id": "F036",
+      "name": "Law/Household/Religion/Education/Communication",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "typed entities/relations; future world state"
+    },
+    {
+      "id": "F037",
+      "name": "Demography/Climate/Agriculture/Finance/Health/Ecology",
+      "classification": "RC0_CORE",
+      "execution_mapping": "generic structured Observation + units"
+    },
+    {
+      "id": "F038",
+      "name": "Logistics/Military",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "typed variables/Observation"
+    },
+    {
+      "id": "F039",
+      "name": "Trust/Legitimacy",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "WorldState variables"
+    },
+    {
+      "id": "F040",
+      "name": "Stock/Flow",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "WorldState relationship hooks"
+    },
+    {
+      "id": "F041",
+      "name": "Time Lag/Threshold/Resilience/Capacity",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "CausalRelation/WorldState hooks"
+    },
+    {
+      "id": "F042",
+      "name": "Distribution/Urban-Rural",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "group/location aware Observation"
+    },
+    {
+      "id": "F043",
+      "name": "Feedback/Path Dependence/Emergence/Shock",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "causal hooks"
+    },
+    {
+      "id": "F044",
+      "name": "Spatial Heterogeneity",
+      "classification": "RC0_CORE",
+      "execution_mapping": "time/place/group on Observation and relations"
+    },
+    {
+      "id": "F045",
+      "name": "Micro-Macro Bridge",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "actor/group/world refs"
+    },
+    {
+      "id": "F046",
+      "name": "Causal Identification",
+      "classification": "FUTURE",
+      "execution_mapping": "reserved schema; not RC0 algorithm"
+    },
+    {
+      "id": "F047",
+      "name": "Epistemic Engine",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/18 + data separation"
+    },
+    {
+      "id": "F048",
+      "name": "Falsification/Competing Explanations",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "counterevidence/alternative refs"
+    },
+    {
+      "id": "F049",
+      "name": "Model Disagreement",
+      "classification": "RC0_CORE",
+      "execution_mapping": "retain multiple outputs/conflicts"
+    },
+    {
+      "id": "F050",
+      "name": "Uncertainty Propagation",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "uncertainty fields/dependencies"
+    },
+    {
+      "id": "F051",
+      "name": "Historical Backtesting",
+      "classification": "FUTURE",
+      "execution_mapping": "real-world test foundation"
+    },
+    {
+      "id": "F052",
+      "name": "Counterfactual Discipline",
+      "classification": "FUTURE",
+      "execution_mapping": "Scenario hook only"
+    },
+    {
+      "id": "F053",
+      "name": "Reproducibility/Versioning",
+      "classification": "RC0_CORE",
+      "execution_mapping": "versions/build manifest/lock"
+    },
+    {
+      "id": "F054",
+      "name": "Immutable Source Vault",
+      "classification": "RC0_CORE",
+      "execution_mapping": "hard gate"
+    },
+    {
+      "id": "F055",
+      "name": "Fact/Evidence/Causal/Cognitive/Influence/Interpretation graphs",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "graph projection now; typed future edges"
+    },
+    {
+      "id": "F056",
+      "name": "WorldState/Dynamics",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "stable refs"
+    },
+    {
+      "id": "F057",
+      "name": "Multi-resolution History",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "event/time hierarchy + memory addendum"
+    },
+    {
+      "id": "F058",
+      "name": "Dynamic Boundaries",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "valid time/place on entities/relations"
+    },
+    {
+      "id": "F059",
+      "name": "V1 refinery",
+      "classification": "RC0_CORE",
+      "execution_mapping": "entire RC0 scope"
+    },
+    {
+      "id": "F060",
+      "name": "V2/V3/V4 evolution",
+      "classification": "POLICY",
+      "execution_mapping": "future hooks and migration rules"
+    },
+    {
+      "id": "F061",
+      "name": "Forbidden deviations",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Gate G19"
+    },
+    {
+      "id": "F062",
+      "name": "Domain module rules",
+      "classification": "POLICY",
+      "execution_mapping": "extend variables, not arbitrary new worlds"
+    },
+    {
+      "id": "F063",
+      "name": "Architecture governance/change control",
+      "classification": "POLICY",
+      "execution_mapping": "Framework change required"
+    },
+    {
+      "id": "F064",
+      "name": "Hierarchical Long-Horizon Memory",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "Framework Addendum v1.1"
+    },
+    {
+      "id": "F065",
+      "name": "Incremental Reprocessing",
+      "classification": "RC0_CORE",
+      "execution_mapping": "DependencyEdge + stale/recompute"
+    },
+    {
+      "id": "F066",
+      "name": "Strategic Interaction / Game Theory",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "Decision/InformationSet + Framework Addendum v1.1"
+    },
+    {
+      "id": "F067",
+      "name": "Behavioral Economics / Psychology",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "Belief/Decision/Interpretation hooks + Addendum"
+    },
+    {
+      "id": "F068",
+      "name": "Global Interdependence",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "time/place-aware observations, shocks, relations"
+    },
+    {
+      "id": "F069",
+      "name": "Sensitivity / Butterfly Effects",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "threshold/contingency/sensitivity future causal layer"
+    },
+    {
+      "id": "F070",
+      "name": "External Mature Project Reuse",
+      "classification": "POLICY",
+      "execution_mapping": "EXTERNAL_REFERENCE_PROJECTS_AND_REUSE_MAP.md"
+    },
+    {
+      "id": "F071",
+      "name": "Multi-provider Model Control Center",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/20-23 + provider adapters"
+    },
+    {
+      "id": "F072",
+      "name": "Local Model Discovery and Selection",
+      "classification": "RC0_CORE",
+      "execution_mapping": "Ollama model discovery + UI"
+    },
+    {
+      "id": "F073",
+      "name": "Per-task Model Routing",
+      "classification": "RC0_CORE",
+      "execution_mapping": "TaskRoutingPolicy"
+    },
+    {
+      "id": "F074",
+      "name": "Model Capability Labels",
+      "classification": "RC0_CORE",
+      "execution_mapping": "ModelProfile capabilities"
+    },
+    {
+      "id": "F075",
+      "name": "Model Privacy Enforcement",
+      "classification": "RC0_CORE",
+      "execution_mapping": "LOCAL_ONLY routing hard gate"
+    },
+    {
+      "id": "F076",
+      "name": "Model Usage/Cost Accounting",
+      "classification": "RC0_CORE",
+      "execution_mapping": "ModelCall records"
+    },
+    {
+      "id": "F077",
+      "name": "Model Benchmark/Escalation",
+      "classification": "RC0_HOOK",
+      "execution_mapping": "benchmark + AUTO router"
+    },
+    {
+      "id": "F078",
+      "name": "Provider Secret Safety",
+      "classification": "RC0_CORE",
+      "execution_mapping": "secret_ref / OS keychain"
+    },
+    {
+      "id": "F079",
+      "name": "Official Source Acquisition Engine",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/24-27"
+    },
+    {
+      "id": "F080",
+      "name": "API/IIIF/OAI-PMH/SRU First",
+      "classification": "RC0_CORE",
+      "execution_mapping": "official connector protocol order"
+    },
+    {
+      "id": "F081",
+      "name": "Rights-aware Auto Download",
+      "classification": "RC0_CORE",
+      "execution_mapping": "RightsDecision gate"
+    },
+    {
+      "id": "F082",
+      "name": "Institutional Provenance Preservation",
+      "classification": "RC0_CORE",
+      "execution_mapping": "AcquisitionCandidate -> SourceVersion metadata"
+    },
+    {
+      "id": "F083",
+      "name": "Cross-provider Deduplication",
+      "classification": "RC0_CORE",
+      "execution_mapping": "persistent ID/hash/bibliographic fingerprint"
+    },
+    {
+      "id": "F084",
+      "name": "Source Gap Search",
+      "classification": "RC0_CORE",
+      "execution_mapping": "AcquisitionTask from disputed/missing evidence"
+    },
+    {
+      "id": "F085",
+      "name": "Restricted Resource Discovery-only",
+      "classification": "RC0_CORE",
+      "execution_mapping": "DISCOVERY_ONLY access mode"
+    },
+    {
+      "id": "F086",
+      "name": "Source Watch",
+      "classification": "FUTURE_HOOK",
+      "execution_mapping": "institution update monitoring hook"
+    },
+    {
+      "id": "F087",
+      "name": "Historical Calendar Engine",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/28"
+    },
+    {
+      "id": "F088",
+      "name": "Historical Metrology / Currency Engine",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/29"
+    },
+    {
+      "id": "F089",
+      "name": "Multilingual Text Layer",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/30"
+    },
+    {
+      "id": "F090",
+      "name": "Research Question / Hypothesis Engine",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/31"
+    },
+    {
+      "id": "F091",
+      "name": "Golden Corpus / Regression",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/32"
+    },
+    {
+      "id": "F092",
+      "name": "Evidence Coverage Engine",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/33"
+    },
+    {
+      "id": "F093",
+      "name": "Historical Text / Philology Engine",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/34"
+    },
+    {
+      "id": "F094",
+      "name": "Research Run / Reproducibility",
+      "classification": "RC0_CORE",
+      "execution_mapping": "docs/35"
+    },
+    {
+      "id": "F095",
+      "name": "Architecture Freeze after v1.7",
+      "classification": "POLICY",
+      "execution_mapping": "real-world execution before more speculative scope"
+    }
+  ]
+}

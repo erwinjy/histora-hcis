@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hypothesis v1",
+  "type": "object",
+  "required": [
+    "id",
+    "research_question_id",
+    "statement",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "research_question_id": {
+      "type": "string"
+    },
+    "statement": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "SUPPORTED",
+        "WEAKENED",
+        "DISPUTED",
+        "REJECTED",
+        "UNKNOWN"
+      ]
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradicting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "falsification_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

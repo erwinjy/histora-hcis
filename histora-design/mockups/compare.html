@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Histora 五版效果图对比 · 决策表</title>
+<style>
+:root{--ink:#151a20;--ink2:#4c5563;--ink3:#8a93a2;--line:#dcd8cf;--bg:#f2efe9;--accent:#7a2f1d;--teal:#1c4f57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
+.hd{padding:26px 34px 18px;border-bottom:1px solid var(--line)}
+.hd h1{margin:0;font:600 22px "Songti SC","Source Han Serif SC",serif;letter-spacing:.04em}
+.hd p{margin:6px 0 0;font:11.5px ui-monospace,Consolas,monospace;color:var(--ink2)}
+.hd b{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:20px 34px}
+.card{background:#fff;border:1px solid var(--line);overflow:hidden}
+.card.rec{border:2px solid var(--accent)}
+.card img{width:100%;display:block;border-bottom:1px solid var(--line);cursor:zoom-in}
+.card a{display:block;text-decoration:none;color:inherit}
+.card .b{padding:10px 12px 12px}
+.card h3{margin:0;font:600 14px "Songti SC",serif;letter-spacing:.04em}
+.card .tag{font:9.5px ui-monospace,monospace;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase}
+.card .pick{display:inline-block;margin-top:8px;font:10px ui-monospace,monospace;color:#fff;background:var(--accent);padding:2px 7px}
+table{width:100%;border-collapse:collapse;margin:6px 34px 0;width:calc(100% - 68px);background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font:11.5px ui-monospace,monospace;vertical-align:top}
+th{background:#e9e5dc;font-weight:600;letter-spacing:.06em;font-size:10.5px}
+td:first-child{font-weight:600;color:var(--ink2);width:118px}
+td b{color:var(--accent)}
+.note{margin:16px 34px 30px;padding:14px 16px;background:#fff;border-left:3px solid var(--accent);font:12px/1.75 ui-monospace,monospace;color:var(--ink2)}
+.note b{color:var(--ink)}
+</style></head><body>
+<div class="hd">
+  <h1>Histora / 史鉴 — 五版界面方向对比</h1>
+  <p>同一套<b>真实后端数据</b>（127.0.0.1:8765 · 本机真实语料工作区 · 81 条 API 抓取全部核对）· 同一个 IA（问题→投影→物证 / 阶 gutter / 证据轨 / 知识球导航器）· 只换视觉语言与版面重心</p>
+</div>
+<div class="cards">
+  <div class="card rec"><a href="renders/v1-paper-cosmos.png" target="_blank" title="点击看大图"><img src="renders/v1-paper-cosmos.png"></a><div class="b">
+    <div class="tag">V1 · 纸与宙 Paper &amp; Cosmos</div><h3>见证在纸上，结构在宙中</h3>
+    <div class="pick">推荐</div></div></div>
+  <div class="card"><a href="renders/v2-armillary.png" target="_blank" title="点击看大图"><img src="renders/v2-armillary.png"></a><div class="b">
+    <div class="tag">V2 · 浑仪 Armillary</div><h3>单表面深墨 + 金线浑天仪</h3></div></div>
+  <div class="card"><a href="renders/v3-celadon.png" target="_blank" title="点击看大图"><img src="renders/v3-celadon.png"></a><div class="b">
+    <div class="tag">V3 · 青玉案 Celadon Scroll</div><h3>全浅色 · 排版主导 · 脚注式证据</h3></div></div>
+  <div class="card"><a href="renders/v4-instrument.png" target="_blank" title="点击看大图"><img src="renders/v4-instrument.png"></a><div class="b">
+    <div class="tag">V4 · 观测台 Instrument</div><h3>四象限高密度 · 终端式状态栏</h3></div></div>
+  <div class="card"><a href="renders/v5-stele.png" target="_blank" title="点击看大图"><img src="renders/v5-stele.png"></a><div class="b">
+    <div class="tag">V5 · 碑林 Stele &amp; Light</div><h3>近黑 + 碑白 · 朱印仅予争议</h3></div></div>
+</div>
+<table>
+<tr><th>维度</th><th>V1 纸与宙</th><th>V2 浑仪</th><th>V3 青玉案</th><th>V4 观测台</th><th>V5 碑林</th></tr>
+<tr><td>核心命题</td><td><b>表面即认识论</b>：raw 在纸上，derived 在宙中，把 §33 的 RAW/DERIVED 分离画成版式</td><td>仪器即世界：浑天仪式三环承载壳层，单一深色场</td><td>阅读即研究：以宋体原文为主角，结构退为淡墨星点</td><td>密度即专业：四象限并列，球只是其中一格</td><td>对比即权威：碑白压近黑，朱色只留给 DISPUTED/UNKNOWN</td></tr>
+<tr><td>知识球角色</td><td>导航器，占主视觉 55%，与纸面同屏共存</td><td>绝对主角，占屏 60%，下方附年代胶片带</td><td>安静的索引图，占屏 40%，不抢阅读</td><td>四格之一，与证据表/覆盖/影印平权</td><td>独占中央大场，四周留白</td></tr>
+<tr><td>信息密度</td><td>高（三栏 + 常驻证据轨）</td><td>高（命令条 + 右栏 + 胶片带）</td><td>低-中（留白多，一屏一物）</td><td><b>最高</b>（四象限全表）</td><td>中（大字 + 稀疏标注）</td></tr>
+<tr><td>古籍阅读体验</td><td><b>最好</b>：纸面专为宋体原文/校勘设计，bbox 与 OCR 行同屏双向锚定</td><td>中：原文以金线暗块呈现，长读易累</td><td><b>并列最好</b>：整页即阅读器</td><td>低：影印只占一格，读长文不便</td><td>低：原文块小，重展示轻细读</td></tr>
+<tr><td>科技感来源</td><td>双表面反差 + 景深 + 真实数字</td><td>仪器线框 + 单色金</td><td>几乎没有（刻意）</td><td>终端/表格/对齐</td><td>极简高对比 + 晶格</td></tr>
+<tr><td>风险</td><td>双表面需维护两套组件规范</td><td>全暗 + 金，长时易显装饰化</td><td>可能被读成"文档站"，弱化工具感</td><td>密度高 → 新手门槛最高</td><td>大字排版挤压数据空间；朱色语义窄</td></tr>
+<tr><td>实现成本</td><td>中（纸面组件可复用现有 --paper/--ink token）</td><td>中</td><td>低</td><td>中高（表格/矩阵组件最多）</td><td>低-中</td></tr>
+<tr><td>与现有仓库的距离</td><td><b>最近</b>：现有 --paper/--orig/--derived/--accent 直接成为纸面，新增宙面</td><td>远（需全暗重写）</td><td>近（现有浅色延伸）</td><td>远（新栅格体系）</td><td>中</td></tr>
+</table>
+<div class="note">
+<b>五版共同遵守的硬约束（不是风格选择）：</b>
+① 所有数字来自实测响应：claims 2,742 / entities 3,051 / observations 66 / fact_candidates 1,128 / graph 28,777 节点 64,225 边 / coverage 367 格全 VERY_LOW / genealogy raw 9 → independent 2；
+② <b>433 → 1</b> 是真实 FactCandidate 的 raw vs 独立簇，五版都把它做成主视觉锚点——这就是 §8「十本互相抄录的书不算十份证据」的可看见形式；
+③ 影印页只画<b>真实 bbox 几何</b>（如 (4) → [1775,385,1996,541] conf 0.99943），因为 <b>GET /vault 实测 404</b>，后端无静态路由 → 不放假扫描图；
+④ 球壳 1「假说」在五版中一律显示 <b>0 / 无接口</b>，因为 <code>GET /api/research/questions/{id}</code> 实测 500（<code>services/research.py:53</code> 把 CoverageCell 当对象取 .coverage_level）；
+⑤ 未定时条目不隐藏，落在标注带上（分带实测：question=1 / timed=12 / undated=25 / witness=10 / undated-unlocated=37）；
+⑥ 覆盖矩阵<b>不做</b>：367 格只有 1 个 dimension、1 个 evidence_family，且 100% UNRESOLVED_TIME，bucket 的地点分量装的是「惟關」「報大兵已入城」这类句子片段而非地名——这是数据缺陷，界面必须报出来而不是画成一张漂亮的假矩阵。
+</div>
+</body></html>

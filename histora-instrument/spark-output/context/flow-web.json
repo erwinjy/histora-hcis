@@ -1,0 +1,139 @@
+{
+  "skill": "flow-web",
+  "version": "1.1",
+  "project_name": "histora-instrument",
+  "product": "史鉴 Histora / HCIS",
+  "project_type": "B2B",
+  "project_subtype": "Data Analytics / BI（证据优先的历史因果研究系统）",
+  "scenario": "Data Analytics / BI",
+  "design_direction": "V3 · FIELD 球形知识体（Owner 选定；色板取方向 A INSTRUMENT 实测 token）",
+  "component_library": "shadcn/ui",
+  "tech_stack": {
+    "framework": "React 19 + Vite 8 + TypeScript",
+    "styling": "Tailwind CSS 4 + shadcn 4.21 (radix / nova preset)",
+    "routing": "react-router-dom 7",
+    "viz": "自绘 canvas 2D（SphereCanvas），无第三方图组件",
+    "workspace": "D:/Project/历史知识库/histora-instrument"
+  },
+  "status_ceiling": "RC0 CONDITIONAL PASS · Gate I BLOCKED_EXTERNAL —— 不得表述为完整最终发行版",
+  "flows": [
+    {
+      "name": "球形知识体主场（时间生长 + 拾取 + 证据带）",
+      "screens": [
+        {
+          "name": "星云默认态",
+          "file_path": "src/flows/sphere/SphereHome.tsx"
+        },
+        {
+          "name": "选中收缩 + 8 级证据带",
+          "file_path": "src/flows/sphere/SphereHome.tsx"
+        },
+        {
+          "name": "底稿覆盖层（1 击可达）",
+          "file_path": "src/flows/sphere/SphereHome.tsx"
+        },
+        {
+          "name": "球体渲染器",
+          "file_path": "src/components/histora/SphereCanvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "对象下钻档案（Claim → FactCandidate → Evidence → 原文）",
+      "screens": [
+        {
+          "name": "对象档案",
+          "file_path": "src/flows/object/ObjectDetail.tsx"
+        },
+        {
+          "name": "古籍阅读器五层",
+          "file_path": "src/flows/reader/Reader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "研究视图（作用域 / 时间 / 覆盖 / 冲突 / 实体）",
+      "screens": [
+        {
+          "name": "研究问题与竞争假说",
+          "file_path": "src/flows/rq/RQWorkspace.tsx"
+        },
+        {
+          "name": "时间轴（含取年失败）",
+          "file_path": "src/flows/views/Views.tsx"
+        },
+        {
+          "name": "覆盖与缺口矩阵",
+          "file_path": "src/flows/views/Views.tsx"
+        },
+        {
+          "name": "冲突组（并存不裁决）",
+          "file_path": "src/flows/views/Views.tsx"
+        },
+        {
+          "name": "实体清单",
+          "file_path": "src/flows/views/Views.tsx"
+        }
+      ]
+    },
+    {
+      "name": "工具页（采集 / 模型 / Run / Golden / 审计 / 库）",
+      "screens": [
+        {
+          "name": "模型控制",
+          "file_path": "src/flows/tools/ToolPages.tsx"
+        },
+        {
+          "name": "采集 / Run+diff / Golden / 审计 / Vault",
+          "file_path": "src/flows/tools/Pages.tsx"
+        }
+      ]
+    }
+  ],
+  "shell": {
+    "file": "src/flows/shell/AppShell.tsx",
+    "nav": "球为主场；侧栏 64→224 过渡推挤内容；知识视图 5 项 + 工具 6 项"
+  },
+  "shared": [
+    "src/flows/shared/types.ts",
+    "src/flows/shared/mock-data.ts",
+    "src/flows/shared/gaps.ts",
+    "src/components/histora/primitives.tsx",
+    "src/index.css"
+  ],
+  "contract_gaps_blocking": [
+    "G-M1",
+    "G-C1",
+    "G-S1",
+    "G-H1",
+    "G-CV1",
+    "G-R1",
+    "G-T1",
+    "G-G1",
+    "G-EV1",
+    "G-J1"
+  ],
+  "gap_report": "hcis/UI_CONTRACT_GAP_REPORT.md",
+  "verification": {
+    "routes_walked": 15,
+    "pageerror": 0,
+    "undefined_nan_object_hits": 0,
+    "horizontal_overflow": 0,
+    "evidence_return_clicks": 1,
+    "screenshots": "design-shots/*.png",
+    "harness": [
+      "tools/phase_a_check.mjs",
+      "tools/sphere_walk.mjs",
+      "tools/shell_walk.mjs",
+      "tools/deep_walk.mjs"
+    ]
+  },
+  "ds_notes": "DS_COVERAGE_NOTES.md",
+  "out_of_scope": [
+    "报表导出三段式",
+    "Dashboard Edit Mode",
+    "地图可用态",
+    "因果图可用态",
+    "接入真实后端 API"
+  ]
+}

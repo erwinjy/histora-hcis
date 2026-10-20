@@ -1,0 +1,141 @@
+{
+  "manifest_version": "1.3",
+  "policy": {
+    "strategy": "integration_locked_bootstrap_reproducible",
+    "vendor_source_code_in_bundle": false,
+    "reason": "Use official upstream sources, lock versions/commits, preserve licenses, avoid stale vendored copies.",
+    "resolved_lockfile": "third_party/third_party.lock.resolved.json",
+    "update_requires_explicit_review": true,
+    "bootstrap_must_healthcheck": true,
+    "license_archive_required": true
+  },
+  "components": [
+    {
+      "id": "mineru",
+      "name": "MinerU",
+      "role": "primary_document_parser",
+      "official_repo": "https://github.com/opendatalab/MinerU.git",
+      "install_mode": "git_commit",
+      "ref": "22f5abb",
+      "release_label": "4.0.0 verified release commit",
+      "license": "MinerU Open Source License (Apache-2.0 based + additional conditions)",
+      "adapter": "MinerUAdapter",
+      "isolation": "dedicated_env_or_subprocess",
+      "required": true,
+      "fallback": "NativePyMuPDFAdapter + PaddleOCRAdapter"
+    },
+    {
+      "id": "paddleocr",
+      "name": "PaddleOCR",
+      "role": "ocr_and_document_vision_fallback",
+      "official_repo": "https://github.com/PaddlePaddle/PaddleOCR.git",
+      "install_mode": "git_commit",
+      "ref": "b03f464",
+      "release_label": "v3.7.0 verified release commit",
+      "license": "Apache-2.0",
+      "adapter": "PaddleOCRAdapter",
+      "isolation": "dedicated_env_recommended",
+      "required": true,
+      "fallback": "OCRUnavailable -> parser text layer only; job must be DEGRADED, never fake success"
+    },
+    {
+      "id": "deezymatch",
+      "name": "DeezyMatch",
+      "role": "fuzzy_name_candidate_matching",
+      "official_repo": "https://github.com/Living-with-machines/DeezyMatch.git",
+      "install_mode": "pypi",
+      "package": "DeezyMatch==1.3.4",
+      "license": "MIT",
+      "adapter": "DeezyMatchAdapter",
+      "isolation": "legacy_py39_env_recommended",
+      "required": false,
+      "fallback": "RapidFuzzCandidateMatcher"
+    },
+    {
+      "id": "t_res",
+      "name": "T-Res",
+      "role": "historical_toponym_resolution_pipeline",
+      "official_repo": "https://github.com/Living-with-machines/T-Res.git",
+      "install_mode": "resolve_branch_once_then_lock",
+      "branch": "dev",
+      "license": "MIT",
+      "adapter": "TResPlaceResolverAdapter",
+      "isolation": "dedicated_env_recommended",
+      "required": false,
+      "fallback": "InternalPlaceCandidateResolver + WHG/CHGIS external benchmark",
+      "note": "Bootstrap resolves the exact dev HEAD once and writes it to the resolved lockfile; subsequent installs must reuse that SHA until an explicit update."
+    },
+    {
+      "id": "mapreader",
+      "name": "MapReader (maps-as-data)",
+      "role": "historical_map_image_analysis",
+      "official_repo": "https://github.com/maps-as-data/MapReader.git",
+      "install_mode": "git_commit",
+      "ref": "2a7993a",
+      "release_label": "v1.3.10 verified release commit",
+      "license": "MIT",
+      "adapter": "MapReaderAdapter",
+      "isolation": "dedicated_env_recommended",
+      "required": false,
+      "fallback": "feature disabled until a historical map source is ingested"
+    },
+    {
+      "id": "networkx",
+      "name": "NetworkX",
+      "role": "graph_projection_and_analysis",
+      "official_repo": "https://github.com/networkx/networkx.git",
+      "install_mode": "pypi",
+      "package": "networkx==3.6.1",
+      "release_commit": "7530809",
+      "license": "BSD-3-Clause",
+      "adapter": "NetworkXGraphProjection",
+      "isolation": "core_env",
+      "required": true,
+      "fallback": "relational graph queries only"
+    },
+    {
+      "id": "structured_data_stack",
+      "name": "Python CSV / pandas / openpyxl",
+      "role": "structured historical evidence ingestion",
+      "install_mode": "core_dependencies",
+      "packages": [
+        "pandas",
+        "openpyxl"
+      ],
+      "license": "upstream package licenses",
+      "adapter": "StructuredDatasetAdapter",
+      "required": true,
+      "fallback": "stdlib csv for CSV only"
+    }
+  ],
+  "external_benchmarks": [
+    {
+      "id": "cbdb",
+      "name": "China Biographical Database",
+      "usage": "external read-only benchmark / verification for people, aliases, offices",
+      "vendor": false,
+      "rule": "Do not make HCIS dependent on CBDB for core entity creation."
+    },
+    {
+      "id": "whg",
+      "name": "World Historical Gazetteer",
+      "usage": "external historical place lookup / reconciliation",
+      "vendor": false,
+      "rule": "Preserve upstream attribution/license metadata returned by source."
+    },
+    {
+      "id": "chgis",
+      "name": "China Historical GIS",
+      "usage": "optional external benchmark for historical Chinese places and administrative geography",
+      "vendor": false,
+      "rule": "Do not redistribute; keep as optional user-provided/external dataset and preserve license constraints."
+    },
+    {
+      "id": "seshat",
+      "name": "Seshat Global History Databank",
+      "usage": "V2/V3 methodology and world-state benchmark; optional data import",
+      "vendor": false,
+      "rule": "Not an RC0 truth store. Preserve dataset-specific license and provenance."
+    }
+  ]
+}

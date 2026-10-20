@@ -1,0 +1,587 @@
+{
+  "app": "http://127.0.0.1:4181",
+  "api": "http://127.0.0.1:18993",
+  "declared_routes": [
+    "/",
+    "/object/:id",
+    "/reader/:id",
+    "/rq",
+    "/rq/:id",
+    "/timeline",
+    "/coverage",
+    "/conflicts",
+    "/entities",
+    "/tools/:id",
+    "*"
+  ],
+  "parameterized_routes": [
+    "/object/:id",
+    "/reader/:id",
+    "/rq/:id",
+    "/tools/:id"
+  ],
+  "renderable_screens": 19,
+  "tested_urls": [
+    "/",
+    "/object/f7395bc9-91cc-5f39-95f2-8d2b91bd05cd?kind=CLAIM",
+    "/object/2330de84-cb24-5393-a249-729d47447271?kind=FACT_CANDIDATE",
+    "/object/3e9bd4d9-0767-535c-97a5-9380245e25fe?kind=EVIDENCE",
+    "/object/4c405c2b-1022-5a4f-be26-51662e79e9d7?kind=ENTITY",
+    "/reader/e6545c5b-255e-4665-ad69-bfbd21740574",
+    "/reader/f05f044b-94bf-486a-8714-23bb91e3279e?loc=395418fc-fdbd-5cc6-92a6-5b87ff3a5ee7",
+    "/rq",
+    "/rq/7638daea-435e-561a-919c-012686b3b80d",
+    "/timeline",
+    "/coverage",
+    "/conflicts",
+    "/entities",
+    "/tools/acquisition",
+    "/tools/models",
+    "/tools/runs",
+    "/tools/golden",
+    "/tools/audit",
+    "/tools/storage"
+  ],
+  "real_ids_used": {
+    "rqId": "7638daea-435e-561a-919c-012686b3b80d",
+    "claim": "f7395bc9-91cc-5f39-95f2-8d2b91bd05cd",
+    "fact": "2330de84-cb24-5393-a249-729d47447271",
+    "evidence": "3e9bd4d9-0767-535c-97a5-9380245e25fe",
+    "version": "e6545c5b-255e-4665-ad69-bfbd21740574",
+    "conflict": "7826d28e-8a45-5404-b7e2-e7eb657c53dd",
+    "entity": "4c405c2b-1022-5a4f-be26-51662e79e9d7",
+    "highlight_locus": {
+      "version": "f05f044b-94bf-486a-8714-23bb91e3279e",
+      "loc": "395418fc-fdbd-5cc6-92a6-5b87ff3a5ee7",
+      "claim": "f7395bc9-91cc-5f39-95f2-8d2b91bd05cd"
+    }
+  },
+  "failed": 0,
+  "results": [
+    {
+      "screen": "sphere",
+      "url": "/",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 998,
+        "canvas": true,
+        "buttons": 4,
+        "links": 12
+      },
+      "head": "⌘B HISTORA · FIELD 节点 = 后端图投影里的真实行（ref_id 可解析）；连线 = 记录在案的关系；角度/大小/动画 = 视图布局，非记录关系 13/18 节点 · 28/36 边 1616（单一年份） 已生长出 1 个真实对象 · 28 条记录在案的关系（投影全量 18 节点 / 36 边） 名称未记录 12 · 无换算纪年 12（不画在时间场上） ▶ 播放时间 ⟲ 复位 作用域 1 跳 作用域 2 跳 怎么读 形状 = 对象类别（后端 kind）；颜色 = 认识论状态（真实行上的 status） 灰环 = 后端未标注状态；虚线 = 记录在案的关系，样式不表示语义强度 角"
+    },
+    {
+      "screen": "object_claim",
+      "url": "/object/f7395bc9-91cc-5f39-95f2-8d2b91bd05cd?kind=CLAIM",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 1728,
+        "canvas": false,
+        "buttons": 1,
+        "links": 14
+      },
+      "head": "⌘B SPHERE › CLAIM › f7395bc9-91cc-5f39-95f2-8d2b91bd05cd 未知 · UNKNOWN [GET /api/claims/{id}] CLAIM F7395BC9-91CC-5F39-95F2-8D2B91BD05CD GET 真实响应字段 字段 值 claim_id f7395bc9-91cc-5f39-95f2-8d2b91bd05cd text |section=卷一 epistemic_status ASSERTED subject_ref 未记录 subject_label 未记录 predicate UNCLASSIFIED co"
+    },
+    {
+      "screen": "object_fact",
+      "url": "/object/2330de84-cb24-5393-a249-729d47447271?kind=FACT_CANDIDATE",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha"
+      ],
+      "render": {
+        "chars": 11956,
+        "canvas": false,
+        "buttons": 2,
+        "links": 114
+      },
+      "head": "⌘B SPHERE › FACT_CANDIDATE › 2330de84-cb24-5393-a249-729d47447271 争议并存 · DISPUTED [GET /api/fact_candidates/{id}] UNASSIGNED · UNCLASSIFIED（由记录字段拼装，非原文句子） 2330de84-cb24-5393-a249-729d47447271 判定档 DISPUTED [GET /api/fact_candidates/{id} → status] 系统置信 0.375 [FactCandidate.confidence（系统评估，非历史真值概率）] 原始"
+    },
+    {
+      "screen": "object_evidence",
+      "url": "/object/3e9bd4d9-0767-535c-97a5-9380245e25fe?kind=EVIDENCE",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 1086,
+        "canvas": false,
+        "buttons": 1,
+        "links": 14
+      },
+      "head": "⌘B SPHERE › EVIDENCE › 3e9bd4d9-0767-535c-97a5-9380245e25fe 词表外状态 · SUPPORTS [GET /api/evidence/{id}] EVIDENCE 3E9BD4D9-0767-535C-97A5-9380245E25FE GET 真实响应字段 字段 值 fact_candidate 未记录 source_relation 未记录 source_id f9c0f8d8-58d4-418b-8632-9ef96f66367f banner Evidence 是派生行：它记录某个来源在某个位置支持或反对什么，不是新的一层事实 "
+    },
+    {
+      "screen": "object_entity",
+      "url": "/object/4c405c2b-1022-5a4f-be26-51662e79e9d7?kind=ENTITY",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 1054,
+        "canvas": false,
+        "buttons": 1,
+        "links": 14
+      },
+      "head": "⌘B SPHERE › ENTITY › 4c405c2b-1022-5a4f-be26-51662e79e9d7 未知 · UNKNOWN [GET /api/entities/{id}] ENTITY 4C405C2B-1022-5A4F-BE26-51662E79E9D7 GET 真实响应字段 字段 值 source_count_raw 1 source_count_independent 1 嵌套结构（列表/对象）在此不逐一展开：entity · aliases · mentions · claims · events · timeline · unresolved_candidat"
+    },
+    {
+      "screen": "reader",
+      "url": "/reader/e6545c5b-255e-4665-ad69-bfbd21740574",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [
+        "DIV.flex w-[132px] shrink-0 flex-col gap-1.5",
+        "DIV.border px-2 py-1 border-accentline/60",
+        "DIV.readout mt-0.5 text-[9.5px] text-t4"
+      ],
+      "render": {
+        "chars": 2286,
+        "canvas": false,
+        "buttons": 2,
+        "links": 13
+      },
+      "head": "⌘B SPHERE › Harvard_drs_12666360_大明英宗睿皇帝實錄_卷九十一_pdf.pdf sha256 23b828d4…000a privacy LOCAL_PREFERRED license Public domain edition 未记录 [GET /api/sources/{version_id}/reader] 竖排 行框 主层 OCR ORIGINAL_IMAGE 影印 不可变 原件字节 · sha256 23b828d4 · 第 1 页（浏览器自带渲染） · 逐页光栅化由解析/OCR 适配器负责；本字段只给原始字节的同源出口，不代表已经渲染出页面图像 版心"
+    },
+    {
+      "screen": "reader_reverse_highlight",
+      "url": "/reader/f05f044b-94bf-486a-8714-23bb91e3279e?loc=395418fc-fdbd-5cc6-92a6-5b87ff3a5ee7",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 17556,
+        "canvas": false,
+        "buttons": 2,
+        "links": 14
+      },
+      "head": "⌘B SPHERE › 明季北略_卷01.txt sha256 6d7f7f51…dc1f privacy LOCAL_PREFERRED license CC BY-SA 4.0 (compilation) / Public Domain (source work) edition 未记录 [GET /api/sources/{version_id}/reader] 竖排 行框 主层 TRANSCRIPTION ORIGINAL_IMAGE 影印 不可变 底稿像素不可得 该 SourceVersion 的 page_image 为空： 库里这个版本不是影印/PDF 原件（例如纯文本或结构化"
+    },
+    {
+      "screen": "rq",
+      "url": "/rq",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 2025,
+        "canvas": false,
+        "buttons": 0,
+        "links": 20
+      },
+      "head": "⌘B SPHERE › 研究问题 › 7638daea-435e-561a-919c-012686b3b80d 崇禎二年京師戒嚴期間，後金／農民軍兵力數字在不同來源間为何不一致？ 状态 OPEN 时 崇禎二年 地 京師/開封 实体 袁崇焕毛文龙 假说 2 缺口 765 关联 Run 2 [GET /api/research/questions/{id}] 并置不裁决 RUN 2da186d2 RUN 3062f5d9 竞争假说（2 条） 后端在问题详情内嵌 hypotheses 來源誇大敵軍人數以彰顯戰事嚴重性 4269e6b9-e038-5cc9-9563-8b68b1b4118f · st"
+    },
+    {
+      "screen": "rq_detail",
+      "url": "/rq/7638daea-435e-561a-919c-012686b3b80d",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 2025,
+        "canvas": false,
+        "buttons": 0,
+        "links": 20
+      },
+      "head": "⌘B SPHERE › 研究问题 › 7638daea-435e-561a-919c-012686b3b80d 崇禎二年京師戒嚴期間，後金／農民軍兵力數字在不同來源間为何不一致？ 状态 OPEN 时 崇禎二年 地 京師/開封 实体 袁崇焕毛文龙 假说 2 缺口 765 关联 Run 2 [GET /api/research/questions/{id}] 并置不裁决 RUN 2da186d2 RUN 3062f5d9 竞争假说（2 条） 后端在问题详情内嵌 hypotheses 來源誇大敵軍人數以彰顯戰事嚴重性 4269e6b9-e038-5cc9-9563-8b68b1b4118f · st"
+    },
+    {
+      "screen": "timeline",
+      "url": "/timeline",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [
+        "DIV.flex flex-col gap-3 p-3",
+        "SECTION.panel-l1 flex min-w-0 flex-col",
+        "DIV.min-w-0 flex-1 p-3",
+        "DIV.relative mb-3 h-[132px] border-b border-"
+      ],
+      "render": {
+        "chars": 3527,
+        "canvas": false,
+        "buttons": 0,
+        "links": 72
+      },
+      "head": "⌘B 时间轴 1606 — 1645（后端换算纪年） 30 条有纪年 · 0 条无 CLAIM（后端 kind） EVENT（后端 kind） 萬曆三十四年丙午三月 萬曆四十二年甲寅 萬曆四十二年例具疏題請帝命所考科 萬曆四十三年乙卯五月初四日 萬曆四十四年丙辰 萬曆四十五年丁巳 萬曆四十六年戊午四月十五日 萬曆四十七年己未仲春二十有二日 萬曆四十七年至天啟六年 泰昌元年 萬曆四十八年庚申九月初六日登極 泰昌元年九月移宮後 天啟元年七月事 天啟元年 天啟二年九月乙卯 天啟二三年尚少天啟四五六年銀米 天啟六年丙寅八月初十日止 天啟六年 天啟七年丁卯孝廉 天啟七年八月 天啟七年八月甲午朔 天啟七年"
+    },
+    {
+      "screen": "coverage",
+      "url": "/coverage",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 1173,
+        "canvas": false,
+        "buttons": 15,
+        "links": 12
+      },
+      "head": "⌘B 证据覆盖矩阵 367/367 cell G-CV1 后端 CoverageCell 实际只落 dimension=claim|observation 两类； 12 维未落库 ⇒ 本页只画后端真有的维度，不补 12×5 空壳。 [GET /api/coverage → rule] 维度 \\ 时间带|地点 UNRESOLVED_TIME|UNRESOLVED_PLACE UNRESOLVED_TIME|順天府 UNRESOLVED_TIME|此去敵城 UNRESOLVED_TIME|黃道 UNRESOLVED_TIME|及直隸淮安諸府 UNRESOLVED_TIME|臨鞏闌州 UNRESOL"
+    },
+    {
+      "screen": "conflicts",
+      "url": "/conflicts",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 4023,
+        "canvas": false,
+        "buttons": 41,
+        "links": 12
+      },
+      "head": "⌘B 冲突组 · 并存不裁决（324 组） 7826d28e-8a45-5404-b7e2-e7eb657c53dd unassigned:UNCLASSIFIED 争议并存 · DISPUTED 展开两侧 → member_count = 96 f14313c2-57d3-522d-bc3c-60ea5ad4fb91 黃衣稱:UNCLASSIFIED 争议并存 · DISPUTED 展开两侧 → member_count = 2 b5780edf-0f9e-5361-9676-efc72db59143 夏四日:UNCLASSIFIED 争议并存 · DISPUTED 展开两侧 → membe"
+    },
+    {
+      "screen": "entities",
+      "url": "/entities",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 4792,
+        "canvas": false,
+        "buttons": 5,
+        "links": 72
+      },
+      "head": "⌘B 实体清单 total 3051 · 本页 60 全部 PERSON PLACE ORG [GET /api/entities?entity_type=] 标识 名称 类别 提及 主张 原始来源 独立来源 状态 4c405c2b… 黃衣稱 PERSON 1 2 1 1 词表外状态 · CANDIDATE 档案 → 252c7b13… 夏四日 PERSON 1 2 1 1 词表外状态 · CANDIDATE 档案 → 27d50efd… 華道士 PERSON 1 0 1 1 词表外状态 · CANDIDATE 档案 → 43a79046… 張真人 PERSON 2 "
+    },
+    {
+      "screen": "tool_acquisition",
+      "url": "/tools/acquisition",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha"
+      ],
+      "render": {
+        "chars": 10169,
+        "canvas": false,
+        "buttons": 1,
+        "links": 13
+      },
+      "head": "⌘B 工具 › 史料采集 读数来自当前工作区真实端点 候选队列（0 条） [GET /api/acquisition/candidates] 库里确实没有 EMPTY_IN_DB 当前筛选条件下 0 条记录。若你预期有，请放宽时间带或清除维度筛选。 放宽时间范围 → 三条硬规则由后端执行，界面只转述其真实状态：robots 禁止就不发请求（不换镜像站绕过）；许可不明只登记元数据；LOCAL_ONLY 需要远程服务时显示 BLOCKED_PRIVACY_POLICY，不静默改用云模型。 已注册 provider 7 个 · 外部阻断 3 个。 证据缺口（50 条） [GET /api/a"
+    },
+    {
+      "screen": "tool_models",
+      "url": "/tools/models",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 2195,
+        "canvas": false,
+        "buttons": 2,
+        "links": 12
+      },
+      "head": "⌘B 模型控制 · 路由策略 /model-control/* 无 /api 别名 · /models/* 另有 /api/models/* 别名 task_classes 16 modes FIXED / PREFERRED_WITH_FALLBACK / AUTO 策略 14 条 模型 0 个 provider 0 个 任务类 模式 主模型 兜底 要求能力 出处 DOCUMENT_METADATA AUTO 未记录 无 text [GET /model-control/routing] STRUCTURE_RECONSTRUCTION AUTO 未记录 无 text [GET /model"
+    },
+    {
+      "screen": "tool_runs",
+      "url": "/tools/runs",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [],
+      "render": {
+        "chars": 1756,
+        "canvas": false,
+        "buttons": 2,
+        "links": 13
+      },
+      "head": "⌘B 工具 › ResearchRun 与差异 读数来自当前工作区真实端点 运行记录（2 次） [GET /api/research/runs] Run 问题 查询 证据集哈希 路由策略 时间 3062f5d9-4 7638daea 崇禎二年京師戒嚴的兵力記載 07cb564aec3e… NO_POLICY 2026-10-06T03:12:10.321731 清单 → 2da186d2-1 7638daea 崇禎二年京師戒嚴的兵力記載 07cb564aec3e… NO_POLICY 2026-10-06T03:12:06.538370 清单 → 可复现清单 [GET /api/resear"
+    },
+    {
+      "screen": "tool_golden",
+      "url": "/tools/golden",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha"
+      ],
+      "render": {
+        "chars": 2751,
+        "canvas": false,
+        "buttons": 0,
+        "links": 13
+      },
+      "head": "⌘B 工具 › Golden 回归（判别力验收） 读数来自当前工作区真实端点 运行结果（2 次） [GET /api/golden/runs] 组件 from → to 通过 失败 伪造定位 通过率 判定 时间 hcis-core-rules rules-rc0-1 → rules-rc0-1-adversarial 7 0 0 100% CANDIDATE_APPROVED 2026-10-06T03:12:10.356948 hcis-core-rules 未记录 → rules-rc0-1 7 0 0 100% CANDIDATE_APPROVED 2026-10-06T03:12:10"
+    },
+    {
+      "screen": "tool_audit",
+      "url": "/tools/audit",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [
+        "SPAN.sr-only"
+      ],
+      "render": {
+        "chars": 8253,
+        "canvas": false,
+        "buttons": 1,
+        "links": 13
+      },
+      "head": "⌘B 工具 › 审计与裁决 读数来自当前工作区真实端点 审计事件（54 条） [GET /api/audit] 886ebe26-8 SOURCE_GENEALOGY_CANDIDATE 2026-10-06T03:11:54.577905 对象 4e56443f-e93d-5d0d-b004-296140f85949 SYSTEM · 未记录 · before 未记录→ after 未记录 最新 f3585ccf-a SOURCE_GENEALOGY_CANDIDATE 2026-10-06T03:11:54.577245 对象 44eeec53-550d-5f7b-80cb-fa8334c"
+    },
+    {
+      "screen": "tool_storage",
+      "url": "/tools/storage",
+      "fail": false,
+      "missing_required": [],
+      "errors": [],
+      "http_4xx5xx": [],
+      "expected_refusals": [],
+      "boundary_refusal_expected": false,
+      "artifacts": {
+        "undefined": false,
+        "NaN": false,
+        "objectObject": false,
+        "blank": false,
+        "mockBadge": false
+      },
+      "dead_links": [],
+      "overflow_candidates": [
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha",
+        "TD.p-2 align-middle whitespace-nowrap [&:ha"
+      ],
+      "render": {
+        "chars": 4011,
+        "canvas": false,
+        "buttons": 10,
+        "links": 13
+      },
+      "head": "⌘B 工具 › 库与隐私 读数来自当前工作区真实端点 工作区身份 [GET /api/storage/identity] MEASURED_MATCH 3 / 3 已量测 三个来源相同 独立来源 读取 workspace_id 读取证据 说明 配置指针 app.json MEASURED cdb97444… path=C:\\Users\\手艺人\\AppData\\Roaming\\HCIS\\app.json · file_present=true · env_root_override=true · pointer_root=D:\\Project\\历史知识库\\hcis\\.runtime\\real_w"
+    }
+  ]
+}

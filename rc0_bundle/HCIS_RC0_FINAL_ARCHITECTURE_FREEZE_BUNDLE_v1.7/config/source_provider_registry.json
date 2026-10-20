@@ -1,0 +1,86 @@
+{
+  "registry_version": "1.0",
+  "last_reviewed": "2026-10-05",
+  "providers": [
+    {
+      "id": "loc_us",
+      "name": "Library of Congress",
+      "connector": "LibraryOfCongressConnector",
+      "protocols": [
+        "JSON_API"
+      ],
+      "auth": "none",
+      "default_mode": "RIGHTS_DEPENDENT",
+      "base": "https://www.loc.gov/",
+      "status": "ENABLED"
+    },
+    {
+      "id": "smithsonian_oa",
+      "name": "Smithsonian Open Access",
+      "connector": "SmithsonianOpenAccessConnector",
+      "protocols": [
+        "REST_API",
+        "GITHUB_DATA"
+      ],
+      "auth": "api_key_for_api",
+      "default_mode": "RIGHTS_DEPENDENT",
+      "base": "https://www.si.edu/openaccess",
+      "status": "ENABLED"
+    },
+    {
+      "id": "europeana",
+      "name": "Europeana",
+      "connector": "EuropeanaConnector",
+      "protocols": [
+        "SEARCH_API",
+        "SPARQL",
+        "OAI_PMH",
+        "IIIF"
+      ],
+      "auth": "api_key",
+      "default_mode": "RIGHTS_DEPENDENT",
+      "base": "https://www.europeana.eu/",
+      "status": "ENABLED"
+    },
+    {
+      "id": "bnf_gallica",
+      "name": "BnF Gallica",
+      "connector": "GallicaConnector",
+      "protocols": [
+        "SRU",
+        "IIIF",
+        "OAI_PMH",
+        "BULK_METADATA"
+      ],
+      "auth": "none_or_service_specific",
+      "default_mode": "RIGHTS_DEPENDENT",
+      "base": "https://gallica.bnf.fr/",
+      "status": "ENABLED"
+    },
+    {
+      "id": "npm_tw",
+      "name": "National Palace Museum Open Data",
+      "connector": "NationalPalaceMuseumConnector",
+      "protocols": [
+        "REST_API"
+      ],
+      "auth": "api_key",
+      "default_mode": "RIGHTS_DEPENDENT",
+      "base": "https://openapi.npm.gov.tw/",
+      "status": "ENABLED"
+    },
+    {
+      "id": "sinica_ihp",
+      "name": "Academia Sinica IHP / Digital Culture",
+      "connector": "AcademiaSinicaDiscoveryConnector",
+      "protocols": [
+        "WEB_DISCOVERY",
+        "SERVICE_SPECIFIC"
+      ],
+      "auth": "service_specific",
+      "default_mode": "DISCOVERY_ONLY",
+      "base": "https://www1.ihp.sinica.edu.tw/",
+      "status": "ENABLED_DISCOVERY"
+    }
+  ]
+}

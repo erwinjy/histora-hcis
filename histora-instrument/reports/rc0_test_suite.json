@@ -1,0 +1,26 @@
+{
+ "measured_at": "2026-10-11T10:37:07+00:00",
+ "command": "python -m pytest tests/unit tests/integration tests/acceptance tests/acceptance_additive tests/adversarial -q --tb=line",
+ "cwd": "D:\\Project\\历史知识库\\hcis\\backend",
+ "nodes": [
+  "tests/unit",
+  "tests/integration",
+  "tests/acceptance",
+  "tests/acceptance_additive",
+  "tests/adversarial"
+ ],
+ "rc": 0,
+ "counts": {
+  "passed": 778,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 1,
+  "xfailed": 0,
+  "xpassed": 0
+ },
+ "total_collected_reported": 779,
+ "verdict": "PASS",
+ "summary_line": "778 passed, 1 skipped, 10438 warnings in 288.33s (0:04:48)",
+ "log_sha256": "cc6953e2669ccc1d",
+ "note": "整树一次跑完的读数；分组单独跑的数字不与这里合并"
+}

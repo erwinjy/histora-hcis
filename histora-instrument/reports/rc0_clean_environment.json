@@ -1,0 +1,192 @@
+{
+ "measured_at": "2026-10-11T11:17:05+00:00",
+ "CLEAN_MACHINE": "NOT_MEASURED",
+ "clean_machine_reason": {
+  "value": "NOT_MEASURED",
+  "why": "本机就是开发机：装有 Python 3.13 / Node / paddle / Playwright chromium，且已有真实工作区与 %APPDATA%\\HCIS 指针。§F18.1 规定不是物理全新的 Windows 主机就不许写 PASS。",
+  "what_would_make_it_measured": [
+   "一台没装过 Python/Node/本项目依赖的全新 Windows 实机（或独立 VM 镜像）",
+   "在该机上只放安装物，不做任何环境变量预处理，双击 exe 走完整验收",
+   "记录该机 Windows 版本、是否有管理员权限、 Defender/SDConfig 拦截情况"
+  ]
+ },
+ "relocation_proxy": {
+  "source_tree": "D:\\Project\\历史知识库\\desktop\\dist\\HCIS",
+  "target": "C:\\Users\\手艺人\\AppData\\Local\\Temp\\rc0_clean_relocated\\HCIS",
+  "copy": {
+   "robocopy_rc": 1,
+   "seconds": 1.5,
+   "src_files": 1643,
+   "dst_files": 1643,
+   "src_bytes": 269851044,
+   "dst_bytes": 269851044,
+   "log_tail": []
+  },
+  "src_signature": "9e3629afb7d5345a3b3f27ea",
+  "dst_signature": "9e3629afb7d5345a3b3f27ea"
+ },
+ "scrubbed_env_keys": [
+  "APPDATA",
+  "COMSPEC",
+  "HCIS_API_PORT",
+  "LOCALAPPDATA",
+  "PATH",
+  "PATHEXT",
+  "PYTHONHOME",
+  "PYTHONIOENCODING",
+  "PYTHONPATH",
+  "SystemRoot",
+  "TEMP",
+  "TMP",
+  "USERPROFILE",
+  "WINDIR"
+ ],
+ "findings": [
+  {
+   "check": "CLEAN_MACHINE 判定",
+   "status": "NOT_MEASURED",
+   "detail": {
+    "value": "NOT_MEASURED",
+    "why": "本机就是开发机：装有 Python 3.13 / Node / paddle / Playwright chromium，且已有真实工作区与 %APPDATA%\\HCIS 指针。§F18.1 规定不是物理全新的 Windows 主机就不许写 PASS。",
+    "what_would_make_it_measured": [
+     "一台没装过 Python/Node/本项目依赖的全新 Windows 实机（或独立 VM 镜像）",
+     "在该机上只放安装物，不做任何环境变量预处理，双击 exe 走完整验收",
+     "记录该机 Windows 版本、是否有管理员权限、 Defender/SDConfig 拦截情况"
+    ]
+   }
+  },
+  {
+   "check": "被复制的交付树里没有上一轮留下的实例目录（否则量的是拷贝出来的旧工作区）",
+   "status": "PASS",
+   "detail": {
+    "runtime_present": false,
+    "entries": [],
+    "why_it_matters": "F18 要证明的是『全新环境首跑』；复制一棵已经带工作区的树进去，拿到的 workspace_id 就是上一轮留下的，『干净』是假的"
+   }
+  },
+  {
+   "check": "复制完整性：整棵树搬到项目之外（robocopy，逐文件抽样摘要核对）",
+   "status": "PASS",
+   "detail": {
+    "copy": {
+     "robocopy_rc": 1,
+     "seconds": 1.5,
+     "src_files": 1643,
+     "dst_files": 1643,
+     "src_bytes": 269851044,
+     "dst_bytes": 269851044
+    },
+    "src_sample": 41,
+    "dst_sample": 41,
+    "dst_missing_from_sample": []
+   }
+  },
+  {
+   "check": "搬迁后的 exe 在无开发环境变量的条件下能起来（/health 200）",
+   "status": "PASS",
+   "detail": {
+    "port": 18997,
+    "clean_port_requested": 18997,
+    "pid": 27552,
+    "env_scrubbed": [
+     "PYTHONPATH",
+     "HCIS_*",
+     "APPDATA",
+     "USERPROFILE",
+     "PATH"
+    ],
+    "path_value": "C:\\Windows\\System32;C:\\Windows"
+   }
+  },
+  {
+   "check": "搬迁后的 exe 仍同源吐 UI（不依赖 D 盘的开发目录）",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "bytes": 468
+   }
+  },
+  {
+   "check": "可选路由在纯净环境里仍按名挂载（importlib 的字符串挂载没静默失败）",
+   "status": "PASS",
+   "detail": {
+    "mounted": {
+     "model_control": true,
+     "acquisition": true,
+     "philology": false,
+     "models": true,
+     "external": true,
+     "gates": true
+    },
+    "adapters_components": 13,
+    "philology": false
+   }
+  },
+  {
+   "check": "搬迁后的实例可读门禁且没有假绿的研究数据格",
+   "status": "PASS",
+   "detail": {
+    "http": 200,
+    "groups": {
+     "runtime": 6,
+     "research_corpus": 7,
+     "delivery": 4
+    },
+    "workspace_id": "8b191190"
+   }
+  },
+  {
+   "check": "实例目录落在搬迁后的树旁边（而不是假 APPDATA 里）",
+   "status": "PASS",
+   "detail": {
+    "instance_dir": "C:\\Users\\手艺人\\AppData\\Local\\Temp\\rc0_clean_relocated\\HCIS\\runtime",
+    "marker_present": true
+   }
+  },
+  {
+   "check": "桌面应用没有把配置写进（假的）用户目录，只落在自己树旁",
+   "status": "PASS",
+   "detail": {
+    "created_total": 301,
+    "by_bucket": {
+     "windows_or_browser": 294,
+     "scratch_temp": 7
+    },
+    "app_written_samples": [],
+    "windows_or_browser_samples": [
+     "AppData/Local/Microsoft/IdentityCache/1/UD/u_395G863M36CFTNFH/e_C2GK9UTC67FSUCG3/AT/r_74DB6FURNR2TGPBK/c_Q1JJ95IJFFRNT2GU.bin",
+     "AppData/Local/Microsoft/IdentityCache/1/UD/u_395G863M36CFTNFH/e_C2GK9UTC67FSUCG3/Accounts/r_74DB6FURNR2TGPBK.bin",
+     "AppData/Local/Microsoft/IdentityCache/1/UD/u_395G863M36CFTNFH/e_C2GK9UTC67FSUCG3/ID/r_74DB6FURNR2TGPBK/c_Q1JJ95IJFFRNT2GU.bin"
+    ],
+    "why_this_is_the_right_side": "Windows/Edge 在被 webbrowser.open 唤起时会在LOCALAPPDATA 下建自己的 IdentityCache/OneAuth 结构；把系统噪声算成产品的错，等于让量具替缺陷作证。要拦的是 HCIS 自己的配置/工作区落点。"
+   }
+  },
+  {
+   "check": "包内没有把开发机的绝对路径烧进去",
+   "status": "PASS",
+   "detail": {
+    "text_files_scanned": 49,
+    "text_hits": [],
+    "text_hit_count": 0,
+    "exe_binary_hits": []
+   }
+  },
+  {
+   "check": "临时搬迁副本已清理（不留在系统 Temp 里）",
+   "status": "PASS",
+   "detail": {
+    "removed": "C:\\Users\\手艺人\\AppData\\Local\\Temp\\rc0_clean_relocated"
+   }
+  }
+ ],
+ "tally": {
+  "PASS": 10,
+  "FAIL": 0,
+  "NOT_MEASURED": 1
+ },
+ "status": "PARTIAL",
+ "forbidden": [
+  "把 NOT_MEASURED 写成 PASS",
+  "拿'本机可搬迁'冒充'全新机器可用'"
+ ]
+}

@@ -1,0 +1,42 @@
+# 构建产物与依赖：不要进版本库
+node_modules/
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# Rust / Tauri 构建产物
+target/
+gen/schemas/
+
+# 运行态与本地实例数据（含真实库与 OCR 中间件），绝不入库
+.runtime/
+runtime/
+.hcis/
+.test-workspaces/
+l21_home/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# 抓包 / 抓取 / 缓存的第三方内容与临时产物
+corpus/downloaded/
+tools/api-capture/
+reports/scratch/
+*.log
+
+# 工具与编辑器缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vite/
+.idea/
+.vscode/
+.DS_Store
+
+# 与本次重建索引时使用的排除集一致（.scratch 也在这里）
+.scratch/

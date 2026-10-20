@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Histora 减法三版 · 选克制度</title>
+<style>
+:root{--ink:#191c20;--ink2:#5f666d;--ink3:#9aa0a6;--line:#e6e2d9;--bg:#f4f2ee;--accent:#8f3620;
+ --sans:system-ui,"Segoe UI","Microsoft YaHei",sans-serif;--serif:"Songti SC","Source Han Serif SC",SimSun,serif;
+ --mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans)}
+.hd{padding:40px 64px 26px}
+.hd h1{margin:0;font:400 26px var(--serif);letter-spacing:.03em}
+.hd p{margin:10px 0 0;font:13.5px var(--sans);color:var(--ink2);max-width:1000px}
+.hd b{color:var(--accent);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:10px 64px 34px}
+.card{background:#fff;border:1px solid var(--line);overflow:hidden}
+.card.rec{border:1.5px solid var(--accent)}
+.card a{display:block;text-decoration:none;color:inherit;cursor:zoom-in}
+.card img{width:100%;display:block;border-bottom:1px solid var(--line)}
+.b{padding:16px 20px 20px}
+.tag{font:11px var(--mono);letter-spacing:.14em;color:var(--ink3)}
+.card h3{margin:6px 0 0;font:400 19px var(--serif)}
+.card p{margin:8px 0 0;font:13px/1.7 var(--sans);color:var(--ink2)}
+.pick{display:inline-block;margin-top:10px;font:11px var(--mono);color:#fff;background:var(--accent);padding:3px 9px}
+table{width:calc(100% - 128px);margin:0 64px;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font:13px/1.6 var(--sans);vertical-align:top}
+th{background:#eceae4;font:11px var(--mono);letter-spacing:.12em;font-weight:400;color:var(--ink2)}
+td:first-child{font:12px var(--mono);color:var(--ink3);width:112px}
+td b{color:var(--accent);font-weight:500}
+.note{margin:26px 64px 46px;padding:20px 24px;background:#fff;border-left:2px solid var(--accent);font:13.5px/1.85 var(--sans);color:var(--ink2)}
+.note h4{margin:0 0 10px;font:400 15px var(--serif);color:var(--ink)}
+.note code{font:12px var(--mono);color:var(--ink3)}
+</style></head><body>
+<div class="hd">
+  <h1>Histora — 减法三版</h1>
+  <p>上一轮五版被否：一屏塞进 10+ 信息组、每块套 1px 边框、9px 等宽微标签成墙、状态色 6–8 种互抢。<b>这次改的是结构，不是配色</b>：每屏一个焦点、去掉内容块边框、只用一种强调色 + 中性灰阶、留白与对齐代替分隔线、次要信息改为按需展开。三版是<b>同一套 IA 的三种克制度</b>，你选的是「要多安静」。</p>
+</div>
+<div class="cards">
+  <div class="card rec"><a href="renders/a-air.png" target="_blank"><img src="renders/a-air.png"></a>
+    <div class="b"><div class="tag">A · 克制度 中</div><h3>留白 Air</h3>
+      <p>浅色，两栏：知识球 + 单一对象面板。三张大数字，一条证据链，一个 433→1。边框为零。</p>
+      <div class="pick">推荐起点</div></div></div>
+  <div class="card"><a href="renders/b-quiet-dark.png" target="_blank"><img src="renders/b-quiet-dark.png"></a>
+    <div class="b"><div class="tag">B · 克制度 高</div><h3>静默深场 Quiet Dark</h3>
+      <p>知识球铺满整屏成为「空间本身」，文字直接坐在场上无容器；全图仅一种黄铜色，其余中性灰。</p>
+      <div class="pick" style="background:#5f666d">最像"世界"</div></div></div>
+  <div class="card"><a href="renders/c-object-first.png" target="_blank"><img src="renders/c-object-first.png"></a>
+    <div class="b"><div class="tag">C · 克制度 最高</div><h3>一物一屏 Object-first</h3>
+      <p>顶部只有八个字切换投影，一屏只给一件东西：这里是《明季北略》卷一原文整页 + 该条主张溯源。</p>
+      <div class="pick" style="background:#5f666d">最利阅读</div></div></div>
+</div>
+<table>
+<tr><th>维度</th><th>A 留白</th><th>B 静默深场</th><th>C 一物一屏</th></tr>
+<tr><td>一屏焦点</td><td>球 + 一个对象（两个焦点，靠主次区分）</td><td><b>只有球</b>，右侧文字是它的注记</td><td><b>只有一件物</b>，球自己也是一屏</td></tr>
+<tr><td>分隔方式</td><td>留白 + 两条细线</td><td>留白，无线条无容器</td><td>留白 + 一条线</td></tr>
+<tr><td>颜色数</td><td>1 强调 + 2 语义（争议/已证）+ 灰阶</td><td><b>1 强调 + 纯灰阶</b>（状态靠形状与文字）</td><td>1 强调 + 灰阶</td></tr>
+<tr><td>信息量</td><td>中（约 18 项）</td><td>低（约 12 项）</td><td><b>最低</b>（约 8 项）</td></tr>
+<tr><td>知识球观感</td><td>安静的索引图，占左栏</td><td><b>最有"世界感"</b>，铺满整屏</td><td>独立一屏时才出现</td></tr>
+<tr><td>古籍阅读</td><td>需切到「文」投影</td><td>需切到「文」投影，暗底读长文最累</td><td><b>最好</b>：整页即书</td></tr>
+<tr><td>风险</td><td>最稳，但不够惊艳</td><td>球空时显得"没数据"；深色下状态色受限</td><td>切换成本高，全局感弱</td></tr>
+<tr><td>可组合</td><td colspan="3"><b>A 为骨架 + C 为「文」投影 + B 的球面语言做「场」投影</b> —— 三版本不互斥，推荐这样合</td></tr>
+</table>
+<div class="note">
+<h4>三版共同遵守（与风格无关的硬约束）</h4>
+① 全部数字来自实测响应：claims <code>2,742</code> / entities <code>3,051</code> / observations <code>66</code> / 独立簇 <code>2</code> / 投影真值 <code>28,777</code> 节点 · <code>64,225</code> 边；
+② <code>433 → 1</code> 是真实 FactCandidate 的原始条数 vs 独立来源簇，三版都只给它一处、一次；
+③ 影印只画<b>真实 bbox</b>，因 <code>GET /vault</code> 实测 404 → 不放占位扫描图；
+④ 假说一律显示"暂不可用"，因 <code>GET /api/research/questions/{id}</code> 实测 500（<code>services/research.py:53</code>）；
+⑤ C 版新发现：该版本只有 TRANSCRIPTION 层，正文里混着 <code>{{footer</code>、<code>|section=卷一</code> 等 wikitext 控制符 → 界面跳过并在页脚如实报数，不静默清洗（清洗属 NORMALIZED_TEXT 派生层的职责）。
+</div>
+</body></html>
