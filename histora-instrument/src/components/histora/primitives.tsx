@@ -184,21 +184,28 @@ export function GapNote({ id, extra, className }: { id: GapId; extra?: string; c
   );
 }
 
-const EMPTY_COPY: Record<EmptyKind, { title: string; hint: string; action: string }> = {
+const EMPTY_COPY: Record<EmptyKind, { title: string; hint: string; action: string;
+                                      unavailable: string }> = {
   EMPTY_IN_DB: {
     title: '库里确实没有',
     hint: '当前筛选条件下 0 条记录。若你预期有，请放宽时间带或清除维度筛选。',
     action: '放宽时间范围',
+    unavailable: '这个视图没有接放宽时间范围的动作：它的时间带由上层作用域决定，'
+      + '请到研究问题或球体上改作用域，而不是在这里点。',
   },
   NOT_QUERIED: {
     title: '尚未查询',
     hint: '该视图还没有发起请求。可能因为你还没选定作用域，或按需加载尚未触发。',
     action: '现在查询',
+    unavailable: '这个视图没有接"现在查询"的动作：它按作用域自动取数，'
+      + '选定研究问题之后会自己发起请求。',
   },
   NOT_IMPLEMENTED: {
     title: '后端未提供',
     hint: '这个视图需要的字段在当前 Contract 里不存在，已登记为缺口等待产品 Owner 决定，不用假数据填充。',
     action: '查看缺口说明',
+    unavailable: '这一屏没有接缺口说明的出口：缺口登记在 gaps 表里，'
+      + '需要产品 Owner 决定契约，不是这里能点开的东西。',
   },
 };
 
@@ -223,13 +230,30 @@ export function EmptyState({
       </div>
       <p className="max-w-[460px] text-[12px] leading-relaxed text-t2">{c.hint}</p>
       {kind === 'NOT_IMPLEMENTED' && gap ? <GapNote id={gap} /> : null}
-      <button
-        type="button"
-        onClick={onAction}
-        className="readout mt-1 border border-edgestrong px-2 py-1 text-[11.5px] text-accentline hover:bg-overlay"
-      >
-        {c.action} →
-      </button>
+      {/* 没有 handler 就不许渲染成一个能点的按钮：点了没反应比明确禁用更坏，
+          因为它让人以为是产品卡住了。禁用时把**准确原因**写在 title 与文案里。 */}
+      {onAction ? (
+        <button
+          type="button"
+          onClick={onAction}
+          className="readout mt-1 border border-edgestrong px-2 py-1 text-[11.5px] text-accentline hover:bg-overlay"
+        >
+          {c.action} →
+        </button>
+      ) : (
+        <button
+          type="button"
+          disabled
+          title={c.unavailable}
+          aria-disabled="true"
+          className="readout mt-1 cursor-not-allowed border border-line px-2 py-1 text-[11.5px] text-t4"
+        >
+          {c.action}（不可用）
+        </button>
+      )}
+      {!onAction ? (
+        <p className="max-w-[460px] text-[11px] leading-relaxed text-t4">{c.unavailable}</p>
+      ) : null}
     </div>
   );
 }

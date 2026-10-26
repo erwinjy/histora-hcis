@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { SphereCanvas } from '@/components/histora/SphereCanvas';
 import { GapNote, ProvenanceTag } from '@/components/histora/primitives';
 import { EmptyState, Panel } from '@/components/histora/primitives';
@@ -62,6 +62,11 @@ const relationsOf = (view: SphereView | null, refId: string | null) =>
 
 function ChainStrip({ object, view }: { object: SphereObject | null; view: SphereView | null }) {
   const nav = useNavigate();
+  const [sp] = useSearchParams();
+  /** 作用域随链接下传：球上选定的研究问题不该在点进对象详情后就丢掉。 */
+  const rq = sp.get('rq');
+  const objTo = (id: string, kind: string) =>
+    `/object/${id}?kind=${encodeURIComponent(kind)}${rq ? `&rq=${encodeURIComponent(rq)}` : ''}`;
   const detail = useRemote<Record<string, unknown> | null>(() => {
     if (!object) return Promise.resolve(null);
     if (object.kind === 'FACT_CANDIDATE') return api.fact(object.refId) as unknown as Promise<Record<string, unknown>>;
@@ -84,7 +89,7 @@ function ChainStrip({ object, view }: { object: SphereObject | null; view: Spher
 
   const data = detail.data;
   const steps: Array<{ key: string; label: string; sub: string; to?: string; disabled?: boolean }> = [
-    { key: 'self', label: object.label ?? '（名称未记录）', sub: `${object.kind} · ${object.status ?? '状态未标注'}`, to: `/object/${object.refId}?kind=${object.kind}` },
+    { key: 'self', label: object.label ?? '（名称未记录）', sub: `${object.kind} · ${object.status ?? '状态未标注'}`, to: objTo(object.refId, object.kind) },
   ];
 
   if (!data) {
@@ -96,7 +101,7 @@ function ChainStrip({ object, view }: { object: SphereObject | null; view: Spher
     steps.push({ key: 'evidence', label: '证据 Evidence', sub: `支持 ${support.length} · 反证 ${oppose.length} · 原始记载 ${fact.raw_source_count} / 独立簇 ${fact.independent_cluster_count}` });
     const first = support[0] ?? oppose[0];
     if (first?.evidence_id) {
-      steps.push({ key: 'origin', label: '出处', sub: first.locator_label || '定位未记录', to: `/object/${first.evidence_id}?kind=EVIDENCE` });
+      steps.push({ key: 'origin', label: '出处', sub: first.locator_label || '定位未记录', to: objTo(first.evidence_id, 'EVIDENCE') });
     } else {
       steps.push({ key: 'origin', label: '出处', sub: first?.locator_label || '无 Evidence 行', disabled: !first?.evidence_id });
     }
@@ -107,7 +112,7 @@ function ChainStrip({ object, view }: { object: SphereObject | null; view: Spher
       key: 'origin',
       label: ev.origin.kind === 'CLAIM' ? '主张 CLAIM' : ev.origin.kind === 'OBSERVATION' ? '观测 OBSERVATION' : '来源',
       sub: ev.origin.unresolved_reason ?? ev.origin.source_location_id ?? ev.origin.kind ?? '未记录',
-      to: ev.next_hops.claim ? `/object/${ev.evidence.claim_id}?kind=CLAIM` : undefined,
+      to: ev.next_hops.claim && ev.evidence.claim_id ? objTo(ev.evidence.claim_id, 'CLAIM') : undefined,
     });
     steps.push({ key: 'locus', label: 'SourceLocation', sub: ev.source?.locator_label ?? '定位未记录', to: ev.origin.source_location_id ? `/reader/${ev.source?.version_id ?? ''}?loc=${ev.origin.source_location_id}` : undefined, disabled: !ev.origin.source_location_id });
     steps.push({ key: 'reader', label: '影印原文', sub: ev.source?.version_id ? `版本 ${ev.source.version_id.slice(0, 8)}` : '版本未记录', to: ev.next_hops.reader ?? undefined, disabled: !ev.next_hops.reader });
@@ -152,15 +157,32 @@ function ChainStrip({ object, view }: { object: SphereObject | null; view: Spher
 }
 
 export function SphereHome() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [hops, setHops] = useState<1 | 2>(1);
-  const [focusId, setFocusId] = useState<string | null>(null);
+  // 焦点的初值来自 URL（?focus=<refId>），这样「从对象详情回到球体并定位此节点」
+  // 才真的定位得到 —— 此前那个链接只跳 `/`，标签承诺的两件事一件都没做。
+  const focusParam = searchParams.get('focus');
+  const [focusId, setFocusId] = useState<string | null>(focusParam);
   const [playing, setPlaying] = useState(false);
   const [year, setYear] = useState<number | null>(null);
   const track = useRef<HTMLDivElement | null>(null);
   const raf = useRef(0);
 
   const questions = useRemote(() => api.researchQuestions(), [], (d) => !d.questions.length);
-  const rqId = questions.data?.questions[0]?.id ?? null;
+  const rows = questions.data?.questions ?? [];
+  // 作用域身份放进 URL（?rq=<id>），这样"当前看的是哪个问题"在界面上可查、可分享，
+  // 且从球跳到别的屏再回来还是同一个问题。
+  // 原先是静默取 questions[0]：库里多于一条时，用户看到的是"某一条"，
+  // 而没有任何地方告诉他是一条、也不能改 —— 这正是 Owner 点名的作用域导航缺陷。
+  const requested = searchParams.get('rq');
+  const requestedKnown = Boolean(requested) && rows.some((row) => row.id === requested);
+  const rqId = requestedKnown ? requested : rows.length === 1 ? rows[0].id : null;
+  const needsChoice = questions.state === 'ok' && !rqId && rows.length > 1;
+  const selectQuestion = (id: string | null) => {
+    const next = new URLSearchParams(searchParams);
+    if (id) next.set('rq', id); else next.delete('rq');
+    setSearchParams(next, { replace: false });
+  };
 
   const graph = useRemote(
     () => (rqId ? api.graph({ research_question_id: rqId, hops }) : Promise.reject(new Error('NO_RESEARCH_QUESTION'))),
@@ -240,10 +262,52 @@ export function SphereHome() {
     );
   }
 
+  // 库里多于一条且地址栏没指定：让用户选，不替他挑第一条。
+  if (needsChoice) {
+    return (
+      <div className="p-3">
+        <Panel title={`选择作用域：库里 ${rows.length} 条研究问题`}
+               meta={<span className="readout text-[10px] text-t4">GET /api/research/questions</span>}>
+          <p className="mb-2 max-w-[620px] text-[11.5px] leading-relaxed text-t3">
+            球体按研究问题取作用域。有多条时不会静默画其中一条 —— 否则你看到的是什么范围，
+            界面上没有任何地方能查。选定后会写进地址栏（<span className="readout">?rq=&#123;id&#125;</span>），
+            离开再回来还是这一条。
+          </p>
+          <ul className="flex flex-col gap-1">
+            {rows.map((row) => (
+              <li key={row.id}>
+                <button type="button" onClick={() => selectQuestion(row.id)}
+                        className="flex w-full items-baseline gap-2 border border-line bg-sunken px-2.5 py-1.5 text-left hover:border-accentline">
+                  <span className="readout text-[10px] text-t4">{row.id.slice(0, 10)}…</span>
+                  <span className="min-w-0 flex-1 truncate text-[12px] text-t1">{row.question}</span>
+                  <span className="readout text-[10.5px] text-t3">{row.status}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full flex-col overflow-hidden bg-canvas text-t1">
       <header className="flex h-9 shrink-0 items-center gap-3 border-b border-line bg-void/90 px-3 text-[11.5px]">
         <span className="readout tracking-[0.2em] text-accentline">HISTORA · FIELD</span>
+        {/* 当前作用域必须可见且可改：这是"作用域导航保留所选研究问题"的落点 */}
+        <select
+          value={rqId ?? ''}
+          onChange={(e) => selectQuestion(e.target.value || null)}
+          title="当前作用域（研究问题）。改动会写进地址栏 ?rq=，跳去别的屏再回来仍是这一条。"
+          className="readout max-w-[280px] border border-line bg-panel px-1.5 py-0.5 text-[10.5px] text-t2"
+        >
+          <option value="">作用域：未选择</option>
+          {rows.map((row) => (
+            <option key={row.id} value={row.id}>
+              {row.question.length > 34 ? `${row.question.slice(0, 34)}…` : row.question}
+            </option>
+          ))}
+        </select>
         <span className="truncate text-t3">
           节点 = 后端图投影里的真实行（ref_id 可解析）；连线 = 记录在案的关系；角度/大小/动画 = 视图布局，非记录关系
         </span>
@@ -252,6 +316,18 @@ export function SphereHome() {
           {view ? `${view.objects.length}/${view.populationNodes} 节点 · ${view.relations.length}/${view.populationEdges} 边` : '未加载'}
         </span>
       </header>
+      {/* URL 要求定位某个节点、而投影里没有它：如实说，不静默当成"没选中"。
+          否则用户从对象详情点回来，看到的是整个球，却以为自己看的是那一个。 */}
+      {focusParam && view && !focus ? (
+        <div className="shrink-0 border-b border-line bg-sunken px-3 py-1.5 text-[11px] leading-relaxed text-t2">
+          地址栏要求定位 <span className="readout text-chipdisputed">{focusParam.slice(0, 48)}</span>，
+          但它不在当前作用域的投影里
+          <span className="text-t4">
+            （{view.objects.length} 个对象{view.truncated ? `，视图上限 ${SPHERE_CAP}` : ''}）。
+            可能原因：它不属于这个研究问题、超出 {hops} 跳范围，或后端没有这一行。
+          </span>
+        </div>
+      ) : null}
 
       <div className="relative min-h-0 flex-1">
         {graph.state === 'loading' || questions.state === 'loading' ? (

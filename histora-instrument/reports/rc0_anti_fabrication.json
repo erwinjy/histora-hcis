@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-10-11T10:32:15+00:00",
+ "measured_at": "2026-10-21T16:37:13+00:00",
  "status": "PASS",
  "steps": [
   {
@@ -8,7 +8,7 @@
    "detail": {
     "fail": 0,
     "warn": 1,
-    "scanned": 16,
+    "scanned": 21,
     "verified_endpoint_labels": 17
    }
   },

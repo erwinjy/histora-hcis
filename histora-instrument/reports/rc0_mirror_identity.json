@@ -1,7 +1,7 @@
 {
  "checked_at": "2026-10-11T11:30:07+00:00",
  "src": "D:\\Project\\历史知识库",
- "dst": "D:\\GIT\\历史知识库",
+ "dst": "D:\\Project\\历史知识库",
  "excluded_dir_names": [
   ".git",
   ".pytest_cache",

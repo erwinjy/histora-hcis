@@ -144,7 +144,7 @@ Inspector 的"有出处"是假的。修法：`hcis/api/views.py` 增加
   12 FIXED / 10 PARTIALLY_FIXED / 19 NOT_IMPLEMENTED / 3 BLOCKED_CONTRACT / 1 BLOCKED_EXTERNAL。
   **没有删除任何一条 Gap**（修好的保留并写 `fixed_by`）。
 * Code Lock：`verify_code_lock.py` → `{"status":"PASS","errors":[]}`，15 个 Level-A 文件未改。
-* 桌面 exe：`D:\GIT\历史知识库\desktop\dist\HCIS\HCIS.exe`（onedir 259MB），
+* 桌面 exe：`D:\Project\历史知识库\desktop\dist\HCIS\HCIS.exe`（onedir 259MB），
   独立工作区 + 动态端口 + 同源托管 + 穿越拒读；浏览器验收 12/12（空库）与 15/15（真库同源）。
 * 整树复制：25,744 文件 / 3,163 目录 / 2,146,719,553 字节，逐文件 sha256 全量比对
   `COPY_IDENTICAL`（0 差异）。

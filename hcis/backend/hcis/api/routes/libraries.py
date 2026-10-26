@@ -139,7 +139,12 @@ def verify(library_id: str, session: Session = Depends(get_session)):
         # existence has to be asked before the answer can mean anything
         raise HTTPException(404, detail={"code": "LIBRARY_NOT_FOUND", "library_id": library_id})
     result = registry.verify(library_id)
+    # Flatten the three readings so a reader cannot accidentally use the registered
+    # status as a measurement.  ``verification`` stays for older callers.
     return {"status": result.get("status", "OK"), "library_id": library_id,
+            "registered_status": result.get("registered_status"),
+            "live_availability": result.get("live_availability"),
+            "content_availability": result.get("content_availability"),
             "verification": result}
 
 

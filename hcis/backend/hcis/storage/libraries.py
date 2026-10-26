@@ -25,6 +25,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from sqlalchemy import select
+
 LIBRARY_MARKER = ".histora-library.json"
 MARKER_SCHEMA_VERSION = "0001"
 ROLES = ("PRIMARY", "SOURCE", "DERIVED", "ARCHIVE")
@@ -429,46 +431,148 @@ class LibraryRegistry:
 
     # ------------------------------------------------------------ integrity
     def verify(self, library_id: str | None = None) -> dict[str, Any]:
-        """Marker vs registry, for one library or for all of them."""
+        """Three separate readings for every library, never collapsed into one word.
+
+        ``registered_status`` is what the row says (an operator's last record).
+        ``live_availability`` is measured now: root, marker identity, writability.
+        ``content_availability`` is measured now: do the recorded physical copies
+        actually exist under the current root?
+
+        The legacy top-level ``status``/``problems`` keep their old meanings for
+        callers and tests; a registered ONLINE is never re-labelled as proof that
+        the files are present.  No library file is ever written here.
+        """
         import json
 
         rows = ([self.get_row(library_id)] if library_id else list(self._rows()))
         problems: list[str] = []
+        checked: list[dict[str, Any]] = []
+        verified: list[dict[str, Any]] = []
         for row in rows:
             if row is None:
                 continue
             lib = self._to_lib(row)
             root = _to_path(lib.root_path)
             marker = root / LIBRARY_MARKER
+            checked.append(lib.as_dict())
+            live = {
+                "state": "UNVERIFIED", "reason": "", "root": str(root),
+                "root_exists": root.exists(), "is_dir": root.is_dir(),
+                "marker_present": marker.is_file(),
+                "marker_library_id": None, "marker_library_type": None,
+                "identity_match": None, "writable": None, "read_only": None,
+            }
+            marker_payload: dict[str, Any] | None = None
             if lib.status in ("OFFLINE", "UNAVAILABLE"):
-                continue                              # offline is a state, not a finding
-            if not root.is_dir():
+                live["state"] = "REGISTERED_OFFLINE"
+                live["reason"] = f"registered status is {lib.status}"
+            elif not root.is_dir():
                 problems.append(f"{lib.library_id}: root missing ({root})")
-                continue
-            if not marker.is_file():
+                live["state"] = "ROOT_MISSING"
+                live["reason"] = "the registered root is not a directory"
+            elif not marker.is_file():
                 problems.append(f"{lib.library_id}: {LIBRARY_MARKER} missing at {root}")
-                continue
-            try:
-                payload = json.loads(marker.read_text(encoding="utf-8"))
-            except Exception as exc:
-                problems.append(f"{lib.library_id}: marker unreadable ({exc})")
-                continue
-            if payload.get("library_id") != lib.library_id:
-                problems.append(f"{lib.library_id}: marker library_id mismatch "
-                                f"(marker={payload.get('library_id')})")
-            if payload.get("library_type") != lib.library_type:
-                problems.append(f"{lib.library_id}: marker library_type mismatch "
-                                f"(marker={payload.get('library_type')} vs "
-                                f"registry={lib.library_type})")
+                live["state"] = "MARKER_MISSING"
+                live["reason"] = f"{LIBRARY_MARKER} is not present at the root"
+            else:
+                try:
+                    marker_payload = json.loads(marker.read_text(encoding="utf-8"))
+                except Exception as exc:  # noqa: BLE001 - a broken marker is a reading
+                    problems.append(f"{lib.library_id}: marker unreadable ({exc})")
+                    live["state"] = "MARKER_UNREADABLE"
+                    live["reason"] = f"marker cannot be parsed: {exc}"
+                if marker_payload is not None:
+                    live["marker_library_id"] = marker_payload.get("library_id")
+                    live["marker_library_type"] = marker_payload.get("library_type")
+                    identity_ok = (marker_payload.get("library_id") == lib.library_id
+                                   and marker_payload.get("library_type") == lib.library_type)
+                    live["identity_match"] = identity_ok
+                    if marker_payload.get("library_id") != lib.library_id:
+                        problems.append(f"{lib.library_id}: marker library_id mismatch "
+                                        f"(marker={marker_payload.get('library_id')})")
+                    if marker_payload.get("library_type") != lib.library_type:
+                        problems.append(f"{lib.library_id}: marker library_type mismatch "
+                                        f"(marker={marker_payload.get('library_type')} vs "
+                                        f"registry={lib.library_type})")
+                    writable = bool(os.stat(root).st_mode & 0o200)
+                    live["writable"] = writable and not lib.read_only
+                    live["read_only"] = lib.read_only or not writable
+                    if not identity_ok:
+                        live["state"] = "IDENTITY_MISMATCH"
+                        live["reason"] = "marker identity differs from the registry row"
+                    elif lib.read_only or not writable:
+                        live["state"] = "ROOT_READ_ONLY"
+                        live["reason"] = ("registered read_only" if lib.read_only
+                                          else "root is not writable on disk")
+                    else:
+                        live["state"] = "ACCESSIBLE"
             row.last_verified_at = _now()
+
+            content = self._measure_content(lib.library_id, root, live)
+            verified.append({"library_id": lib.library_id,
+                             "registered_status": lib.status,
+                             "live_availability": live,
+                             "content_availability": content})
         self.db.commit()
-        if problems:
-            return {"status": "IDENTITY_MISMATCH", "problems": problems,
-                    "checked": [self._to_lib(r).as_dict() for r in rows if r]}
+
         single = self._to_lib(rows[0]) if len(rows) == 1 and rows[0] else None
-        status = single.status if single else "OK"
-        return {"status": "OK" if status in WRITABLE_STATUSES else status,
-                "problems": [], "checked": [self._to_lib(r).as_dict() for r in rows if r]}
+        if problems:
+            status = (verified[0]["live_availability"]["state"]
+                      if len(verified) == 1 else "IDENTITY_MISMATCH")
+        elif single is not None:
+            status = single.status if single.status not in WRITABLE_STATUSES else "OK"
+            if status == "OK":
+                live_state = verified[0]["live_availability"]["state"] if verified else "UNVERIFIED"
+                status = {"ACCESSIBLE": "OK", "ROOT_READ_ONLY": "READ_ONLY",
+                          "REGISTERED_OFFLINE": single.status}.get(live_state, live_state)
+        else:
+            status = "OK"
+        out: dict[str, Any] = {"status": status, "problems": problems, "checked": checked,
+                               "verified_libraries": verified}
+        if len(verified) == 1:
+            out.update({"registered_status": verified[0]["registered_status"],
+                        "live_availability": verified[0]["live_availability"],
+                        "content_availability": verified[0]["content_availability"]})
+        return out
+
+    def _measure_content(self, library_id: str, root: Path,
+                         live: dict[str, Any]) -> dict[str, Any]:
+        """Filesystem truth for this library's recorded copies; existence only.
+
+        A missing copy is not data loss while another copy is reachable — the
+        caller compares libraries.  Hashing every copy belongs to fixity, not to
+        a registry status sweep, so it is deliberately not done here.
+        """
+        from hcis.domain.models_ext import ContentBlobLocation
+
+        rows = self.db.scalars(
+            select(ContentBlobLocation).where(ContentBlobLocation.library_id == library_id)
+        ).all()
+        base = {"locations": len(rows), "present": 0, "missing": 0,
+                "unchecked": 0, "missing_locations": []}
+        if not live.get("is_dir"):
+            base.update({"state": "UNVERIFIED",
+                         "reason": "the root is not a directory; copies cannot be measured",
+                         "unchecked": len(rows)})
+            return base
+        for row in rows:
+            path = root / str(row.relative_path)
+            if path.is_file():
+                base["present"] += 1
+            else:
+                base["missing"] += 1
+                base["missing_locations"].append({
+                    "location_id": row.location_id, "blob_id": row.blob_id,
+                    "relative_path": row.relative_path, "reason": "FILE_MISSING"})
+        if not rows:
+            base["state"] = "NO_LOCATIONS"
+        elif base["missing"] == 0:
+            base["state"] = "ALL_PRESENT"
+        elif base["present"] == 0:
+            base["state"] = "NONE_PRESENT"
+        else:
+            base["state"] = "PARTIAL"
+        return base
 
     def snapshot(self, project_id: str | None = None) -> dict[str, Any]:
         """Everything the settings screen and the audit need, in one payload."""

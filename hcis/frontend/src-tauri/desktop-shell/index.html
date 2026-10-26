@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Histora — 启动中</title>
+    <style>
+      /* 这是启动状态页，不是产品界面：产品 UI 由本地后端提供，页面只在本机后端还没
+         起来（或起不来）的时候存在。配色跟 dist 里的应用壳一致，避免"两个产品"的错觉。 */
+      :root { color-scheme: dark; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        background: #0b0d10; color: #e7e3d8;
+        font: 14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+        display: flex; align-items: center; justify-content: center;
+      }
+      main { max-width: 720px; padding: 32px 28px; }
+      h1 { font-size: 17px; font-weight: 600; margin: 0 0 10px; letter-spacing: .04em; }
+      .rule { width: 46px; height: 2px; background: #b98c4a; margin: 0 0 18px; }
+      p { margin: 0 0 12px; color: #a9a498; }
+      .spin {
+        display: inline-block; width: 12px; height: 12px; margin-right: 8px;
+        border: 2px solid #3a3f46; border-top-color: #b98c4a; border-radius: 50%;
+        animation: r 1s linear infinite; vertical-align: -1px;
+      }
+      @keyframes r { to { transform: rotate(360deg); } }
+      .fail .spin { display: none; }
+      .fail h1 { color: #e06c5a; }
+      pre {
+        display: none; margin: 14px 0 0; padding: 12px 14px; max-height: 220px; overflow: auto;
+        background: #12151a; border: 1px solid #262b33; border-radius: 6px;
+        color: #c9c2b4; font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap;
+      }
+      .fail pre { display: block; }
+      /* 恢复屏（RC1-D13-29）：不是错误面 —— 错误面没有可点的动作，这一屏必须给三个。
+         文案全部由本地服务交过来，页面不写任何"史鉴检测到…"之类的自家措辞。 */
+      .recover h1 { color: #d8b26a; }
+      .recover .spin { display: none; }
+      .recover .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 14px; }
+      .recover button {
+        font: inherit; padding: 9px 16px; border-radius: 6px; cursor: pointer;
+        background: #1a1f26; color: #e7e3d8; border: 1px solid #3a4048;
+      }
+      .recover button:hover { border-color: #b98c4a; }
+      /* 主按钮按动作名认：恢复屏那一个是 authorize，首配屏那一个是 create。
+         两个都是"人才点得动的那一下"，样式一致是为了让人一眼认出同一个语义。 */
+      .recover button[data-action="authorize"], .recover button[data-action="create"] {
+        background: #b98c4a; color: #10131a; border-color: #b98c4a;
+      }
+      .recover button[disabled] { opacity: .55; cursor: default; }
+      .recover .code { color: #6f6a60; font: 12px/1.5 ui-monospace, Consolas, monospace; }
+      /* 首配屏（D1-3 P3）：同一套配色与字重，只多"要填的位置"这一类控件。
+         屏面上的**决定性文字**（标题、说明、三个动作词、每一项的标签、许可那一句）都由本地服务
+         交出（见 renderFirstRun）；页面自己只写"选择器此刻在等什么"这一类瞬时状态句
+         （正在等你选 / 已取消这次选择 / 位置没有变），它们不替用户决定任何事。 */
+      .firstrun .fr-row { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 10px; }
+      .firstrun .fr-label { flex: 0 0 200px; color: #a9a498; }
+      .firstrun .fr-body { flex: 1 1 auto; min-width: 0; }
+      .firstrun .fr-path {
+        font: 12px/1.5 ui-monospace, Consolas, monospace; color: #c9c2b4;
+        word-break: break-all; min-height: 20px;
+      }
+      .firstrun .fr-path.empty { color: #6f6a60; }
+      .firstrun .fr-pick { margin-top: 4px; padding: 6px 12px; font-size: 13px; }
+      .firstrun .fr-lib { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
+      .firstrun .fr-lib .fr-path { flex: 1 1 auto; }
+      .firstrun .fr-remove { padding: 4px 10px; font-size: 12px; }
+      .firstrun .fr-facts {
+        margin: 6px 0 14px; padding: 10px 12px; background: #12151a;
+        border: 1px solid #262b33; border-radius: 6px;
+        font: 12px/1.6 ui-monospace, Consolas, monospace; color: #9c9587;
+      }
+      .firstrun .fr-facts div { display: flex; gap: 10px; }
+      .firstrun .fr-facts span:first-child { flex: 0 0 260px; color: #6f6a60; }
+      .firstrun .fr-consent { color: #d8b26a; }
+    </style>
+  </head>
+  <body>
+    <main id="boot">
+      <h1><span class="spin"></span><span id="title">正在启动本机历史知识库服务…</span></h1>
+      <div class="rule"></div>
+      <p id="hint">后端就绪后这个页面会直接换成 Histora 界面；数据只读写本机工作区。</p>
+      <p id="advice" style="display:none"></p>
+      <div id="fr-body" style="display:none"></div>
+      <div id="wal-actions" class="actions" style="display:none"></div>
+      <div id="fr-actions" class="actions" style="display:none"></div>
+      <p id="fr-note" class="code" style="display:none"></p>
+      <pre id="reason"></pre>
+    </main>
+    <script>
+      // 外壳在后端起不来 / 归属对不上 / 工作区不可用时调用它。
+      // message = 给人看的中文一句话，detail = 机器码 + 产品真实吐出的技术详情。
+      // 这里不做任何"看起来正常"的粉饰：查不到后端就明说查不到，绝不留空壳冒充可用。
+      window.renderBootFailure = function (message, detail) {
+        var root = document.getElementById("boot");
+        if (!root) return;
+        clearWalRecovery();
+        clearFirstRun();
+        root.classList.add("fail");
+        document.getElementById("title").textContent = String(message || "本地服务未能启动");
+        var advice = document.getElementById("advice");
+        advice.style.display = "block";
+        advice.textContent = "窗口不会退回浏览器，也不会用空壳冒充可用状态；"
+          + "数据没有被改动，也不会自动另建或改指工作区。请把下面的原因反馈给开发者。";
+        document.getElementById("hint").textContent =
+          "技术详情（含稳定错误码）如下，截图这一屏即可定位。";
+        document.getElementById("reason").textContent = String(detail || "(未提供详情)");
+      };
+
+      function clearWalRecovery() {
+        var box = document.getElementById("wal-actions");
+        if (box) { box.textContent = ""; box.style.display = "none"; }
+        window.__walRecovery = null;
+      }
+
+      function clearFirstRun() {
+        var box = document.getElementById("fr-actions");
+        if (box) { box.textContent = ""; box.style.display = "none"; }
+        var body = document.getElementById("fr-body");
+        if (body) { body.textContent = ""; body.style.display = "none"; }
+        var note = document.getElementById("fr-note");
+        if (note) { note.style.display = "none"; note.textContent = ""; }
+        window.__firstRun = null;
+      }
+      // 恢复屏：title / explanation / actions 三段中文与那个命令行开关都由本地服务给出，
+      // 页面只负责原样摆出来，并把人点的那一个动作交回外壳。
+      // 这里的关键约束是"一个都不自己编"：少任何一段文案就不渲染这一屏（宁可只显示错误），
+      // 因为一屏混了自家措辞的"恢复"按钮就是替用户做了决定。
+      window.renderWalRecovery = function (title, explanation, actions, detail, code) {
+        var root = document.getElementById("boot");
+        var box = document.getElementById("wal-actions");
+        if (!root || !box) return;
+        var given = (actions || []).map(function (a) { return String(a == null ? "" : a).trim(); });
+        var text = [title, explanation, given.join("｜"), code];
+        var blank = given.some(function (a) { return a === ""; });
+        // 按钮的语义是**按位置**绑的（第一个=授权、第三个=取消），所以文案必须逐字对上
+        // Owner 钉住的那三条；对不上就不渲染这一屏。外壳（Rust）也钉同一条，两处各锁一次：
+        // 少任何一条"取消"都绝不能被显示成"恢复数据库并继续"。
+        var PINNED_ACTIONS = ["恢复数据库并继续", "查看详情", "取消"];
+        var labels_match = given.length === PINNED_ACTIONS.length
+          && PINNED_ACTIONS.every(function (label, i) { return given[i] === label; });
+        if (!title || !explanation || !code || blank || given.length !== 3
+            || String(code).indexOf("WAL_RECOVERY_REQUIRED") < 0 || !labels_match) {
+          // 文案不齐、动作数不对、或码不是"待恢复"那一个：不猜、不自己补一个恢复按钮，
+          // 让外壳那侧的具名失败去说明这一屏为什么没给出来。
+          return;
+        }
+        var key = JSON.stringify(text);
+        if (window.__walRecovery && window.__walRecovery.key === key) return; // 外壳每 600ms 重投一次
+        window.__walRecovery = { key: key };
+        // 两个屏不会在同一轮里同时成立，但崩溃重启后是可以换屏的：换屏时把另一屏的
+        // 控件摘掉，否则人会在同一页上同时看到「创建工作空间」和「恢复数据库并继续」。
+        clearFirstRun();
+        root.classList.remove("fail");
+        root.classList.add("recover");
+        document.getElementById("title").textContent = String(title);
+        document.getElementById("hint").textContent = String(explanation);
+        var advice = document.getElementById("advice");
+        advice.style.display = "block";
+        advice.textContent = "在你点下面第一个按钮之前，数据库、它的 WAL 日志与配置都按原样保留；"
+          + "点「取消」同样不会改动任何东西，也不会新建一个空工作区顶替。";
+        document.getElementById("reason").style.display = "none";
+        document.getElementById("reason").textContent = String(detail || "(未提供详情)");
+        box.textContent = "";
+        box.style.display = "flex";
+        var order = ["authorize", "details", "cancel"];
+        for (var i = 0; i < 3; i++) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.id = "wal-" + order[i];
+          button.setAttribute("data-action", order[i]);
+          button.setAttribute("data-index", String(i));
+          button.textContent = given[i];
+          button.addEventListener("click", onWalAction);
+          box.appendChild(button);
+        }
+        var note = document.createElement("p");
+        note.className = "code";
+        note.id = "wal-code";
+        note.textContent = "[" + String(code) + "]";
+        box.parentNode.appendChild(note);
+      };
+
+      function onWalAction(event) {
+        var action = event.currentTarget.getAttribute("data-action");
+        if (action === "details") {
+          // 「查看详情」是本地展开，不是决定：不通知外壳，也不改数据库。
+          var reason = document.getElementById("reason");
+          reason.style.display = reason.style.display === "block" ? "none" : "block";
+          return;
+        }
+        var invoke = window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+        if (!invoke) {
+          window.renderBootFailure("恢复动作送不出：这个窗口没有 Tauri 调用通道",
+            "WAL_RECOVERY_OFFER_UNREADABLE｜点「" + event.currentTarget.textContent
+            + "」时 window.__TAURI__.core.invoke 不在场；恢复没有开始，数据未被改动。");
+          return;
+        }
+        invoke("wal_recovery_decision", { decision: action })
+          .then(function (seen) {
+            var box = document.getElementById("wal-actions");
+            var buttons = box ? box.querySelectorAll("button") : [];
+            for (var i = 0; i < buttons.length; i++) buttons[i].disabled = true;
+            var note = document.getElementById("wal-code");
+            if (note) note.textContent = note.textContent + "｜已记录=" + seen;
+          })
+          .catch(function (err) {
+            window.renderBootFailure("恢复动作送不出去，恢复没有开始",
+              "WAL_RECOVERY_OFFER_UNREADABLE｜命令调用失败：" + String(err));
+          });
+      }
+
+      // ------------------------------------------------------------------ 首配屏（D1-3 P3）
+      // 屏上的每一段中文、每一条路径尾段、每一个动作名都来自本地服务交出的那份扁平内容
+      // （`desktop/hcis_desktop.py::first_run_screen_payload`）。页面只做三件事：排版、
+      // 把系统对话框选回来的位置交给外壳、把人点的那一个动作交回外壳。
+      // 少任何一段必需文案就整屏不渲染 —— 一屏混了自家措辞的「创建工作空间」就是替用户做了决定。
+      // 命令行开关（firstrun_flag / root_flag / library_flag / report_flag）由外壳排除后才投进来：
+      // DOM 读不到它们，也就无法自己拼一轮创建。
+      window.renderFirstRun = function (content) {
+        var root = document.getElementById("boot");
+        var box = document.getElementById("fr-actions");
+        var body = document.getElementById("fr-body");
+        if (!root || !box || !body) return;
+        content = content || {};
+        var given = (content.firstrun_actions || []).map(function (a) { return String(a == null ? "" : a).trim(); });
+        var PINNED = ["创建工作空间", "查看详情", "取消"];
+        var labels_match = given.length === PINNED.length
+          && PINNED.every(function (label, i) { return given[i] === label; });
+        var need = ["firstrun_title", "firstrun_explanation", "firstrun_db_note",
+                    "firstrun_label_workspace", "firstrun_label_database", "firstrun_label_libraries",
+                    "firstrun_label_facts", "firstrun_hint_not_chosen", "firstrun_consent_note",
+                    "firstrun_pick_workspace", "firstrun_pick_primary", "firstrun_pick_additional",
+                    "firstrun_remove_library", "firstrun_label_state", "firstrun_label_default_root",
+                    "firstrun_label_target_exists", "firstrun_label_free_space",
+                    "firstrun_label_path_purity", "firstrun_state", "firstrun_default_root",
+                    "firstrun_database_path", "firstrun_code"];
+        var missing = need.filter(function (key) { return !String(content[key] == null ? "" : content[key]).trim(); });
+        if (!labels_match || missing.length || given.some(function (a) { return a === ""; })) {
+          // 不齐就不摆这一屏 —— 但**要说一句为什么**：以前这里直接 return，
+          // 人看到的是一片空白（外壳没换屏，页面也不解释），把"文案没交全"量成"什么都没发生"。
+          var why = [];
+          if (!labels_match) why.push("动作词与启动器交的三个不一致（拿到 " + given.length + " 个）");
+          if (missing.length) why.push("缺这些字段：" + missing.join("、"));
+          if (given.some(function (a) { return a === ""; })) why.push("有动作词是空白");
+          window.renderBootFailure("首配屏的文案没交全，这一屏不摆",
+            "WORKSPACE_FIRST_RUN_OFFER_INCOMPLETE｜" + why.join("｜")
+            + "｜没有创建工作区，没有建目录、建库或登记史料库。");
+          return;
+        }
+        var key = JSON.stringify(content);
+        var state = window.__firstRun;
+        if (state && state.key === key) return;   // 外壳每 600ms 重投一次，同一份内容不重建 DOM
+        // 重投时保住人已经挑好的位置：DOM 可以重建，位置不行（重建会把刚选的路径抹掉）。
+        window.__firstRun = {
+          key: key, fields: content, actions: given,
+          paths: state ? state.paths : { workspace: "", tail: "", database: "" },
+          libraries: state ? state.libraries : [],
+          edited: !!(state && state.edited)
+        };
+        root.classList.remove("fail");
+        root.classList.add("recover");
+        root.classList.add("firstrun");
+        clearWalRecovery();   // 与恢复屏互为换屏：另一屏的按钮不许同时留在页面上
+        document.getElementById("title").textContent = String(content.firstrun_title);
+        document.getElementById("hint").textContent = String(content.firstrun_explanation);
+        var advice = document.getElementById("advice");
+        advice.style.display = "block";
+        advice.className = "advice fr-consent";
+        advice.textContent = String(content.firstrun_consent_note);
+        var reason = document.getElementById("reason");
+        reason.style.display = "none";
+        reason.textContent = [String(content.firstrun_detail || "(未提供详情)"),
+                              "[" + String(content.firstrun_code) + "]",
+                              "firstrun_entries=" + String(content.firstrun_entries),
+                              "firstrun_entry_count=" + String(content.firstrun_entry_count),
+                              "firstrun_library_marker=" + String(content.firstrun_library_marker),
+                              "firstrun_volume_anchor=" + String(content.firstrun_volume_anchor),
+                              "firstrun_default_root=" + String(content.firstrun_default_root)].join("\n");
+        buildFirstRun();
+        box.textContent = "";
+        box.style.display = "flex";
+        var order = ["create", "details", "cancel"];
+        for (var i = 0; i < 3; i++) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.id = "fr-" + order[i];
+          button.setAttribute("data-action", order[i]);
+          button.setAttribute("data-index", String(i));
+          button.textContent = given[i];
+          button.addEventListener("click", onFirstRunAction);
+          box.appendChild(button);
+        }
+        setFirstRunCreateEnabled();
+      };
+
+      // 屏上的可填部分：工作空间 / 由它派生的数据库 / 史料库列表 / 只读量到的磁盘事实。
+      function buildFirstRun() {
+        var state = window.__firstRun;
+        var body = document.getElementById("fr-body");
+        if (!state || !body) return;
+        var f = state.fields;
+        body.textContent = "";
+        body.style.display = "block";
+        body.appendChild(firstRunRow(String(f.firstrun_label_workspace),
+                                     state.paths.workspace, "", "workspace"));
+        body.appendChild(firstRunRow(String(f.firstrun_label_database),
+                                     "", state.paths.database, null));
+        var libs = document.createElement("div");
+        libs.className = "fr-row";
+        var libLabel = document.createElement("div");
+        libLabel.className = "fr-label";
+        libLabel.textContent = String(f.firstrun_label_libraries);
+        var libBody = document.createElement("div");
+        libBody.className = "fr-body";
+        libBody.id = "fr-libraries";
+        libs.appendChild(libLabel);
+        libs.appendChild(libBody);
+        body.appendChild(libs);
+        renderFirstRunLibraries();
+        var facts = document.createElement("div");
+        facts.className = "fr-facts";
+        facts.id = "fr-facts";
+        // 磁盘事实那块：标题一句、五行读数，值全部由启动器在这一轮**只读**量出来。
+        var rows = [[String(f.firstrun_label_state), String(f.firstrun_state)],
+                    [String(f.firstrun_label_default_root), String(f.firstrun_default_root)],
+                    [String(f.firstrun_label_target_exists), String(f.firstrun_root_exists)],
+                    [String(f.firstrun_label_free_space), String(f.firstrun_free_bytes)],
+                    [String(f.firstrun_label_path_purity), String(f.firstrun_reparse)]];
+        var head = document.createElement("div");
+        head.id = "fr-facts-head";
+        var headName = document.createElement("span");
+        headName.textContent = String(f.firstrun_label_facts);
+        var headValue = document.createElement("span");
+        headValue.textContent = "";
+        head.appendChild(headName);
+        head.appendChild(headValue);
+        facts.appendChild(head);
+        for (var i = 0; i < rows.length; i++) {
+          var line = document.createElement("div");
+          var name = document.createElement("span");
+          name.textContent = rows[i][0];
+          var value = document.createElement("span");
+          value.textContent = rows[i][1];
+          line.appendChild(name);
+          line.appendChild(value);
+          facts.appendChild(line);
+        }
+        body.appendChild(facts);
+      }
+
+      function firstRunRow(label, picked, fixed, pickKind) {
+        var state = window.__firstRun;
+        var row = document.createElement("div");
+        row.className = "fr-row";
+        var name = document.createElement("div");
+        name.className = "fr-label";
+        name.textContent = label;
+        var value = document.createElement("div");
+        value.className = "fr-body";
+        var path = document.createElement("div");
+        path.className = "fr-path";
+        var shown = pickKind === "workspace" ? state.paths.workspace : fixed;
+        if (!shown) {
+          path.className = "fr-path empty";
+          path.textContent = String(state.fields.firstrun_hint_not_chosen);
+        } else {
+          path.textContent = shown;
+        }
+        path.id = "fr-path-" + (pickKind || "database");
+        value.appendChild(path);
+        if (pickKind) {
+          var pick = document.createElement("button");
+          pick.type = "button";
+          pick.className = "fr-pick";
+          pick.id = "fr-pick-" + pickKind;
+          pick.setAttribute("data-pick", pickKind);
+          pick.textContent = pickKind === "workspace"
+            ? String(state.fields.firstrun_pick_workspace)
+            : String(state.fields.firstrun_pick_primary);
+          pick.addEventListener("click", onFirstRunPick);
+          value.appendChild(pick);
+        }
+        row.appendChild(name);
+        row.appendChild(value);
+        return row;
+      }
+
+      function renderFirstRunLibraries() {
+        var state = window.__firstRun;
+        var host = document.getElementById("fr-libraries");
+        if (!state || !host) return;
+        host.textContent = "";
+        for (var i = 0; i < state.libraries.length; i++) {
+          (function (index) {
+            var line = document.createElement("div");
+            line.className = "fr-lib";
+            line.id = "fr-lib-" + index;
+            var path = document.createElement("div");
+            path.className = "fr-path";
+            var value = state.libraries[index];
+            if (value) { path.textContent = value; }
+            else {
+              path.className = "fr-path empty";
+              path.textContent = String(state.fields.firstrun_hint_not_chosen);
+            }
+            var remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "fr-remove";
+            remove.id = "fr-remove-" + index;
+            remove.setAttribute("data-remove", String(index));
+            remove.textContent = String(state.fields.firstrun_remove_library);
+            remove.addEventListener("click", onFirstRunRemove);
+            line.appendChild(path);
+            line.appendChild(remove);
+            host.appendChild(line);
+          })(i);
+        }
+        // 空列表那一个按钮说的是"选第一个史料库的位置"，有内容之后才说"添加史料库"：
+        // 两句中文都来自启动器，页面上没有第三份措辞。
+        var add = document.createElement("button");
+        var first = state.libraries.length === 0;
+        add.type = "button";
+        add.className = "fr-pick";
+        add.id = first ? "fr-pick-primary" : "fr-pick-additional";
+        add.setAttribute("data-pick", first ? "primary" : "additional");
+        add.textContent = String(first ? state.fields.firstrun_pick_primary
+                                       : state.fields.firstrun_pick_additional);
+        add.addEventListener("click", onFirstRunPick);
+        host.appendChild(add);
+        setFirstRunCreateEnabled();
+      }
+
+      function onFirstRunRemove(event) {
+        var state = window.__firstRun;
+        if (!state) return;
+        var index = Number(event.currentTarget.getAttribute("data-remove"));
+        // 只是把这一项从"这次要登记的清单"里拿掉：不删目录、不动里面已有的东西。
+        if (index >= 0 && index < state.libraries.length) {
+          state.libraries.splice(index, 1);
+          renderFirstRunLibraries();
+        }
+      }
+
+      function setFirstRunCreateEnabled() {
+        var state = window.__firstRun;
+        var button = document.getElementById("fr-create");
+        if (!state || !button) return;
+        var ready = !!state.paths.workspace && state.libraries.length > 0
+          && state.libraries.every(function (p) { return !!p; });
+        button.disabled = !ready;
+        if (!ready) setFirstRunNote(String(state.fields.firstrun_hint_not_chosen));
+      }
+
+      function setFirstRunPicks(enabled) {
+        var buttons = document.querySelectorAll("#fr-body button[data-pick]");
+        for (var i = 0; i < buttons.length; i++) buttons[i].disabled = !enabled;
+      }
+
+      function setFirstRunNote(text) {
+        var note = document.getElementById("fr-note");
+        if (!note) return;
+        note.style.display = "block";
+        note.textContent = String(text);
+      }
+
+      function rebuildFirstRun() {
+        buildFirstRun();
+        renderFirstRunLibraries();
+        setFirstRunCreateEnabled();
+      }
+
+      function onFirstRunAction(event) {
+        var action = event.currentTarget.getAttribute("data-action");
+        if (action === "details") {
+          // 本地展开，不是决定：不通知外壳，也不建任何东西。
+          var reason = document.getElementById("reason");
+          reason.style.display = reason.style.display === "block" ? "none" : "block";
+          return;
+        }
+        var state = window.__firstRun;
+        var invoke = window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+        if (!invoke || !state) {
+          window.renderBootFailure("首配动作送不出：这个窗口没有 Tauri 调用通道或屏面内容已不在",
+            "WORKSPACE_FIRST_RUN_SELECTION_REQUIRED｜没有把动作交给外壳，因此没有创建工作区，"
+            + "没有建目录、建库或登记史料库。");
+          return;
+        }
+        var payload = { decision: action };
+        if (action === "create") {
+          payload.workspaceRoot = state.paths.workspace;
+          payload.libraryRoots = state.libraries.slice();
+        }
+        invoke("first_run_decision", payload)
+          .then(function (seen) {
+            var box = document.getElementById("fr-actions");
+            var buttons = box ? box.querySelectorAll("button") : [];
+            for (var i = 0; i < buttons.length; i++) buttons[i].disabled = true;
+            setFirstRunPicks(false);
+            setFirstRunNote("已记录=" + String(seen)
+              + "｜只有「创建工作空间」被记录成创建，位置与史料库清单已交给本地服务核对；"
+              + "核对不过的那一条会原样显示在这里。");
+          })
+          .catch(function (err) {
+            window.renderBootFailure("首配动作送不出去，工作区没有创建",
+              "WORKSPACE_FIRST_RUN_SELECTION_REQUIRED｜命令调用失败：" + String(err));
+          });
+      }
+
+      // 「选择…」走的是真的 Windows 文件夹对话框（不是输入框，也不是浏览器目录选择）。
+      // 对话框期间三个选择按钮先禁用：否则第二个对话框会盖住第一个，而人无法判断哪个算数。
+      function onFirstRunPick(event) {
+        var kind = event.currentTarget.getAttribute("data-pick");
+        var invoke = window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+        var state = window.__firstRun;
+        if (!invoke || !state) {
+          setFirstRunNote("选择送不出去：这个窗口没有 Tauri 调用通道；位置没有变，也没建任何东西。");
+          return;
+        }
+        // 打开时的起始位置：挑过就用挑过的那一条；还没挑过就用启动器给的默认位置 ——
+        // 那正是"不点创建的话本来会放的地方"，人一眼能看到它，再决定要不要换。
+        // 起始位置优先用启动器**量出来最近一个存在的祖先**（volume_anchor）：默认位置本身
+        // 往往还不存在（拒那一轮是只读的），拿一个不存在的路径去 SetFolder 只会让对话框
+        // 停在虚拟位置上。"None" 是启动器明说的"没读到"，此时退回默认位置字符串。
+        var anchor = String(state.fields.firstrun_volume_anchor || "");
+        var fallback = (anchor && anchor !== "None") ? anchor
+          : String(state.fields.firstrun_default_root || "");
+        var initial = kind === "workspace"
+          ? (state.paths.workspace || fallback)
+          : (state.libraries.length ? state.libraries[state.libraries.length - 1]
+                                     : (state.paths.workspace || fallback));
+        setFirstRunPicks(false);
+        setFirstRunNote("正在等你在系统对话框里选位置…");
+        invoke("pick_folder", { kind: kind, initial: initial })
+          .then(function () { firstRunPoll(kind, 0); })
+          .catch(function (err) {
+            setFirstRunPicks(true);
+            setFirstRunNote("文件夹对话框开不起来：" + String(err) + "｜位置没有变，也没建任何东西。");
+          });
+      }
+
+      // 对话框的结果由外壳的一条独立线程写回，这里轮它。
+      // 为什么不是"一条命令等到人点完"：那条命令会停在对话框里，而对话框的模态循环
+      // 与页面互相等 —— 于是对话框不显示、promise 不返回、整轮被超时杀掉（本轮实测）。
+      var FIRST_RUN_POLL_LIMIT = 4000;   // 4000 × 300ms ≈ 20 分钟；给人思考的时间，但不永远转圈
+      function firstRunPoll(kind, attempts) {
+        var invoke = window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+        if (!invoke || !window.__firstRun) return;
+        if (attempts >= FIRST_RUN_POLL_LIMIT) {
+          setFirstRunPicks(true);
+          setFirstRunNote("对话框的结果没有交回来（已等满约 "
+            + Math.round(FIRST_RUN_POLL_LIMIT * 300 / 1000) + " 秒）；位置没有变，也没建任何东西。");
+          return;
+        }
+        setTimeout(function () {
+          invoke("pick_folder_poll").then(function (state) {
+            var name = String(state[0]);
+            if (name === "pending") { firstRunPoll(kind, attempts + 1); return; }
+            setFirstRunPicks(true);
+            if (name === "cancelled") {
+              setFirstRunNote("已取消这次选择：位置没有变，一个文件都没建。");
+              return;
+            }
+            if (name === "failed" || name === "idle") {
+              setFirstRunNote("文件夹对话框没有交出位置：" + String(state[1] || name)
+                + "｜位置没有变，也没建任何东西。");
+              return;
+            }
+            firstRunApplyPicked(kind, String(state[1]));
+          }).catch(function (err) {
+            setFirstRunPicks(true);
+            setFirstRunNote("读取对话框结果失败：" + String(err));
+          });
+        }, 300);
+      }
+
+      function firstRunApplyPicked(kind, picked) {
+        var state = window.__firstRun;
+        if (!state) return;
+        if (kind !== "workspace") {
+          state.libraries.push(picked);
+          setFirstRunNote("已加入一个史料库位置：本次共 " + state.libraries.length + " 个。");
+          rebuildFirstRun();
+          return;
+        }
+        var invoke = window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+        if (!invoke) {
+          state.paths.workspace = picked;
+          state.paths.database = "（外壳未能算出库路径：这个窗口没有 Tauri 调用通道）";
+          rebuildFirstRun();
+          return;
+        }
+        // 库落点由外壳按启动器给的两段算：DOM 不自己写 "database/hcis.db"（第二份拼写）。
+        invoke("first_run_paths", { root: picked }).then(function (parts) {
+          state.paths.workspace = String(parts[0]);
+          state.paths.tail = String(parts[1]);
+          state.paths.database = String(parts[2]);
+          state.挑过 = true;
+          setFirstRunNote("位置已填好，研究数据库会落在上面那一行；现在可以点「创建工作空间」了。");
+          rebuildFirstRun();
+        }).catch(function (err) {
+          // 选都选了，位置本身要留在屏上；失败的是"算出库路径"那一步，就把它如实说出来。
+          state.paths.workspace = picked;
+          state.paths.tail = "";
+          state.paths.database = "（外壳未能算出库路径：" + String(err) + "）";
+          state.挑过 = true;
+          rebuildFirstRun();
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
 import { EmptyState, GapNote, Panel, ProvenanceTag } from '@/components/histora/primitives';
+import { StorageWritePanel } from '@/flows/tools/StorageWritePanel';
+import { AcquisitionWritePanel } from '@/flows/tools/AcquisitionWritePanel';
+import { SourceImportPanel } from '@/flows/tools/SourceImportPanel';
 import { api, type JobRow } from '@/api/client';
 import { useRemote } from '@/api/live';
 import { cn } from '@/lib/utils';
@@ -187,6 +190,9 @@ export function AcquisitionPage() {
           <GapNote id="G-J1" className="mt-2" />
         </Panel>
       </div>
+
+      <SourceImportPanel />
+      <AcquisitionWritePanel />
     </div>
   );
 }
@@ -194,10 +200,16 @@ export function AcquisitionPage() {
 /* ------------------------------------------------------------ ResearchRun */
 
 export function RunsPage() {
+  const { runId } = useParams();
   const runs = useRemote(() => api.runs(), []);
   const runRows = rowsOf(runs.data, 'runs');
-  const [sel, setSel] = useState<string | null>(null);
-  const active = sel ?? runRows[0]?.id ?? null;
+  // 不再 `?? runRows[0]`：静默落到第一条会让"我点的是 A"与"界面显示的是 B"同时成立，
+  // 而 URL 里的 runId 又对不上 —— 这正是 Owner 点名的那条导航缺陷。
+  // 选择完全由 URL 驱动，所以这里不留一份本地 state（两份真相迟早不一致）。
+  const requested = runId ?? null;
+  const known = runRows.map((r) => String(r.id));
+  const active = requested && known.includes(requested) ? requested : null;
+  const requestedButAbsent = Boolean(requested) && !active;
   const detail = useRemote(
     () => (active ? api.run(String(active)) : Promise.reject(new Error('NO_RUN_SELECTED'))),
     [active ?? 'none'],
@@ -217,9 +229,16 @@ export function RunsPage() {
             </TableHeader>
             <TableBody>
               {runRows.map((r) => (
-                <TableRow key={String(r.id)}>
+                <TableRow key={String(r.id)}
+                          className={String(r.id) === active ? 'bg-overlay' : undefined}>
                   <TableCell className="readout text-[10.5px] text-t2">{String(r.id).slice(0, 10)}</TableCell>
-                  <TableCell className="readout text-[10px] text-t4" title={String(r.question_id ?? '')}>{text(String(r.question_id ?? '').slice(0, 8))}</TableCell>
+                  <TableCell className="readout text-[10px] text-t4" title={String(r.question_id ?? '')}>
+                    {/* 研究问题身份要跟着走：链接带上 runId，问题 id 单独可点回 /rq/:id */}
+                    {r.question_id
+                      ? <Link to={`/rq/${encodeURIComponent(String(r.question_id))}`}
+                              className="hover:text-accentline">{text(String(r.question_id).slice(0, 8))}</Link>
+                      : <span className="text-gap">未记录</span>}
+                  </TableCell>
                   <TableCell className="max-w-[220px] truncate text-[11.5px] text-t1">{text(r.query)}</TableCell>
                   <TableCell className="readout text-[10px] text-t3" title={String(r.evidence_set_hash ?? '')}>
                     {r.evidence_set_hash ? `${String(r.evidence_set_hash).slice(0, 12)}…` : '未记录'}
@@ -227,8 +246,8 @@ export function RunsPage() {
                   <TableCell className="readout text-[10.5px] text-t2">{text(r.routing_policy_version)}</TableCell>
                   <TableCell className="readout text-[10px] text-t3">{text(r.created_at)}</TableCell>
                   <TableCell>
-                    <button type="button" onClick={() => setSel(String(r.id))}
-                      className="readout border border-line-strong px-2 py-0.5 text-[10.5px] text-t2 hover:border-accentline hover:text-t1">清单 →</button>
+                    <Link to={`/runs/${encodeURIComponent(String(r.id))}`}
+                      className="readout border border-line-strong px-2 py-0.5 text-[10.5px] text-t2 hover:border-accentline hover:text-t1">清单 →</Link>
                   </TableCell>
                 </TableRow>
               ))}
@@ -236,6 +255,19 @@ export function RunsPage() {
           </Table>
         )}
       </Panel>
+
+      {requestedButAbsent ? (
+        <Panel title="找不到这条运行记录">
+          <p className="text-[11.5px] leading-relaxed text-t2">
+            请求的 run id <span className="readout text-chipoppose">{String(requested).slice(0, 40)}</span>
+            不在 <span className="readout">GET /api/research/runs</span> 返回的 {runRows.length} 条里。
+            界面不会改看别的一条冒充它 —— 那会让地址栏与内容不一致。
+          </p>
+          <p className="mt-1 text-[11px] text-t3">
+            可能原因：id 抄错、这条 run 属于另一个工作区、或它还没被写入。
+          </p>
+        </Panel>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-3">
         <Panel title="可复现清单" right={src('GET /api/research/runs/{id} → manifest')}>
@@ -249,7 +281,10 @@ export function RunsPage() {
                 </div>
               ))}
             </dl>
-          ) : detail.state === 'loading' ? <p className="text-[11.5px] text-t3">读取中…</p> : <EmptyState kind="NOT_QUERIED" />}
+          ) : detail.state === 'loading' ? <p className="text-[11.5px] text-t3">读取中…</p>
+            : requestedButAbsent ? null
+              : <p className="text-[11.5px] text-t3">从上面的列表里选一条运行记录，或直接访问
+                <span className="readout"> /runs/&#123;runId&#125;</span>。本页不替你挑第一条。</p>}
         </Panel>
         <Panel title="差异（diff）">
           <div className="flex flex-col gap-2 text-[11.5px] text-t3">
@@ -522,6 +557,8 @@ export function StoragePage() {
           只要两个来源读出不同值就直接判红，哪怕第三项还缺。
         </p>
       </Panel>
+
+      <StorageWritePanel />
 
       <Panel title={`Source Vault 版本与校验（${sourceRows.length} 个版本）`} right={src('GET /api/sources/{v}/fixity')}>
         <Err remote={sources} what="sources" />

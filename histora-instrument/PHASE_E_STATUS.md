@@ -12,7 +12,7 @@
 |---|---|
 | 源树 | `D:\Project\历史知识库` |
 | 审计树 | `D:\AUDIT_E2\历史知识库` |
-| 交付副本 | `D:\GIT\历史知识库` |
+| 交付副本 | `D:\Project\历史知识库` |
 | 核对方法 | `os.walk(followlinks=False)` + `os.lstat` + 逐文件 sha256 |
 | 文件 / 字节（排除 `hcis/.runtime`） | 25,771 / 1,980,328,667 两侧相同 |
 | 哈希核对 | 25,771 个文件全部比对 |
@@ -198,7 +198,7 @@ spec 断言 `收集 hcis 子模块 125 个，必需项全部在场`（缺项即 
 `/api/gates` 200、`/api/storage/identity` 200（3/3 MATCH）、工作区自建且 `root_agreement=MATCH`；
 OCR 缺依赖诚实报 `UNAVAILABLE`；字节出口拒绝穿越与越界；
 浏览器 smoke **12/12 PASS**，3 条参数化屏如实 `SKIPPED_NO_DATA`。
-实现树交付副本：`D:\GIT\历史知识库\desktop\dist\HCIS\HCIS.exe`。
+实现树交付副本：`D:\Project\历史知识库\desktop\dist\HCIS\HCIS.exe`。
 
 ### 16.1 副本同步与重打包（2026-10-10，含本节全部修正后的码）
 

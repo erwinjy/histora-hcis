@@ -1,22 +1,25 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "HCIS",
-  "version": "0.2.0",
+  "productName": "Histora",
+  "version": "0.3.0",
   "identifier": "local.hcis.app",
   "build": {
     "beforeDevCommand": "npm run dev",
-    "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "npm run build",
-    "frontendDist": "../dist"
+    "beforeBuildCommand": "",
+    "frontendDist": "desktop-shell"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
-        "title": "HCIS RC0 — 历史因果情报系统",
+        "title": "Histora — 历史因果情报系统",
+        "url": "index.html",
         "width": 1440,
         "height": 920,
         "minWidth": 1024,
-        "minHeight": 640
+        "minHeight": 640,
+        "resizable": true,
+        "center": true
       }
     ],
     "security": {
@@ -25,9 +28,15 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
-    "icon": ["icons/icon.ico"],
-    "resources": [],
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../../../desktop/dist-runtime/HCIS-Runtime/": "histora-runtime/"
+    },
     "externalBin": [],
     "windows": {
       "webviewInstallMode": {

@@ -1,12 +1,19 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from '@/components/ui/select';
 import { EmptyState, GapNote, Panel, ProvenanceTag, StatusChip } from '@/components/histora/primitives';
 import { api, type CoverageCell, type EntityRow, type TimelineItem } from '@/api/client';
 import { useRemote } from '@/api/live';
+import { auditOps } from '@/api/writeOps';
+import { WriteButton, WriteOutcome, useWrite } from '@/flows/shared/writeAction';
 import { cn } from '@/lib/utils';
 
 /* ==========================================================================
@@ -290,10 +297,13 @@ export function Coverage() {
                         </Link>
                       ))}
                       {ev.observations.slice(0, 4).map((o) => (
-                        <Link key={String(o.observation_id)} to={`/object/${o.observation_id}?kind=OBSERVATION`}
-                          className="readout border border-line bg-sunken px-1.5 py-0.5 text-[10px] text-t2 hover:border-accentline">
-                          obs {String(o.observation_id).slice(0, 8)}…
-                        </Link>
+                        /* 后端没有 GET /api/observations/{id}（只有 /api/datasets/observations/{id}/cell），
+                           所以这里不给可点的链接：点进去只会得到 NO_ENDPOINT_FOR_KIND。 */
+                        <span key={String(o.observation_id)}
+                          title="观测 OBSERVATION 没有详情端点（后端只有 /api/datasets/observations/{id}/cell），不可点进对象档案"
+                          className="readout cursor-not-allowed border border-line bg-sunken px-1.5 py-0.5 text-[10px] text-gap">
+                          obs {String(o.observation_id).slice(0, 8)}…（无详情端点）
+                        </span>
                       ))}
                     </div>
                     <div className="text-[11px] text-t3">
@@ -348,9 +358,85 @@ interface ConflictMember {
   };
 }
 
+/** 对一组冲突记一条人工裁决。
+ *
+ *  后端只把这条当**记录**：写 Adjudication + 一条审计事件，不改写任何 Claim / FactCandidate，
+ *  也不会把 Claim 提升成 Fact（服务端自己写着 never an in-place edit of source or derived truth）。
+ *  所以这一块旁边必须把这句话写给用户看，免得"裁决过了"被读成"事实成立了"。
+ *  四个动作是设计里已经达成共识的词表；后端不校验取值，界面就不替它自由发挥。
+ */
+const ADJUDICATION_DECISIONS = [
+  ['KEEP_DISPUTED', '保持争议'],
+  ['PREFER_MAJORITY_WITH_NOTE', '取多数并留注'],
+  ['NEED_MORE_SOURCES', '需要更多史料'],
+  ['TREAT_AS_OCR_ARTIFACT', '当作 OCR 伪影'],
+] as const;
+
+function AdjudicationForm({ conflictId, onRecorded }: {
+  conflictId: string;
+  onRecorded: () => void;
+}) {
+  const [decision, setDecision] = useState<string>(ADJUDICATION_DECISIONS[0][0]);
+  const [reason, setReason] = useState('');
+  const [refs, setRefs] = useState('');
+  const write = useWrite<Record<string, unknown>>();
+
+  return (
+    <div className="flex flex-col gap-2 border-t border-line/70 pt-2">
+      <h4 className="text-[12px] text-t1">记一条人工裁决</h4>
+      <div className="grid grid-cols-2 gap-2">
+        <label className="flex flex-col gap-1 text-[11.5px] text-t2">
+          <span className="text-t3">动作</span>
+          <Select value={decision} onValueChange={setDecision}>
+            <SelectTrigger className="readout h-8 text-[11.5px]"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {ADJUDICATION_DECISIONS.map(([value, label]) => (
+                <SelectItem key={value} value={value} className="readout text-[11.5px]">
+                  {value}（{label}）
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </label>
+        <label className="flex flex-col gap-1 text-[11.5px] text-t2">
+          <span className="text-t3">证据引用（逗号分隔，可空）</span>
+          <Input value={refs} onChange={(e) => setRefs(e.target.value)}
+                 className="readout text-[11.5px]" spellCheck={false}
+                 placeholder="例如 evidence:abc123,source_version:def456" />
+        </label>
+      </div>
+      <label className="flex flex-col gap-1 text-[11.5px] text-t2">
+        <span className="text-t3">理由（必填，后端缺它直接 422）</span>
+        <Textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2}
+                  className="text-[12px]" placeholder="为什么这么裁：依据哪一侧、缺什么、为什么现在裁" />
+      </label>
+      <WriteButton label="记录这条裁决" state={write.state}
+                   blockedReason={reason.trim() ? null : '理由还没填'}
+                   onSubmit={async () => {
+                     const done = await write.run(
+                       () => auditOps.recordAdjudication({
+                         object_type: 'conflict',
+                         object_ref: `conflict:${conflictId}`,
+                         action: decision,
+                         reason: reason.trim(),
+                       }),
+                       'POST /api/adjudications', 'auditOps.recordAdjudication');
+                     if (done) onRecorded();
+                   }} />
+      <WriteOutcome state={write.state} describe={(d) => JSON.stringify(d).slice(0, 200)} />
+      <p className="text-[10.5px] leading-relaxed text-t4">
+        裁决是「记录」，不是改写：后端只写 Adjudication 与一条审计事件，
+        不改 Claim、不改 FactCandidate、也不会把 Claim 提升为 Fact。
+        证据引用目前以后端原样保存为准（界面不替它校验是否存在）。
+      </p>
+    </div>
+  );
+}
+
 export function Conflicts() {
   const list = useRemote(() => api.conflicts(), [], (d) => !d.conflicts.length);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [adjudicated, setAdjudicated] = useState<string | null>(null);
   const detail = useRemote(
     () => (openId ? api.conflict(openId) : Promise.reject(new Error('NO_CONFLICT_SELECTED'))),
     [openId ?? 'none'],
@@ -360,7 +446,10 @@ export function Conflicts() {
     <div className="flex flex-col gap-3 p-3">
       <Panel title={`冲突组 · 并存不裁决（${list.data?.conflicts.length ?? '读取中'} 组）`}>
         <StateLine state={list.state} code={list.code} status={list.status} detail={list.detail} />
-        {!list.data?.conflicts.length && list.state === 'ok' ? <EmptyState kind="EMPTY_IN_DB" /> : (
+        {/* useRemote 的 isEmpty 谓词把 0 组标成 empty；只认 ok 会让空列表既不画行
+            也不画空态（实测屏上只剩 297 字符）。empty 与 ok 都要走到 EmptyState。 */}
+        {!list.data?.conflicts.length && (list.state === 'empty' || list.state === 'ok')
+          ? <EmptyState kind="EMPTY_IN_DB" /> : (
           <div className="flex flex-col gap-2.5">
             {(list.data?.conflicts ?? []).slice(0, 40).map((c) => {
               const row = c as Record<string, unknown>;
@@ -420,6 +509,13 @@ export function Conflicts() {
               <ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/conflicts/{id}' }} />
             </p>
             <GapNote id="G-EV1" />
+            {adjudicated ? (
+              <p className="text-[11px] leading-relaxed text-chipsupport">
+                已记录一条裁决（{adjudicated}）。它出现在审计页的裁决清单里；
+                冲突本身与 Claim 都不会因此改写。
+              </p>
+            ) : null}
+            <AdjudicationForm conflictId={openId} onRecorded={() => setAdjudicated(new Date().toISOString())} />
           </div>
         )}
       </Panel>

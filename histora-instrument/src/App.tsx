@@ -42,6 +42,10 @@ function App() {
             <Route path="/conflicts" element={<Conflicts />} />
             <Route path="/entities" element={<Entities />} />
             <Route path="/tools/:id" element={<ToolRoute />} />
+            {/* `/runs/:runId` 以前没有路由，链接会一路落到 `*`（球体）——
+                看上去像"点了没反应回到主页"。现在它有自己的落点，
+                并且 id 不存在时由 RunsPage 明确说找不到，不静默改看第一条。 */}
+            <Route path="/runs/:runId" element={<RunsPage />} />
             <Route path="*" element={<SphereHome />} />
           </Routes>
         </AppShell>

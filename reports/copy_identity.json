@@ -1,7 +1,7 @@
 {
  "measured_at": "2026-10-11T11:29:29+00:00",
  "src": "D:\\Project\\历史知识库",
- "dst": "D:\\GIT\\历史知识库",
+ "dst": "D:\\Project\\历史知识库",
  "method": "os.walk followlinks=False + os.lstat；reparse 单列不跟随",
  "derived_segments_skipped": [
   ".pytest_cache",

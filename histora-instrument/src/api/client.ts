@@ -9,6 +9,8 @@
  * 3. 错误必须带后端的 code 词表（detail.code），UI 按原词显示，不翻译。
  */
 
+import { fillPath, writeEndpoint, type WriteVerb } from "./writeEndpoints";
+
 /** 默认同源。这个包既被 vite dev 服务，也被后端 / 桌面 exe 直接托管。
  *  过去写死 `http://127.0.0.1:8765`，后果是：只要页面不是从后端 CORS 白名单里的
  *  端口打开（比如走 4180 同源代理，或 exe 换了端口），每一个请求都被浏览器拦掉，
@@ -37,18 +39,9 @@ const ORIGIN: string =
     ? window.location.origin
     : "http://127.0.0.1:8765";
 
-export async function getJson<T>(path: string, query?: Query): Promise<T> {
-  const url = new URL(BASE + path, ORIGIN);
-  for (const [k, v] of Object.entries(query ?? {})) {
-    if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, String(v));
-  }
-  let res: Response;
-  try {
-    res = await fetch(url.toString(), { headers: { accept: "application/json" } });
-  } catch (e) {
-    throw new ApiError(0, "BACKEND_UNREACHABLE", { url: url.toString() },
-      `后端不可达：${(e as Error).message}`);
-  }
+/** 把一次已完成的响应读成 JSON 或抛出具名 ApiError。读写共用同一套解析，
+ *  免得两条路径对"非 JSON""无 code 的 4xx"给出不一致的说法。 */
+async function readJsonResponse<T>(res: Response, path: string): Promise<T> {
   const text = await res.text();
   let data: unknown = null;
   try {
@@ -66,6 +59,84 @@ export async function getJson<T>(path: string, query?: Query): Promise<T> {
     throw new ApiError(res.status, `HTTP_${res.status}`, { detail }, path);
   }
   return data as T;
+}
+
+export async function getJson<T>(path: string, query?: Query): Promise<T> {
+  const url = new URL(BASE + path, ORIGIN);
+  for (const [k, v] of Object.entries(query ?? {})) {
+    if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, String(v));
+  }
+  let res: Response;
+  try {
+    res = await fetch(url.toString(), { headers: { accept: "application/json" } });
+  } catch (e) {
+    throw new ApiError(0, "BACKEND_UNREACHABLE", { url: url.toString() },
+      `后端不可达：${(e as Error).message}`);
+  }
+  return readJsonResponse<T>(res, path);
+}
+
+/* ------------------------------------------------- 写传输（D1-3 PHASE 2 新增） */
+
+/** 归属凭据的存放处：外壳在导航成功后写进 sessionStorage，**不经 HTTP 下发**，
+ *  所以同机其他进程读不到它。取不到就是取不到——不猜、不回落、不静默降级成只读。 */
+const OWNER_STORAGE_KEY = "histora.ownerNonce";
+export const OWNER_HEADER = "x-histora-owner";
+
+export function ownerCredential(): string | null {
+  try {
+    if (typeof sessionStorage === "undefined") return null;
+    const value = sessionStorage.getItem(OWNER_STORAGE_KEY);
+    return value && value.length > 0 ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 界面在动手之前先问一句"这次写入有没有可能成功"。
+ *  用来把不可用的动作**禁用并说明原因**，而不是留一个点了才报错的死按钮。 */
+export function writeAvailability(): { available: boolean; reason: string | null } {
+  if (typeof window === "undefined" || !ownerCredential()) {
+    return {
+      available: false,
+      reason: "本次会话没有归属凭据（x-histora-owner）。写入受本机访问控制保护，"
+        + "凭据只由桌面外壳注入；请从桌面应用重开本页面。",
+    };
+  }
+  return { available: true, reason: null };
+}
+
+/** 发一次真实的状态变更请求。路径与动词必须命中 `writeEndpoints.ts` 的派生表，
+ *  命中不了当场抛 —— 手抄路径正是设计文档 §8 点名的旧病，不许在这里复发。 */
+export async function sendJson<T>(
+  verb: WriteVerb,
+  pathTemplate: string,
+  options: { params?: Record<string, string | number>; body?: unknown; query?: Query } = {},
+): Promise<T> {
+  const endpoint = writeEndpoint(verb, pathTemplate);
+  const path = fillPath(endpoint, options.params ?? {});
+  const credential = ownerCredential();
+  if (!credential) {
+    throw new ApiError(0, "OWNER_CREDENTIAL_UNAVAILABLE", { verb, path: endpoint.path },
+      writeAvailability().reason ?? "缺少归属凭据");
+  }
+  const url = new URL(BASE + path, ORIGIN);
+  for (const [k, v] of Object.entries(options.query ?? {})) {
+    if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, String(v));
+  }
+  let res: Response;
+  try {
+    res = await fetch(url.toString(), {
+      method: verb,
+      headers: { accept: "application/json", "content-type": "application/json",
+        [OWNER_HEADER]: credential },
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    });
+  } catch (e) {
+    throw new ApiError(0, "BACKEND_UNREACHABLE", { url: url.toString(), verb },
+      `后端不可达：${(e as Error).message}`);
+  }
+  return readJsonResponse<T>(res, `${verb} ${path}`);
 }
 
 /* ------------------------------------------------------------------ 类型 */
@@ -183,7 +254,8 @@ export interface HypothesisRow {
   statement: string;
   status: string;
   evidence: HypothesisEvidence | null;
-  falsification_conditions: string[] | null;
+  /** 后端不校验这个字段的形状：早期客户端发的是字符串，会原样存回来。渲染前必须归一（见 RQWorkspace 的 conditionsOf）。 */
+  falsification_conditions: string[] | string | null;
 }
 
 export interface ResearchQuestionDetail {
@@ -627,6 +699,31 @@ export interface CoverageCellEvidence {
 
 /* ------------------------------------------------------------------ 客户端 */
 
+/** GET /api/libraries —— 键由 D1-3 PHASE 2 的实测形状派生
+ *  （`preflight/reports/d1_3/D1_3_READ_SHAPES.json`），不是照着希望写的。 */
+export interface LibraryRow {
+  library_id: string;
+  name: string;
+  root_path: string;
+  library_type: string;
+  status: string;
+  read_only: boolean;
+  priority: number;
+  created_at: string;
+  last_verified_at: string;
+  marker_schema_version: string;
+  availability_reason: string | null;
+}
+
+export interface LibraryList {
+  libraries: LibraryRow[];
+  count: number;
+  project_id: string | null;
+  bindings: Record<string, LibraryRow[]>;
+  allowed_roles: string[];
+  allowed_statuses: string[];
+}
+
 export const api = {
   storageStatus: () => getJson<StorageStatus>("/api/storage/status"),
   /** 三类门禁清单：runtime / research_corpus / delivery，见 gates.py 的口径 */
@@ -636,6 +733,21 @@ export const api = {
   systemModules: () => getJson<Record<string, unknown>>("/api/system/modules"),
   /** 真实构建版本：/health 是后端唯一直接吐 app/schema 的端点（无 /api 前缀） */
   versions: () => getJson<{ status: string; app_version: string; schema_version: string }>("/health"),
+
+  /** 资料库注册表。注意后端**没有** GET /api/acquisition/jobs（实测 404），
+   *  作业列表走 /api/jobs，单个采集作业才走 /api/acquisition/jobs/{id}。 */
+  libraries: () => getJson<LibraryList>("/api/libraries"),
+  libraryDetail: (id: string) =>
+    getJson<{ library: LibraryRow; verification: Record<string, unknown> }>(
+      `/api/libraries/${encodeURIComponent(id)}`),
+  workspaceBackups: () =>
+    getJson<{ backups: Record<string, unknown>[]; directory: string }>("/api/workspace/backups"),
+  /** 单个采集作业与它已记录的目的地。响应键尚未实测，因此不声明具体字段：
+   *  界面按"未记录"显示缺席的键，不猜形状。 */
+  acquisitionJob: (id: string) =>
+    getJson<Record<string, unknown>>(`/api/acquisition/jobs/${encodeURIComponent(id)}`),
+  acquisitionJobTarget: (id: string) =>
+    getJson<Record<string, unknown>>(`/api/acquisition/jobs/${encodeURIComponent(id)}/target`),
 
   researchQuestions: () => getJson<{ questions: ResearchQuestionRow[] }>("/api/research/questions"),
   researchQuestion: (id: string) =>

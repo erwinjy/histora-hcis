@@ -21,6 +21,159 @@ const LAYER_NOTE: Record<string, string> = {
   MODERN_LANGUAGE_EXPLANATION: '今译派生',
 };
 
+/* 纯文本源没有 TextLayer：以前 Reader 只能如实说「无可读层」，用户看不到刚导入的正文。
+   这里直接读 Vault 的同源 content 出口，按 BOM / UTF-8 / GB18030 的顺序安全解码；
+   解不出来就报错，不猜、不把另一份史料顶上来。客户端还会用 WebCrypto 复算 SHA256，
+   与版本记录不一致时当场判红 —— 显示的是不是这份字节，由摘要说话。 */
+const TEXT_EXTENSIONS = new Set(['txt', 'md', 'csv', 'tsv', 'log']);
+const MAX_RENDER_BYTES = 2_000_000;
+
+type SourceTextReading =
+  | { state: 'loading' }
+  | { state: 'error'; status: number | null; detail: string }
+  | { state: 'ok'; text: string; encoding: string; bytes: number; shaMatch: boolean | null;
+      truncated: boolean; lines: number };
+
+function looksLikeTextFile(filename: string): boolean {
+  const dot = filename.lastIndexOf('.');
+  return dot >= 0 && TEXT_EXTENSIONS.has(filename.slice(dot + 1).toLowerCase());
+}
+
+function decodeSourceBytes(buffer: ArrayBuffer): { text: string; encoding: string } {
+  const bytes = new Uint8Array(buffer);
+  const candidates: Array<{ encoding: string; skip: number }> = [];
+  if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+    candidates.push({ encoding: 'utf-8', skip: 3 });
+  } else if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+    candidates.push({ encoding: 'utf-16le', skip: 2 });
+  } else if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+    candidates.push({ encoding: 'utf-16be', skip: 2 });
+  }
+  candidates.push({ encoding: 'utf-8', skip: 0 });
+  candidates.push({ encoding: 'gb18030', skip: 0 });
+  let lastError = '';
+  for (const candidate of candidates) {
+    try {
+      const text = new TextDecoder(candidate.encoding, { fatal: true })
+        .decode(bytes.subarray(candidate.skip));
+      return { text: text.replace(/^\uFEFF/, ''), encoding: candidate.encoding };
+    } catch (error) {
+      lastError = error instanceof Error ? error.message : String(error);
+    }
+  }
+  throw new Error(`UNDECODABLE_TEXT：试过 UTF-8 / UTF-16 / GB18030 都不能安全解码（${lastError}）`);
+}
+
+function SourceText({ versionId, version }: {
+  versionId: string;
+  version: { filename: string; sha256: string };
+}) {
+  const [reading, setReading] = useState<SourceTextReading>({ state: 'loading' });
+  const url = `/api/sources/versions/${encodeURIComponent(versionId)}/content`;
+
+  useEffect(() => {
+    let alive = true;
+    setReading({ state: 'loading' });
+    (async () => {
+      try {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) {
+          let detail = `HTTP ${response.status}`;
+          try {
+            const body = await response.json() as { detail?: unknown };
+            detail = JSON.stringify(body.detail ?? body).slice(0, 300);
+          } catch { /* 非 JSON 错误体就保留 HTTP 状态 */ }
+          if (alive) setReading({ state: 'error', status: response.status, detail });
+          return;
+        }
+        const buffer = await response.arrayBuffer();
+        let shaMatch: boolean | null = null;
+        try {
+          const digest = await crypto.subtle.digest('SHA-256', buffer);
+          const hex = Array.from(new Uint8Array(digest))
+            .map((n) => n.toString(16).padStart(2, '0')).join('');
+          shaMatch = hex === version.sha256.toLowerCase();
+        } catch { shaMatch = null; }
+        let decoded: { text: string; encoding: string };
+        try {
+          decoded = decodeSourceBytes(buffer);
+        } catch (error) {
+          if (alive) {
+            setReading({ state: 'error', status: response.status,
+                         detail: error instanceof Error ? error.message : String(error) });
+          }
+          return;
+        }
+        const bytes = buffer.byteLength;
+        const truncated = bytes > MAX_RENDER_BYTES;
+        let text = decoded.text;
+        if (truncated) {
+          const sliced = new TextDecoder(decoded.encoding, { fatal: false })
+            .decode(new Uint8Array(buffer).subarray(0, MAX_RENDER_BYTES));
+          text = sliced.replace(/^\uFEFF/, '');
+        }
+        if (alive) {
+          setReading({ state: 'ok', text, encoding: decoded.encoding, bytes,
+                       shaMatch, truncated, lines: text.split(/\r\n|\r|\n/).length });
+        }
+      } catch (error) {
+        if (alive) setReading({ state: 'error', status: null,
+                                detail: error instanceof Error ? error.message : String(error) });
+      }
+    })();
+    return () => { alive = false; };
+  }, [url, version.sha256]);
+
+  if (reading.state === 'loading') {
+    return <p className="text-[11.5px] text-t3">正在从 Vault 读取源文件字节并按编码解码…</p>;
+  }
+  if (reading.state === 'error') {
+    return (
+      <div className="border border-line bg-sunken p-2.5 text-[11.5px] leading-relaxed">
+        <p className="text-chipoppose">
+          源文件正文不可读 <span className="readout">HTTP {reading.status ?? '网络失败'}</span>
+        </p>
+        <p className="readout mt-1 break-all text-[10.5px] text-t3">{reading.detail}</p>
+        <p className="mt-1 text-t3">没有伪造 OCR / 转录层，也没有用别的史料代替。</p>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-2" style={{ writingMode: 'horizontal-tb' }}>
+      <div className="flex flex-wrap items-center gap-2 border border-line bg-sunken px-2.5 py-1.5 text-[10.5px] text-t3">
+        <b className="text-t2">源文件正文（不是 OCR / 转录层）</b>
+        <span className="readout">编码 {reading.encoding}</span>
+        <span className="readout">{reading.bytes.toLocaleString()} 字节</span>
+        <span className="readout">{reading.lines.toLocaleString()} 行</span>
+        <span className="readout">sha256 {version.sha256.slice(0, 8)}…{version.sha256.slice(-4)}</span>
+        {reading.shaMatch === true
+          ? <span className="readout text-chipsupport">客户端复算一致</span>
+          : reading.shaMatch === false
+            ? <span className="readout text-chipoppose">客户端复算与版本记录不一致</span>
+            : <span className="readout text-t4">客户端复算不可用</span>}
+        <ProvenanceTag p={{ kind: 'endpoint', ref: 'GET /api/sources/versions/{id}/content' }} />
+      </div>
+      {reading.shaMatch === false ? (
+        <p className="text-[11.5px] text-chipoppose">
+          这份字节与 SourceVersion 记录的摘要不同，下面只作为“读到的内容”展示，不能当作该版本的正文。
+        </p>
+      ) : null}
+      {reading.truncated ? (
+        <p className="text-[11px] text-chipdisputed">
+          文件超过 {MAX_RENDER_BYTES.toLocaleString()} 字节，下面只显示前 {MAX_RENDER_BYTES.toLocaleString()} 字节（按字节截断，末尾可能不完整）；完整字节仍在 Vault。
+        </p>
+      ) : null}
+      <pre className="max-h-[62vh] overflow-auto whitespace-pre-wrap break-words border border-line bg-base p-3 text-[14px] leading-[1.8] text-t1">
+        {reading.text}
+      </pre>
+      <p className="text-[10.5px] leading-relaxed text-t4">
+        该 SourceVersion 没有任何 TextLayer；此屏直接显示 Vault 源字节的解码结果，
+        不生成分页、行框或 OCR 层，也不改写 Source / SourceVersion 身份。
+      </p>
+    </div>
+  );
+}
+
 export function Reader() {
   const { id = '' } = useParams();
   const [params, setParams] = useSearchParams();
@@ -38,7 +191,20 @@ export function Reader() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [layerTypes.join(','), id]);
 
-  const segments = useMemo(() => (data?.segments ?? []).filter((s) => s.content), [data]);
+  /* 「主层」这个下拉以前只改一行标签和一层卡片的高亮边框，读到的正文一个字都不变 ——
+     是个看着能用其实不接线的控件。现在它真的决定正文：segments[].layer_id →
+     layers[].id → layers[].type。layer_id 为空（或指向不在本响应里的层）的 segment
+     不属于任何层，既不能算进所选主层，也不能悄悄丢掉，所以单独成组并写明数量。 */
+  const layerTypeById = useMemo(
+    () => new Map((data?.layers ?? []).map((l) => [l.id, l.type])), [data]);
+  const allSegments = useMemo(() => (data?.segments ?? []).filter((s) => s.content), [data]);
+  const unattributed = useMemo(
+    () => allSegments.filter((s) => !s.layer_id || !layerTypeById.has(s.layer_id)),
+    [allSegments, layerTypeById]);
+  const segments = useMemo(() => {
+    if (!main) return allSegments;
+    return allSegments.filter((s) => !!s.layer_id && layerTypeById.get(s.layer_id) === main);
+  }, [allSegments, layerTypeById, main]);
   const locationById = useMemo(() => new Map((data?.locations ?? []).map((l) => [l.id, l])), [data]);
   const activeLocation = focused && locationById.has(focused) ? locationById.get(focused) ?? null : null;
   const claimsHere = useMemo(
@@ -100,6 +266,10 @@ export function Reader() {
         </Panel>
       </div>
     );
+  }
+
+  if (!data) {
+    return <div className="p-3"><Panel title="底稿无数据">接口返回成功但 payload 为空；不合成任何正文。</Panel></div>;
   }
 
   const selectLocation = (locationId: string) => {
@@ -235,8 +405,17 @@ export function Reader() {
           </div>
         </Panel>
 
-        <Panel title="文本层" meta={<span className="readout text-[10px] text-t4">{segments.length} 段（后端 segments）</span>}
-          right={<span className="readout text-[10px] text-t3">{main ?? '无主层'} 为主层</span>}>
+        <Panel title={layerTypes.length ? '文本层' : '源文件正文'} meta={
+          <span className="readout text-[10px] text-t4">
+            {layerTypes.length
+              ? (main ? `${segments.length} / ${allSegments.length} 段属于主层 ${main}`
+                      : `${allSegments.length} 段（未按层过滤）`)
+              : '该版本没有 TextLayer；下面读 Vault 源字节'}
+            {unattributed.length ? ` · 未归属任何层 ${unattributed.length} 段` : ''}
+          </span>}
+          right={<span className="readout text-[10px] text-t3">
+            {layerTypes.length ? `${main ?? '无主层'} 为主层` : '非 OCR / 转录层'}
+          </span>}>
           <div className={cn('flex gap-4', vertical ? 'flex-row-reverse justify-center' : 'flex-col')}>
             <div className={cn('max-h-[62vh] overflow-auto', vertical ? 'vertical' : 'flex flex-col', 'gap-3 pr-1')}>
               {segments.map((s) => {
@@ -256,7 +435,39 @@ export function Reader() {
                   </p>
                 );
               })}
-              {!segments.length ? <div className="text-[12px] text-gap">该版本后端没有返回任何 segment 文本。</div> : null}
+              {!segments.length ? (
+                !allSegments.length ? (
+                  !layerTypes.length && looksLikeTextFile(data.version.filename) ? (
+                    <SourceText versionId={id} version={data.version} />
+                  ) : (
+                    <div className="text-[12px] text-gap">
+                      该版本后端没有返回任何 segment 文本
+                      {!layerTypes.length && !looksLikeTextFile(data.version.filename)
+                        ? '；它也没有可读层，且扩展名不在文本白名单（txt/md/csv/tsv/log）——界面不猜内容类型，也不伪造层。'
+                        : '。'}
+                    </div>
+                  )
+                ) : (
+                  <div className="text-[12px] text-gap">
+                    主层 {main ?? '（未选）'} 下没有归属的 segment：该版本共 {allSegments.length} 段，
+                    其中 {unattributed.length} 段的 layer_id 为空或指向本响应之外的层。
+                  </div>
+                )
+              ) : null}
+              {unattributed.length ? (
+                <div className="mt-3 border-t border-line pt-2">
+                  <div className="readout text-[10px] text-t4">
+                    未归属到任何文本层的 segment（{unattributed.length} 段）—— 后端给了正文但没给可用的 layer_id，
+                    不计入上面所选主层，也不隐藏。
+                  </div>
+                  {unattributed.map((s) => (
+                    <p key={s.id} onClick={() => selectLocation(s.location_id)}
+                      className="cursor-pointer text-[14px] leading-[1.8] text-t3 hover:text-t2">
+                      {s.content}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
             </div>
             <div className="flex w-[132px] shrink-0 flex-col gap-1.5">
               {(data?.layers ?? []).length ? (

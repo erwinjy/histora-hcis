@@ -17,7 +17,7 @@ import sys
 
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
-ROOT = Path(SPECPATH).resolve().parent          # D:\GIT\历史知识库
+ROOT = Path(SPECPATH).resolve().parent          # D:\Project\历史知识库
 BACKEND = ROOT / "hcis" / "backend"
 FRONT_DIST = ROOT / "histora-instrument" / "dist"
 

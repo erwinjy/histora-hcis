@@ -5,7 +5,7 @@ Read-only: never writes into either tree. Reports three buckets.
 import os, sys, hashlib, json
 
 SRC = r"D:\Project\历史知识库"
-DST = r"D:\GIT\历史知识库"
+DST = r"D:\Project\历史知识库"
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist",
              "build", ".pnpm-store", "playwright-report", ".cache", ".runtime"}
 

@@ -34,9 +34,18 @@ const asRows = (v: unknown): Array<Record<string, unknown>> =>
 const str = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
 const num = (v: unknown): number | null => (typeof v === 'number' ? v : null);
 
+/** 下钻链接带上当前作用域，否则从球体点进对象、再点进证据，已选的研究问题就丢了。 */
+function useScopedObjectLink() {
+  const [params] = useSearchParams();
+  const rq = params.get('rq');
+  return (id: string, kind: string) =>
+    `/object/${id}?kind=${encodeURIComponent(kind)}${rq ? `&rq=${encodeURIComponent(rq)}` : ''}`;
+}
+
 /** 只有后端真的给了 evidence_id 才画成可点；null 就是"这条记载暂无证据行" */
 function EvidenceTable({ rows, title }: { rows: Array<EvidenceRef | null>; title: string }) {
   const live = rows.filter((r): r is EvidenceRef => !!r);
+  const objLink = useScopedObjectLink();
   return (
     <Panel title={`${title}（${live.length} 条）`} meta={<span className="readout text-[10px] text-t4">证据 ≠ 事实</span>}>
       {!live.length ? (
@@ -57,7 +66,7 @@ function EvidenceTable({ rows, title }: { rows: Array<EvidenceRef | null>; title
                 </TableCell>
                 <TableCell>
                   {e.evidence_id ? (
-                    <Link to={`/object/${e.evidence_id}?kind=EVIDENCE`}
+                    <Link to={objLink(e.evidence_id, 'EVIDENCE')}
                       className="readout text-[10.5px] text-link underline decoration-dotted hover:text-accentline"
                       title={e.evidence_id}>
                       {e.locator_label || '定位未记录'}
@@ -86,6 +95,7 @@ function EvidenceTable({ rows, title }: { rows: Array<EvidenceRef | null>; title
 
 function FactView({ fact }: { fact: FactDetail }) {
   const provenance = fact.provenance as Record<string, unknown>;
+  const objLink = useScopedObjectLink();
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <Panel title={fact.statement} meta={<span className="readout text-[10px] text-t4">{fact.id}</span>}>
@@ -119,21 +129,30 @@ function FactView({ fact }: { fact: FactDetail }) {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {asRows(fact.claims).map((c) => (
-                <TableRow key={str(c.claim_id) ?? ''}>
+              {asRows(fact.claims).map((c) => {
+                const claimId = str(c.claim_id);
+                return (
+                <TableRow key={claimId ?? ''}>
                   <TableCell className="text-t1">{str(c.subject_ref) ?? <span className="text-gap">未解析</span>}</TableCell>
                   <TableCell className="text-t2">{str(c.predicate) ?? '未记录'}</TableCell>
                   <TableCell><StatusChip status={(c.epistemic_status as never) ?? 'UNKNOWN'} shape="claim" /></TableCell>
                   <TableCell className="readout text-t2">{num(c.confidence)?.toFixed(2) ?? '未记录'}</TableCell>
                   <TableCell className="max-w-[180px] truncate text-t3">{str(c.source_title)}</TableCell>
                   <TableCell>
-                    <Link to={`/object/${c.claim_id}?kind=CLAIM`}
-                      className="readout text-[10.5px] text-link underline decoration-dotted hover:text-accentline">
-                      {str(c.locator_label) ?? '定位未记录'}
-                    </Link>
+                    {claimId ? (
+                      <Link to={objLink(claimId, 'CLAIM')}
+                        className="readout text-[10.5px] text-link underline decoration-dotted hover:text-accentline">
+                        {str(c.locator_label) ?? '定位未记录'}
+                      </Link>
+                    ) : (
+                      <span className="readout text-[10.5px] text-gap" title="后端这一行没有 claim_id，点进去只会得到 404">
+                        {str(c.locator_label) ?? '定位未记录'}（无 claim_id，不可点）
+                      </span>
+                    )}
                   </TableCell>
                 </TableRow>
-              ))}
+                );
+              })}
             </TableBody>
           </Table>
         )}
@@ -213,6 +232,15 @@ export function ObjectDetail() {
   const kind = params.get('kind') ?? 'UNKNOWN';
   const nav = useNavigate();
 
+  const rqId = params.get('rq');
+  const withScope = (extra?: Record<string, string>) => {
+    const q = new URLSearchParams();
+    if (rqId) q.set('rq', rqId);
+    for (const [k, v] of Object.entries(extra ?? {})) q.set(k, v);
+    const s = q.toString();
+    return s ? `/?${s}` : '/';
+  };
+
   const remote = useRemote<Record<string, unknown>>(() => {
     switch (kind) {
       case 'FACT_CANDIDATE': return api.fact(id) as unknown as Promise<Record<string, unknown>>;
@@ -245,7 +273,7 @@ export function ObjectDetail() {
             界面不显示推测内容。该对象的真实 id 是 <span className="font-mono">{id}</span>；
             如端点存在但形状不符，请记入 Contract Gap。
           </p>
-          <button type="button" onClick={() => nav('/')} className="readout mt-3 border border-line-strong px-2.5 py-1.5 text-[11.5px] text-t2">
+          <button type="button" onClick={() => nav(withScope())} className="readout mt-3 border border-line-strong px-2.5 py-1.5 text-[11.5px] text-t2">
             ← 回到球体
           </button>
         </Panel>
@@ -260,7 +288,7 @@ export function ObjectDetail() {
     <div className="flex flex-col gap-3 p-3">
       <header className="panel-l1 flex items-center gap-3 px-3 py-2">
         <nav className="flex items-center gap-2 text-[11.5px] text-t3">
-          <Link to="/" className="text-accentline hover:underline">SPHERE</Link>
+          <Link to={withScope()} className="text-accentline hover:underline">SPHERE</Link>
           <span className="text-edgeweak">›</span>
           <span>{kind}</span>
           <span className="text-edgeweak">›</span>
@@ -286,11 +314,15 @@ export function ObjectDetail() {
           </Panel>
           <Panel title="下一步">
             <div className="flex flex-col gap-1.5">
-              <button type="button" onClick={() => nav(`/rq/${params.get('rq') ?? ''}`)}
+              <button type="button"
+                onClick={() => nav(rqId ? `/rq/${rqId}` : '/rq')}
                 className="readout border border-line-strong px-2.5 py-1.5 text-left text-[11.5px] text-t2 hover:border-accentline hover:text-t1">
-                送回研究问题
+                {rqId ? '送回研究问题' : '去选择研究问题（当前作用域未记录）'}
               </button>
-              <Link to="/" className="readout border border-line-strong px-2.5 py-1.5 text-[11.5px] text-t2 hover:border-accentline hover:text-t1">
+              {/* focus 让球体真的聚焦到这一行，rq 让作用域不丢。
+                  只跳 `/` 的话，标签承诺的两件事一件都没做。 */}
+              <Link to={withScope({ focus: id })}
+                className="readout border border-line-strong px-2.5 py-1.5 text-[11.5px] text-t2 hover:border-accentline hover:text-t1">
                 ← 回到球体并定位此节点
               </Link>
             </div>
